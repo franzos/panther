@@ -46,7 +46,7 @@
 (define-public dbeaver
   (package
     (name "dbeaver")
-    (version "26.2.5.2")
+    (version "26.3.0")
     (source
      (origin
        (method url-fetch)
@@ -59,8 +59,8 @@
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "0ssb1zf8zvnjbdwmh5ci9l3ivvrdnb75dc9swiprvc2bdqpb0nii")
-           ("aarch64-linux" "1aj3m0z5wnj4qqsz5gkik02za121yaxmhlnkhzkzqqblrf62vn8w"))))))
+           ("x86_64-linux" "1m827abgv0vvfpdva0l7qi2v5bsr38zpksi7g5zgq3xzmyj561ix")
+           ("aarch64-linux" "0gq8djahva88wnrkqlwfbz8cg24fx9zw0ypgf0il0gylyw3wjh91"))))))
     (build-system binary-build-system)
     (arguments
      (list
@@ -74,10 +74,11 @@
              #$(match (or (%current-system) (%current-target-system))
                  ("x86_64-linux" "x86_64")
                  ("aarch64-linux" "aarch64"))
-             "_1.2.1600.v20260804-1928/eclipse_11924.so") ())
+             "_1.2.1700.v20261028-1246/eclipse_11928.so") ())
           ;; JRE binaries
           ("jre/bin/java" ())
           ("jre/bin/jcmd" ())
+          ("jre/bin/jfr" ())
           ("jre/bin/jinfo" ())
           ("jre/bin/jmap" ())
           ("jre/bin/jps" ())
