@@ -25,14 +25,14 @@
 (define-public himalaya
   (package
     (name "himalaya")
-    (version "2.2.1")
+    (version "3.0.0")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "himalaya" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "03mc52n6sx6vgk2wk2kz03jv8f8dmd71m760ah3z53bpwcak29zz"))))
+        (base32 "0chj6gs833m44wjspjp184g0rd6wbiwinran7ydvnck9nr7k89qk"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
@@ -40,7 +40,7 @@
        #:rust ,rust-1.95
        #:features '("maildir")))
     (native-inputs (list pkg-config))
-    (inputs (cons* sqlite (px-cargo-inputs 'himalaya)))
+    (inputs (cons* sqlite-next (px-cargo-inputs 'himalaya)))
     (home-page "https://pimalaya.org/")
     (synopsis "CLI to manage emails")
     (description
