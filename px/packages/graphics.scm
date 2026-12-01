@@ -49,7 +49,7 @@
 (define-public rapidraw
   (package
     (name "rapidraw")
-    (version "1.7.1")
+    (version "1.7.2")
     (source
      (origin
        (method url-fetch)
@@ -57,7 +57,7 @@
              "https://github.com/CyberTimon/RapidRAW/releases/download/v"
              version "/03_RapidRAW_v" version "_ubuntu-24.04_amd64.deb"))
        (sha256
-        (base32 "1qji24ka5rk8ybj9fin7wgw0pwbqjicw1ljk2867bm5s7gbq91ka"))))
+        (base32 "14lf06yncn09ma7rx0cl0v54j7005mmc81w4hxdc2cblbwkkp7q9"))))
     (build-system binary-build-system)
     (arguments
      `(#:patchelf-plan `(("usr/bin/RapidRAW"
@@ -65,7 +65,13 @@
                            "webkitgtk-for-gtk3" "libsoup" "openssl" "gcc:lib"
                            "vulkan-loader" "mesa" "dbus"))
                          ("usr/lib/RapidRAW/resources/libonnxruntime.so"
-                          ("gcc:lib" "glibc")))
+                          ("gcc:lib" "glibc"))
+                         ("usr/lib/RapidRAW/resources/libonnxruntime_providers_webgpu.so"
+                          ("gcc:lib" "glibc"))
+                         ("usr/lib/RapidRAW/resources/ffmpeg/libavutil.so.61"
+                          ("glibc"))
+                         ("usr/lib/RapidRAW/resources/ffmpeg/libavcodec.so.63"
+                          ("glibc" ("out" "/lib/RapidRAW/resources/ffmpeg"))))
        #:phases
        (modify-phases %standard-phases
          (replace 'unpack
