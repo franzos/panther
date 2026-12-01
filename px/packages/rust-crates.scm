@@ -44349,7 +44349,7 @@
                       rust-find-msvc-tools-0.1.9
                       rust-fnv-1.0.7
                       rust-foldhash-0.2.0
-                      rust-form-urlencoded-1.2.2
+                      rust-form-urlencoded-1.2.3
                       rust-fs-extra-1.3.0
                       rust-futures-0.3.33
                       rust-futures-channel-0.3.33
@@ -44498,7 +44498,7 @@
                       rust-typenum-1.20.1
                       rust-unicode-ident-1.0.24
                       rust-untrusted-0.9.0
-                      rust-url-2.5.8
+                      rust-url-2.5.9
                       rust-utf8-iter-1.0.4
                       rust-valuable-0.1.1
                       rust-vcpkg-0.2.15
