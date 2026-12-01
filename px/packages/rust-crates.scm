@@ -6428,6 +6428,16 @@
     (file-name (git-file-name "rust-dpi" "0.1.1.59ebfb7"))
     (sha256 (base32 "1rhga9051c4b3zavlbjw3s5nvl3rk5pr0ghmys1l2rf5nvlq1bc4"))))
 
+(define rust-dpi-0.1.1.e850709
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/winit")
+          (commit "e85070917e34c420b6273785820a9e29ca10dae1")))
+    (file-name (git-file-name "rust-dpi" "0.1.1.e850709"))
+    (sha256 (base32 "0hlidgsn7qc19r9p81s0x9za84lbpvxxq703v5gkkspazckqpfwz"))))
+
 (define rust-dpi-0.1.1.ed7caa9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -6614,6 +6624,16 @@
     (file-name (git-file-name "rust-ecolor" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
 
+(define rust-ecolor-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-ecolor" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
 (define rust-ed25519-2.2.3
   (crate-source "ed25519" "2.2.3"
                 "0lydzdf26zbn82g7xfczcac9d7mzm3qgx934ijjrd5hjpjx32m8i"))
@@ -6676,6 +6696,16 @@
     (file-name (git-file-name "rust-eframe" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
 
+(define rust-eframe-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-eframe" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
 (define rust-ego-tree-0.11.0
   (crate-source "ego-tree" "0.11.0"
                 "1qwqhi80xy418zs72ix3rgsymdkz0gk1ligjv5wil5agisiwakdh"))
@@ -6730,6 +6760,16 @@
     (file-name (git-file-name "rust-egui" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
 
+(define rust-egui-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-egui" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
 (define rust-egui-extras-0.27.2
   (crate-source "egui_extras" "0.27.2"
                 "14qmwif804d4pqzb58qyl883w1g17ysf173cg19silfy6ngpfy0v"))
@@ -6776,6 +6816,16 @@
     (file-name (git-file-name "rust-egui-extras" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
 
+(define rust-egui-extras-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-egui-extras" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
 (define rust-egui-glow-0.34.2
   (crate-source "egui_glow" "0.34.2"
                 "1jvpin79cvhf2zs6m709hy7k73hijhx88q5fqpi5h8yc8z54xakc"))
@@ -6813,6 +6863,16 @@
           (commit "96c9740d53bb388f4dd7d8303d404a8148836909")))
     (file-name (git-file-name "rust-egui-glow" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
+
+(define rust-egui-glow-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-egui-glow" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
 (define rust-egui-kittest-0.36.2
   (crate-source "egui_kittest" "0.36.2"
@@ -6892,6 +6952,16 @@
     (file-name (git-file-name "rust-egui-wgpu" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
 
+(define rust-egui-wgpu-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-egui-wgpu" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
 (define rust-egui-winit-0.34.2
   (crate-source "egui-winit" "0.34.2"
                 "09p6ivn04cxdcgh51jk7zlp5xq8mypxr1iifp74as3zyq8jpdsg8"))
@@ -6929,6 +6999,16 @@
           (commit "96c9740d53bb388f4dd7d8303d404a8148836909")))
     (file-name (git-file-name "rust-egui-winit" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
+
+(define rust-egui-winit-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-egui-winit" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
 (define rust-either-1.13.0
   (crate-source "either" "1.13.0"
@@ -7067,6 +7147,16 @@
           (commit "96c9740d53bb388f4dd7d8303d404a8148836909")))
     (file-name (git-file-name "rust-emath" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
+
+(define rust-emath-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-emath" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
 (define rust-embed-resource-2.5.2
   (crate-source "embed-resource" "2.5.2"
@@ -7402,6 +7492,16 @@
     (file-name (git-file-name "rust-epaint" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
 
+(define rust-epaint-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-epaint" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
 (define rust-epaint-default-fonts-0.31.1
   (crate-source "epaint_default_fonts" "0.31.1"
                 "0bq8yliykcwpsfwkihjiy63a4q06yr2rwnkl3sssbxrcq1j7lzpw"))
@@ -7447,6 +7547,16 @@
           (commit "96c9740d53bb388f4dd7d8303d404a8148836909")))
     (file-name (git-file-name "rust-epaint-default-fonts" "0.36.2.96c9740"))
     (sha256 (base32 "0sgskjjymgd6k65lbqpg08z149mvf29jn8rkhr5ds04ldls9f352"))))
+
+(define rust-epaint-default-fonts-0.36.2.df1eace
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
+    (file-name (git-file-name "rust-epaint-default-fonts" "0.36.2.df1eace"))
+    (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
 (define rust-equator-0.4.2
   (crate-source "equator" "0.4.2"
@@ -7898,6 +8008,16 @@
     (file-name (git-file-name "rust-fastframe-audio" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-audio-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-audio" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-audio-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -7958,6 +8078,16 @@
     (file-name (git-file-name "rust-fastframe-autostart" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-autostart-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-autostart" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-desktop-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -7997,6 +8127,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-desktop" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-desktop-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-desktop" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-desktop-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8048,6 +8188,16 @@
     (file-name (git-file-name "rust-fastframe-dirs" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-dirs-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-dirs" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-dock-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8088,6 +8238,16 @@
     (file-name (git-file-name "rust-fastframe-dock" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-dock-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-dock" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-emoji-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8127,6 +8287,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-emoji" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-emoji-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-emoji" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-emoji-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8188,6 +8358,16 @@
     (file-name (git-file-name "rust-fastframe-file" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-file-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-file" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-file-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8237,6 +8417,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-fonts" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-fonts-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-fonts" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-fonts-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8288,6 +8478,16 @@
     (file-name (git-file-name "rust-fastframe-graphics" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-graphics-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-graphics" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-i18n-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8327,6 +8527,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-i18n" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-i18n-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-i18n" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-i18n-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8388,6 +8598,16 @@
     (file-name (git-file-name "rust-fastframe-icons" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-icons-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-icons" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-icons-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8448,6 +8668,16 @@
     (file-name (git-file-name "rust-fastframe-instance" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-instance-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-instance" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-instance-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8507,6 +8737,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-log" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-log-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-log" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-log-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8578,6 +8818,16 @@
     (file-name (git-file-name "rust-fastframe-now-playing" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-now-playing-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-now-playing" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-now-playing-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8638,6 +8888,16 @@
     (file-name (git-file-name "rust-fastframe-power" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-power-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-power" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-power-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8687,6 +8947,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-scroll" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-scroll-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-scroll" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-scroll-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8748,6 +9018,16 @@
     (file-name (git-file-name "rust-fastframe-shell" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-shell-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-shell" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-shell-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8807,6 +9087,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-text" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-text-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-text" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-text-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8868,6 +9158,16 @@
     (file-name (git-file-name "rust-fastframe-theme" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-theme-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-theme" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-theme-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8928,6 +9228,16 @@
     (file-name (git-file-name "rust-fastframe-titlebar" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
 
+(define rust-fastframe-titlebar-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-titlebar" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
 (define rust-fastframe-titlebar-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8977,6 +9287,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-tray" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-tray-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-tray" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-tray-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -9037,6 +9357,16 @@
           (commit "ebc7cecb7cfb229e3d6849abd17bff953506fdb8")))
     (file-name (git-file-name "rust-fastframe-update" "0.16.1.ebc7cec"))
     (sha256 (base32 "1sl0ijf6sxpczq1qvq45df2c4c98asq18z53yxm8zjzkvdi1ibrb"))))
+
+(define rust-fastframe-update-0.17.2.e71de06
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
+    (file-name (git-file-name "rust-fastframe-update" "0.17.2.e71de06"))
+    (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
 (define rust-fastframe-update-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -18937,6 +19267,16 @@
     (file-name (git-file-name "rust-librespot-audio" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
 
+(define rust-librespot-audio-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-audio" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
+
 (define rust-librespot-audio-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -18986,6 +19326,16 @@
           (commit "3ba977f1f918582edce566cfc16617f8eccdfb1e")))
     (file-name (git-file-name "rust-librespot-connect" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
+
+(define rust-librespot-connect-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-connect" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
 
 (define rust-librespot-connect-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -19037,6 +19387,16 @@
     (file-name (git-file-name "rust-librespot-core" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
 
+(define rust-librespot-core-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-core" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
+
 (define rust-librespot-core-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -19086,6 +19446,16 @@
           (commit "3ba977f1f918582edce566cfc16617f8eccdfb1e")))
     (file-name (git-file-name "rust-librespot-metadata" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
+
+(define rust-librespot-metadata-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-metadata" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
 
 (define rust-librespot-metadata-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -19137,6 +19507,16 @@
     (file-name (git-file-name "rust-librespot-oauth" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
 
+(define rust-librespot-oauth-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-oauth" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
+
 (define rust-librespot-oauth-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -19187,6 +19567,16 @@
     (file-name (git-file-name "rust-librespot-playback" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
 
+(define rust-librespot-playback-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-playback" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
+
 (define rust-librespot-playback-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -19236,6 +19626,16 @@
           (commit "3ba977f1f918582edce566cfc16617f8eccdfb1e")))
     (file-name (git-file-name "rust-librespot-protocol" "0.8.0.3ba977f"))
     (sha256 (base32 "0v5499c9ha0czhsgk0ysldcrvq1yczvzcxbybbqy9bas081k01sr"))))
+
+(define rust-librespot-protocol-0.8.0.4605310
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/librespot")
+          (commit "46053103d75932e3fa66250d794d4dd827e67c93")))
+    (file-name (git-file-name "rust-librespot-protocol" "0.8.0.4605310"))
+    (sha256 (base32 "0z535p4qcxipnh5dmdcrpgabaqgbbbga6xn96zrc30cqrmffkc2h"))))
 
 (define rust-librespot-protocol-0.8.0.8471251
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -36352,6 +36752,16 @@
           (commit "59ebfb727b8c83fcd28f8ca59c3733e32b4b4e9b")))
     (file-name (git-file-name "rust-winit" "0.30.13.59ebfb7"))
     (sha256 (base32 "1rhga9051c4b3zavlbjw3s5nvl3rk5pr0ghmys1l2rf5nvlq1bc4"))))
+
+(define rust-winit-0.30.13.e850709
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/winit")
+          (commit "e85070917e34c420b6273785820a9e29ca10dae1")))
+    (file-name (git-file-name "rust-winit" "0.30.13.e850709"))
+    (sha256 (base32 "0hlidgsn7qc19r9p81s0x9za84lbpvxxq703v5gkkspazckqpfwz"))))
 
 (define rust-winit-0.30.13.ed7caa9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -58252,17 +58662,17 @@
                   rust-dlib-0.5.3
                   rust-document-features-0.2.12
                   rust-downcast-rs-1.2.1
-                  rust-dpi-0.1.1.59ebfb7
+                  rust-dpi-0.1.1.e850709
                   rust-dpi-0.1.2
-                  rust-ecolor-0.36.2.96c9740
-                  rust-eframe-0.36.2.96c9740
-                  rust-egui-0.36.2.96c9740
-                  rust-egui-wgpu-0.36.2.96c9740
-                  rust-egui-winit-0.36.2.96c9740
-                  rust-egui-extras-0.36.2.96c9740
-                  rust-egui-glow-0.36.2.96c9740
+                  rust-ecolor-0.36.2.df1eace
+                  rust-eframe-0.36.2.df1eace
+                  rust-egui-0.36.2.df1eace
+                  rust-egui-wgpu-0.36.2.df1eace
+                  rust-egui-winit-0.36.2.df1eace
+                  rust-egui-extras-0.36.2.df1eace
+                  rust-egui-glow-0.36.2.df1eace
                   rust-either-1.18.0
-                  rust-emath-0.36.2.96c9740
+                  rust-emath-0.36.2.df1eace
                   rust-encoding-rs-0.8.35
                   rust-endi-1.1.1
                   rust-enum-map-2.7.3
@@ -58273,36 +58683,36 @@
                   rust-enumn-0.1.14
                   rust-env-filter-2.0.0
                   rust-env-logger-0.11.11
-                  rust-epaint-0.36.2.96c9740
-                  rust-epaint-default-fonts-0.36.2.96c9740
+                  rust-epaint-0.36.2.df1eace
+                  rust-epaint-default-fonts-0.36.2.df1eace
                   rust-equivalent-1.0.2
                   rust-errno-0.3.14
                   rust-error-code-3.4.0
                   rust-euclid-0.22.14
                   rust-event-listener-5.4.2
                   rust-event-listener-strategy-0.5.4
-                  rust-fastframe-audio-0.16.1.ebc7cec
-                  rust-fastframe-autostart-0.16.1.ebc7cec
-                  rust-fastframe-desktop-0.16.1.ebc7cec
-                  rust-fastframe-dirs-0.16.1.ebc7cec
-                  rust-fastframe-dock-0.16.1.ebc7cec
-                  rust-fastframe-emoji-0.16.1.ebc7cec
-                  rust-fastframe-file-0.16.1.ebc7cec
-                  rust-fastframe-fonts-0.16.1.ebc7cec
-                  rust-fastframe-graphics-0.16.1.ebc7cec
-                  rust-fastframe-i18n-0.16.1.ebc7cec
-                  rust-fastframe-icons-0.16.1.ebc7cec
-                  rust-fastframe-instance-0.16.1.ebc7cec
-                  rust-fastframe-log-0.16.1.ebc7cec
-                  rust-fastframe-now-playing-0.16.1.ebc7cec
-                  rust-fastframe-power-0.16.1.ebc7cec
-                  rust-fastframe-scroll-0.16.1.ebc7cec
-                  rust-fastframe-shell-0.16.1.ebc7cec
-                  rust-fastframe-text-0.16.1.ebc7cec
-                  rust-fastframe-theme-0.16.1.ebc7cec
-                  rust-fastframe-titlebar-0.16.1.ebc7cec
-                  rust-fastframe-tray-0.16.1.ebc7cec
-                  rust-fastframe-update-0.16.1.ebc7cec
+                  rust-fastframe-audio-0.17.2.e71de06
+                  rust-fastframe-autostart-0.17.2.e71de06
+                  rust-fastframe-desktop-0.17.2.e71de06
+                  rust-fastframe-dirs-0.17.2.e71de06
+                  rust-fastframe-dock-0.17.2.e71de06
+                  rust-fastframe-emoji-0.17.2.e71de06
+                  rust-fastframe-file-0.17.2.e71de06
+                  rust-fastframe-fonts-0.17.2.e71de06
+                  rust-fastframe-graphics-0.17.2.e71de06
+                  rust-fastframe-i18n-0.17.2.e71de06
+                  rust-fastframe-icons-0.17.2.e71de06
+                  rust-fastframe-instance-0.17.2.e71de06
+                  rust-fastframe-log-0.17.2.e71de06
+                  rust-fastframe-now-playing-0.17.2.e71de06
+                  rust-fastframe-power-0.17.2.e71de06
+                  rust-fastframe-scroll-0.17.2.e71de06
+                  rust-fastframe-shell-0.17.2.e71de06
+                  rust-fastframe-text-0.17.2.e71de06
+                  rust-fastframe-theme-0.17.2.e71de06
+                  rust-fastframe-titlebar-0.17.2.e71de06
+                  rust-fastframe-tray-0.17.2.e71de06
+                  rust-fastframe-update-0.17.2.e71de06
                   rust-fastrand-2.5.0
                   rust-fax-0.2.7
                   rust-fdeflate-0.3.7
@@ -58428,13 +58838,13 @@
                   rust-libloading-0.8.9
                   rust-libm-0.2.16
                   rust-libredox-0.1.20
-                  rust-librespot-audio-0.8.0.8ba22cd
-                  rust-librespot-connect-0.8.0.8ba22cd
-                  rust-librespot-core-0.8.0.8ba22cd
-                  rust-librespot-metadata-0.8.0.8ba22cd
-                  rust-librespot-oauth-0.8.0.8ba22cd
-                  rust-librespot-playback-0.8.0.8ba22cd
-                  rust-librespot-protocol-0.8.0.8ba22cd
+                  rust-librespot-audio-0.8.0.4605310
+                  rust-librespot-connect-0.8.0.4605310
+                  rust-librespot-core-0.8.0.4605310
+                  rust-librespot-metadata-0.8.0.4605310
+                  rust-librespot-oauth-0.8.0.4605310
+                  rust-librespot-playback-0.8.0.4605310
+                  rust-librespot-protocol-0.8.0.4605310
                   rust-libspa-0.10.1
                   rust-libspa-sys-0.10.1
                   rust-linebender-resource-handle-0.1.1
@@ -58857,7 +59267,7 @@
                   rust-windows-x86-64-msvc-0.42.2
                   rust-windows-x86-64-msvc-0.52.6
                   rust-windows-x86-64-msvc-0.53.1
-                  rust-winit-0.30.13.59ebfb7
+                  rust-winit-0.30.13.e850709
                   rust-winnow-1.0.4
                   rust-winresource-0.1.31
                   rust-wit-bindgen-0.57.1
