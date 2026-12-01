@@ -248,7 +248,7 @@ include virtual branches, easy commit management, and GitHub integration.")
 (define-public git-cola
   (package
     (name "git-cola")
-    (version "4.20.0")
+    (version "4.20.1")
     (source
      (origin
        (method git-fetch)
@@ -257,7 +257,7 @@ include virtual branches, easy commit management, and GitHub integration.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0w14sw8d3yp2mw3bv2pbw5404bs6f3mpmp5kbmki5nhc5lfvbpqg"))))
+        (base32 "0qxsn46rq05dkzkq3bwnc8z9w5p5fgy9lg0khjrgdmlqr8i55byi"))))
     (build-system pyproject-build-system)
     (arguments
      (list
