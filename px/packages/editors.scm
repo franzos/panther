@@ -611,7 +611,7 @@ editors that support the Language Server Protocol.")
 (define-public antigravity
   (package
     (name "antigravity")
-    (version "2.31.2-6470801290035200")
+    (version "2.37.0-6712985268387840")
     (source
      (origin
        (method url-fetch)
@@ -621,7 +621,7 @@ editors that support the Language Server Protocol.")
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
         (base32
-         "04rlws7g3v8diflsid1gn8scy2035whrmviyrafvmbm246mkrgi0"))))
+         "1fcs0hg7pqicp1xiivwarh1mi22wzwbkdjds169jw5w2wqvdj5d4"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -638,13 +638,6 @@ editors that support the Language Server Protocol.")
       #~'(("." "share/antigravity/"))
       #:phases
       #~(modify-phases %standard-phases
-          ;; Patching the RUNPATH of this Go binary makes it segfault; it only
-          ;; needs libc, so set the interpreter alone.
-          (add-before 'install 'patch-webm-encoder
-            (lambda* (#:key inputs #:allow-other-keys)
-              (invoke "patchelf" "--set-interpreter"
-                      (search-input-file inputs "/lib/ld-linux-x86-64.so.2")
-                      "resources/bin/webm_encoder")))
           ;; The only icon ships inside app.asar; read it out of the archive
           ;; (header: 16-byte pickle prefix, JSON index, then file data).
           (add-before 'install 'extract-icon
