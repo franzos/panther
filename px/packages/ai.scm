@@ -355,7 +355,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
 (define-public orca-ide
   (package
     (name "orca-ide")
-    (version "1.4.274")
+    (version "1.4.285")
     (source
      (origin
        (method url-fetch)
@@ -363,7 +363,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
                            version "/orca-ide_" version "_amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "1221ll6fbjnfgaai26srs7335l2bmp6ph1i8zqw17j1a2zbsp8ln"))))
+        (base32 "0jyc9lwssfjc7cjjnnsy4afx4q4adbii6iqpgcxndisj50x2wm97"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -378,8 +378,6 @@ Linux support is currently a preview; Computer Use is not available on it.")
               '("orca-ide"
                 "chrome-sandbox"
                 "chrome_crashpad_handler"
-                "libEGL.so"
-                "libGLESv2.so"
                 "libffmpeg.so"
                 "libvk_swiftshader.so"
                 "libvulkan.so.1"
@@ -387,7 +385,6 @@ Linux support is currently a preview; Computer Use is not available on it.")
                 "resources/bin/orca-wayland-clipboard"
                 "resources/node_modules/@parcel/watcher-linux-x64-glibc/watcher.node"
                 "resources/node_modules/node-pty/build/Release/pty.node"
-                "resources/node_modules/node-pty/bin/linux-x64-148/node-pty.node"
                 "resources/node_modules/@koromix/koffi-linux-x64/linux_x64/koffi.node"
                 "resources/bin/orca-provider-exec"
                 "resources/bin/journal-file-lock"))
@@ -432,20 +429,14 @@ Linux support is currently a preview; Computer Use is not available on it.")
                 (symlink (string-append app "/orca-ide")
                          (string-append bin "/orca-ide-desktop")))))
           ;; patchelf drops $ORIGIN, which the main binary needs for
-          ;; libffmpeg.so and sherpa-onnx for its sibling libraries.
+          ;; libffmpeg.so.
           (add-after 'install-exe 'set-bundled-rpath
             (lambda* (#:key inputs #:allow-other-keys)
               (let ((app (string-append #$output "/share/orca-ide")))
                 (invoke "patchelf" "--add-rpath"
                         (string-append app ":" (assoc-ref inputs "nss")
                                        "/lib/nss")
-                        (string-append app "/orca-ide"))
-                (for-each
-                 (lambda (file)
-                   (invoke "patchelf" "--add-rpath" "$ORIGIN" file))
-                 (find-files
-                  (string-append app "/resources/node_modules/sherpa-onnx-linux-x64")
-                  "\\.(so|node)$")))))
+                        (string-append app "/orca-ide")))))
           ;; Chromium picks its password backend from the desktop environment;
           ;; on unrecognized ones (wlroots compositors such as niri) it falls
           ;; back to the plaintext store and won't persist logins.  Force
