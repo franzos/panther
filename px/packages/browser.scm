@@ -160,17 +160,17 @@ optimizations (thinLTO, PGO, AVX2), all codecs enabled (including HEVC), Widevin
 DRM support, and VA-API hardware video acceleration patches.")
     (license license:bsd-3)))
 
-(define ladybird-commit "0be55a57cc07ed258362c631a13a10bb4f6d707a")
+(define ladybird-commit "962a077f55ae063fd1e5ef529ac1c22a87972af5")
 
 (define ladybird-source
   (origin
     (method git-fetch)
     (uri (git-reference
           (url "https://github.com/LadybirdBrowser/ladybird")
-          (commit "2026.47.8")))
-    (file-name (git-file-name "ladybird" "2026.47.8"))
+          (commit "2026.48.2")))
+    (file-name (git-file-name "ladybird" "2026.48.2"))
     (sha256
-     (base32 "1l490jh24hmamh2qhqh2p4rhl17pmlv4g7vri0c0gyw8c922b318"))))
+     (base32 "1502317084y7r8crvfld0jlbma2p7wqky171a6rwnqc6q11z2512"))))
 
 (define-public zmij
   (package
@@ -643,7 +643,7 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
 (define-public ladybird
   (package
     (name "ladybird")
-    (version "2026.47.8")
+    (version "2026.48.2")
     (source ladybird-source)
     (build-system qt-build-system)
     (arguments
