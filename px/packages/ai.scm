@@ -534,7 +534,7 @@ This package repackages the official Debian build of the Tauri desktop app.")
 (define-public ollama
   (package
     (name "ollama")
-    (version "0.40.18")
+    (version "0.40.19")
     (source
      (origin
        (method url-fetch)
@@ -547,8 +547,8 @@ This package repackages the official Debian build of the Tauri desktop app.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "1pss67zzggxcb4vh6l1is17rm4vzdaid38kz4g8lxddmdh04j9mq")
-           ("aarch64-linux" "1mmygsjcaqi8v73w7hpl8508mvbsrfpf4x8yk5k1hr357fp1vw33"))))))
+           ("x86_64-linux" "03q7s89xdps79i8q4zb27za7pw5xpwai929c3b2z90hwv6frzfcf")
+           ("aarch64-linux" "0wmw9mp4w2hmia7wlhqdgl7w9wxk1k3rgd2mjv2773b24s4dvq99"))))))
     (build-system binary-build-system)
     (arguments
      (list
