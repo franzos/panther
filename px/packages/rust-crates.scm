@@ -5374,6 +5374,10 @@
   (crate-source "cssparser" "0.35.0"
                 "1am2mj4rddlbmi08drk7gv9m8vw47zgicld48kwp451sfgfix42f"))
 
+(define rust-cssparser-0.36.0
+  (crate-source "cssparser" "0.36.0"
+                "1ljplaynfd8p9y00ypy84il27n1q9rz5pdnsb7b3pf5bq3wirrns"))
+
 (define rust-cssparser-color-0.3.0
   (crate-source "cssparser-color" "0.3.0"
                 "09636n6ibx5x3ppvmcrpw33rkykg2nrhcr7bi7fjw48fijpgkvkf"))
@@ -20317,6 +20321,10 @@
   (crate-source "logos-derive" "0.15.1"
                 "0w5l4qm67b551pnx3dksbyia9mm339a53z4fsd13mvympjbrcpb0"))
 
+(define rust-lol-html-3.0.3
+  (crate-source "lol_html" "3.0.3"
+                "0l6kc0zai3awqxi5pvin39rgn1gwd5bjil08i0n2k15njy18j6v9"))
+
 (define rust-loom-0.7.2
   (crate-source "loom" "0.7.2"
                 "1jpszf9qxv8ydpsm2h9vcyvxvyxcfkhmmfbylzd4gfbc0k40v7j1"))
@@ -28122,6 +28130,10 @@
 (define rust-selectors-0.31.0
   (crate-source "selectors" "0.31.0"
                 "1dhgxvq8p6iald0iwlq2r5169d31iy75vyzwglp7vkxz8fpbd1an"))
+
+(define rust-selectors-0.37.0
+  (crate-source "selectors" "0.37.0"
+                "1fbk0652qq350nz7n392xxly57nma1v3qwj29rh0wzqn6mhamyic"))
 
 (define rust-self-cell-0.10.3
   (crate-source "self_cell" "0.10.3"
@@ -40375,6 +40387,8 @@
                rust-crunchy-0.2.4
                rust-crypto-common-0.1.7
                rust-crypto-common-0.2.2
+               rust-cssparser-0.36.0
+               rust-cssparser-macros-0.6.1
                rust-darling-0.20.11
                rust-darling-0.24.1
                rust-darling-core-0.20.11
@@ -40395,6 +40409,8 @@
                rust-dispatch2-0.3.1
                rust-displaydoc-0.2.7
                rust-downcast-rs-2.0.2
+               rust-dtoa-1.0.11
+               rust-dtoa-short-0.3.5
                rust-dunce-1.0.5
                rust-either-1.19.0
                rust-email-encoding-0.4.3
@@ -40512,6 +40528,7 @@
                rust-litemap-0.8.3
                rust-lock-api-0.4.14
                rust-log-0.4.35
+               rust-lol-html-3.0.3
                rust-lru-0.16.4
                rust-lru-0.18.5
                rust-lru-cache-0.1.2
@@ -40589,12 +40606,17 @@
                rust-pem-4.0.0
                rust-percent-encoding-2.3.2
                rust-phf-0.11.3
+               rust-phf-0.13.1
                rust-phf-0.14.0
+               rust-phf-codegen-0.13.1
                rust-phf-codegen-0.14.0
                rust-phf-generator-0.11.3
+               rust-phf-generator-0.13.1
                rust-phf-generator-0.14.0
                rust-phf-macros-0.11.3
+               rust-phf-macros-0.13.1
                rust-phf-shared-0.11.3
+               rust-phf-shared-0.13.1
                rust-phf-shared-0.14.0
                rust-pin-project-1.1.13
                rust-pin-project-internal-1.1.13
@@ -40680,6 +40702,7 @@
                rust-scopeguard-1.2.0
                rust-security-framework-3.7.0
                rust-security-framework-sys-2.17.0
+               rust-selectors-0.37.0
                rust-self-cell-1.3.0
                rust-semver-1.0.28
                rust-serde-1.0.229
@@ -40690,6 +40713,7 @@
                rust-serde-spanned-1.1.3
                rust-serde-urlencoded-0.7.1
                rust-serde-yaml-0.9.34+deprecated
+               rust-servo-arc-0.4.3
                rust-sfa-1.0.0
                rust-sha1-0.10.7
                rust-sha2-0.10.9
