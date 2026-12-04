@@ -3125,6 +3125,29 @@ is part of the AWS SDK for Ruby.")
     (home-page "https://github.com/aws/aws-sdk-ruby")
     (license license:asl2.0)))
 
+(define-public ruby-pry-byebug
+  (package
+    (name "ruby-pry-byebug")
+    (version "3.11.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/deivid-rodriguez/pry-byebug")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "15vv1lii895bq6bj7j69vh5dcjfaq1dsrk6dy4p40rwzrzdid6nb"))))
+    (build-system ruby-build-system)
+    (arguments (list #:tests? #f))
+    (propagated-inputs (list ruby-byebug ruby-pry))
+    (synopsis "Step-by-step debugging and stack navigation in Pry")
+    (description
+     "This package adds step-by-step debugging and stack navigation
+capabilities to @code{pry}, using @code{byebug}.")
+    (home-page "https://github.com/deivid-rodriguez/pry-byebug")
+    (license license:expat)))
+
 
 ;; The Metasploit Framework itself: installed as a source tree with wrapper
 ;; scripts.  Keeps bundler (config/boot.rb), resolving against the pinned gems
