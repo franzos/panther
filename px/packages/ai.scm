@@ -14,6 +14,7 @@
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages gtk)
+  #:use-module (gnu packages hardware)
   #:use-module (gnu packages libusb)
   #:use-module (gnu packages machine-learning)
   #:use-module (gnu packages parallel)
@@ -22,6 +23,7 @@
   #:use-module (gnu packages python)
   #:use-module (gnu packages regex)
   #:use-module (gnu packages serialization)
+  #:use-module (gnu packages tls)
   #:use-module (gnu packages webkit)
   #:use-module (guix build-system cargo)
   #:use-module (guix build-system cmake)
@@ -227,7 +229,7 @@ Linux support is currently in beta.")
 (define-public chatgpt
   (package
     (name "chatgpt")
-    (version "26.1120.50957")
+    (version "26.1201.41126")
     (source
      (origin
        (method url-fetch)
@@ -241,8 +243,8 @@ Linux support is currently in beta.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "1lk4wskg1cqrmvnyjadm7cj2hxv3j1j60ajqskahy1ynjvgkiaz8")
-           ("aarch64-linux" "129xc1lmm2a37875aa43jyd6is7hg8h28nc82kswa6yj2fddn6ni"))))))
+           ("x86_64-linux" "19jsd63mzhk8h1dl4p816df2wxcyq5hkkc626a1hb5k9d4qyfsnk")
+           ("aarch64-linux" "0nscc238mmh3w410zy4khpm05cmn3a2fgwbarfwm177pnh85ifyp"))))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -265,7 +267,11 @@ Linux support is currently in beta.")
                      "libGLESv2.so"
                      "libvk_swiftshader.so"
                      "libvulkan.so.1"
+                     "resources/node"
+                     "resources/native/browser-use-peer-authorization.node"
                      "resources/native/hid-topology-watcher.node"
+                     "resources/native/remote-control-device-key.node"
+                     "resources/native/shared-texture.node"
                      "resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node"
                      "resources/app.asar.unpacked/node_modules/node-pty/build/Release/pty.node"
                      (string-append "resources/app.asar.unpacked/node_modules/@parcel/watcher-linux-"
@@ -339,7 +345,7 @@ Linux support is currently in beta.")
                 (("share/chatgpt/ChatGPT\" ")
                  "share/chatgpt/ChatGPT\" --password-store=gnome-libsecret ")))))))
     (inputs
-     (list gdk-pixbuf libusb))
+     (list gdk-pixbuf libusb openssl tpm2-tss))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (home-page "https://developers.openai.com/codex/app")
     (synopsis "ChatGPT desktop client for Linux")
