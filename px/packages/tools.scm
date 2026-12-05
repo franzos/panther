@@ -94,7 +94,7 @@ automated coding assistance.")
 (define-public biome
   (package
     (name "biome")
-    (version "2.6.7")
+    (version "2.6.10")
     (source
      (origin
        (method git-fetch)
@@ -103,12 +103,12 @@ automated coding assistance.")
              (commit (string-append "@biomejs/biome@" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0yzw9nmnjbjrscikkfqnqx407hgfn0rjbk56akj10k6q29dlmdfl"))))
+        (base32 "1lf49hdiidlg9a97r3q04i79f9gw097p505ghnd0jzhxn56fga45"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
        #:tests? #f
-       #:rust ,rust-1.95
+       #:rust ,rust-1.98
        #:cargo-install-paths '("crates/biome_cli")
        #:phases
        (modify-phases %standard-phases
@@ -129,12 +129,19 @@ automated coding assistance.")
                (("^ *\"packages/babel-plugin-react-compiler-rust/native\",\n") ""))
              (for-each
               (lambda (crate)
-                (substitute* "crates/biome_react_compiler/Cargo.toml"
+                (substitute* "Cargo.toml"
                   (((string-append "^" crate "( *)= \\{ git = [^}]*\\}") _ spaces)
                    (string-append crate spaces
-                                  "= { path = \"../../../react-compiler/crates/"
+                                  "= { path = \"../react-compiler/crates/"
                                   crate "\" }"))))
               '("react_compiler" "react_compiler_ast" "react_compiler_hir"))))
+         (add-after 'unpack 'avoid-unstable-fs-set-times
+           (lambda _
+             ;; std::fs::set_times is unstable in rust-1.98; File::set_times
+             ;; is the stable equivalent.
+             (substitute* (find-files "crates" "^build\\.rs$")
+               (("fs::set_times\\(path, ")
+                "fs::File::options().write(true).open(path)?.set_times("))))
          (add-before 'build 'set-build-env
            (lambda* (#:key inputs #:allow-other-keys)
              ;; The crate version is "0.0.0"; the real version is injected
