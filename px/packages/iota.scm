@@ -29,7 +29,7 @@
 (define-public iota
   (package
     (name "iota")
-    (version "1.36.2")
+    (version "1.37.0")
     (source
      (origin
        (method url-fetch)
@@ -42,8 +42,8 @@
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "0q04xpy6qhjf5p9pdh7v9k5p6178bjf1yyd2l0qhqzkh21aa8ckl")
-           ("aarch64-linux" "0f8pmwpwbw2d3axq0fwkfz7qyaqy37hdf49cvpfbdmwvkr0lx5d7"))))))
+           ("x86_64-linux" "00yi51jsjqbnnixryifl17cawq2ss6qdl7nlnv9gqy90gp1zysc3")
+           ("aarch64-linux" "1dbxi2fb0lmm71p5lk22l93q65w050pnl0rsxfs44kckg1ijzffi"))))))
     (build-system binary-build-system)
     (arguments
      (list
