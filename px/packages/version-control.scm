@@ -479,14 +479,14 @@ assignment, transitions, comments, and search via JQL.")
 (define-public jj-vcs
   (package
     (name "jj-vcs")
-    (version "0.47.1")
+    (version "0.48.0")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "jj-cli" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "0pkipp9kv9qpdn8g3girjl9q7prrqiq36kfb7wc755qi25jz1whh"))))
+        (base32 "1sv4f05lpfx8d1pvjr64lzzb4vf0hz125z55cg6h40qwgada8nr7"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
