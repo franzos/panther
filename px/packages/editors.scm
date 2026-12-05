@@ -611,7 +611,7 @@ editors that support the Language Server Protocol.")
 (define-public antigravity
   (package
     (name "antigravity")
-    (version "2.37.0-6712985268387840")
+    (version "2.38.0-4725664708952064")
     (source
      (origin
        (method url-fetch)
@@ -621,7 +621,7 @@ editors that support the Language Server Protocol.")
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
         (base32
-         "1fcs0hg7pqicp1xiivwarh1mi22wzwbkdjds169jw5w2wqvdj5d4"))))
+         "0yz09zpbs3mj2lw1vzj7ai0f7v51qmmr2rpc73sglx2h3sdvcjky"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
