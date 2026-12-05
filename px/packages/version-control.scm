@@ -87,7 +87,7 @@ OAuth and app-password authentication and secure credential storage.")
 (define-public gh
   (package
     (name "gh")
-    (version "2.106.0")
+    (version "2.106.1")
     (source
      (origin
        (method url-fetch)
@@ -99,8 +99,8 @@ OAuth and app-password authentication and secure credential storage.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "0cx0b707jf1vgy7g07s2kzj81r79cbnysd1p9b2i6m32m6gl8xm4")
-           ("aarch64-linux" "0rrs4bx99mxnp7iv6fkgy66ki9dn0j3bi2qbplv5yd58w58hr2jy"))))))
+           ("x86_64-linux" "0v96alcr93q1j9ka53dkh6kb0n19b7flisi9nz7jv23c02kv3fhv")
+           ("aarch64-linux" "0910ny078fv2wz59j35gjdpjc398lk0lcnf9vlkvpr87n0n02qdn"))))))
     (build-system copy-build-system)
     (arguments
      '(#:install-plan
