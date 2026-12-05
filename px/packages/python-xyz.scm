@@ -475,13 +475,13 @@ the CSS counterpart to jsbeautifier.")
 (define-public djlint
   (package
     (name "djlint")
-    (version "1.54.2")
+    (version "1.54.5")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "djlint" version))
        (sha256
-        (base32 "0f7zqnh47g6fygnvb019i1fx9gnnx9yldpsfk8izw7mkn0y7iraf"))))
+        (base32 "0kvssyrp9n6fm5k2qqv3izwwpxh5pypfgy8i4x7pcaygn18p2j34"))))
     (build-system pyproject-build-system)
     (arguments
      (list
