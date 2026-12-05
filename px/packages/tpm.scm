@@ -83,7 +83,7 @@ and libtss2-tcti-mssim.")
 (define-public tpm2-tss
   (package
     (name "tpm2-tss")
-    (version "4.2.2")
+    (version "4.2.3")
     (source
      (origin
        (method url-fetch)
@@ -94,7 +94,7 @@ and libtss2-tcti-mssim.")
                            version
                            ".tar.gz"))
        (sha256
-        (base32 "0grw27qmkf0kpd8fxbylqaa7afrkhj6jdbhwfzzsib01xs4zqkmx"))))
+        (base32 "1rfsr1kq7zg909yj6s29pmimdbdzx087pk1y2323f76c7k53yf4c"))))
     (build-system gnu-build-system)
     ;; shadow provides groupadd, which configure requires for the tss user.
     (native-inputs (list pkg-config shadow))
