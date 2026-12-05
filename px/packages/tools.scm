@@ -683,14 +683,14 @@ project it finds.")
 (define-public cargo-deny
   (package
     (name "cargo-deny")
-    (version "0.22.2")
+    (version "0.22.3")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "cargo-deny" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "08b1xqjn9lyc9h52pd682kiih10k4kynhr8i8kfakps6x7padwkf"))))
+        (base32 "01nmryva5knrbpad35ld9fr837p9dp4kwhvl1mgg2vq754n0mh9r"))))
     (build-system cargo-build-system)
     (arguments
      (list

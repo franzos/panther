@@ -28884,6 +28884,10 @@
   (crate-source "sha2" "0.11.2"
                 "09wa50s0w1ik8s56s3vp0dbqqj00r7yk08bb70sz8lxwcxymq3jv"))
 
+(define rust-sha2-0.11.3
+  (crate-source "sha2" "0.11.3"
+                "072jwg7zdqv4b9v2mlprss2idxmwijcgq8s4hfzn8a6563a86042"))
+
 (define rust-sha2-0.7.1
   (crate-source "sha2" "0.7.1"
                 "183yhkj16i7yzdp8i7aavpy329vz5xrd502233bq8fn2whjbxdly"))
@@ -30596,6 +30600,10 @@
 (define rust-tame-index-0.28.0
   (crate-source "tame-index" "0.28.0"
                 "06d545b0ha3gjn31ipfq52iv84mwhk63sgbdhf89pc9ipc74z5d9"))
+
+(define rust-tame-index-0.28.1
+  (crate-source "tame-index" "0.28.1"
+                "0im166v9byd54cmxdm6lsj6p7mk375r4apaa1fhcf6cp7gz12c05"))
 
 (define rust-tantivy-0.25.0
   (crate-source "tantivy" "0.25.0"
@@ -42638,7 +42646,7 @@
                    rust-serde-core-1.0.229
                    rust-serde-derive-1.0.229
                    rust-serde-json-1.0.154
-                   rust-sha2-0.11.2
+                   rust-sha2-0.11.3
                    rust-shlex-2.0.1
                    rust-simd-adler32-0.3.10
                    rust-similar-2.7.0
@@ -42650,7 +42658,7 @@
                    rust-subtle-2.6.1
                    rust-syn-3.0.10
                    rust-synstructure-0.14.0
-                   rust-tame-index-0.28.0
+                   rust-tame-index-0.28.1
                    rust-tap-1.0.1
                    rust-target-lexicon-0.13.5
                    rust-tempfile-3.27.0
