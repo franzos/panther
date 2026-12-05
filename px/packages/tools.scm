@@ -338,7 +338,7 @@ programmers, with dashboards showing metrics and insights about coding habits.")
 (define-public stripe-cli
   (package
     (name "stripe-cli")
-    (version "1.55.17")
+    (version "1.56.0")
     (source
      (origin
        (method url-fetch)
@@ -352,9 +352,9 @@ programmers, with dashboards showing metrics and insights about coding habits.")
         (base32
          (match (or (%current-system) (%current-target-system))
            ("x86_64-linux"
-            "1k8bdj3pvniwmqwbwbdr5iq49yffkmmi00w4cx40jisfk8r4k83h")
+            "0ry35k7i6kzbwz13f4nqyxn5rf2zl1v3v3lkk477s7r5f24m1hc5")
            ("aarch64-linux"
-            "14g0q63qf62qlx93dhjjzn9kddrjfr35bclrphxfysgll158a7vb"))))))
+            "0hzbznyqvwd49wlffh0xcrzv3hbddkpk86fdcz6j5z548ijxr7m7"))))))
     (build-system binary-build-system)
     (arguments
      (list
