@@ -82,7 +82,7 @@ on OpenJDK 21.")
 (define-public forseti-unix
   (package
     (name "forseti-unix")
-    (version "0.2.34")
+    (version "0.2.35")
     (source
      (origin
        (method git-fetch)
@@ -91,7 +91,7 @@ on OpenJDK 21.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1nrax56hl9cd5ypvhdsi4x4q2fmgqnqchs956ciy8n8lqrb9cim7"))))
+        (base32 "05j4jxz2as830cizh7wcs9m107s4mvcm9r2sv5ny2aq1k6q3gj73"))))
     (build-system cargo-build-system)
     (arguments
      (list
