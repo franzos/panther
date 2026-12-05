@@ -69,7 +69,7 @@
 (define-public dnclient
   (package
     (name "dnclient")
-    (version "1.0.1")
+    (version "1.1.0")
     (source
      (origin
        (method url-fetch)
@@ -80,8 +80,8 @@
        (sha256
         (base32
          (match (dnclient-arch)
-           ("amd64" "0kpyi0c18yxp24k4wladzdsyhimirynbxb7h6q4029r9k8z46n2y")
-           ("arm64" "0ziwxlankp3qb8d1lcry7bfq59z28bp2wj8fj54mc8whk46bxfn6"))))))
+           ("amd64" "0y58dfps1hk0016j5vi1qcdil6fxdn0kq89yxxa2id5396p1rd0s")
+           ("arm64" "07cfi201na6njlcyh3ws6li8f23nf1lkbw6fzda4pl0pcfak2j3k"))))))
     (build-system binary-build-system)
     (arguments
      (list
