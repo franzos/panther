@@ -160,17 +160,17 @@ optimizations (thinLTO, PGO, AVX2), all codecs enabled (including HEVC), Widevin
 DRM support, and VA-API hardware video acceleration patches.")
     (license license:bsd-3)))
 
-(define ladybird-commit "962a077f55ae063fd1e5ef529ac1c22a87972af5")
+(define ladybird-commit "621938ed4f505f31384db75d246e44a4b3b0a117")
 
 (define ladybird-source
   (origin
     (method git-fetch)
     (uri (git-reference
           (url "https://github.com/LadybirdBrowser/ladybird")
-          (commit "2026.48.2")))
-    (file-name (git-file-name "ladybird" "2026.48.2"))
+          (commit "2026.49.1")))
+    (file-name (git-file-name "ladybird" "2026.49.1"))
     (sha256
-     (base32 "1502317084y7r8crvfld0jlbma2p7wqky171a6rwnqc6q11z2512"))))
+     (base32 "028clgq2iljbbi2qjsx2m280ykrrnvyxlhpg604xp0iikdph6vmn"))))
 
 (define-public zmij
   (package
@@ -296,6 +296,21 @@ math functions, at the revision Ladybird builds against.")
        (append brotli openssl
                `(,zstd "lib"))))
     (synopsis "curl built against OpenSSL, with Brotli and Zstandard")))
+
+(define-public simdutf-for-ladybird
+  (package
+    (inherit simdutf)
+    (name "simdutf")
+    (version "9.5.0")
+    (source
+     (origin
+       (inherit (package-source simdutf))
+       (uri (git-reference
+             (url "https://github.com/simdutf/simdutf")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0wggzrvnlmyg5kv4l7gv2zn89kr9mg5av9l9n55zxy1phjkidsbj"))))))
 
 (define-public skia-for-ladybird
   (let ((milestone "148")
@@ -643,7 +658,7 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
 (define-public ladybird
   (package
     (name "ladybird")
-    (version "2026.48.2")
+    (version "2026.49.1")
     (source ladybird-source)
     (build-system qt-build-system)
     (arguments
@@ -758,8 +773,10 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
             libjpeg-turbo
             libpng-apng
             libpsl
+            libva
             libwebp
             libxml2
+            libyuv
             llvm-libc-headers-for-ladybird
             mesa
             mimalloc-2
@@ -769,7 +786,7 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
             qtwayland
             sdl3
             simdjson
-            simdutf
+            simdutf-for-ladybird
             skia-for-ladybird
             sqlite-next                 ;3.39 fails with "SQL logic error"
             vulkan-headers

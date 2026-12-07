@@ -51314,6 +51314,7 @@
  (ladybird =>
            (list rust-adblock-0.13.5
                  rust-addr-0.15.6
+                 rust-adler2-2.0.1
                  rust-aead-0.5.2
                  rust-aes-0.8.4
                  rust-aes-gcm-0.10.3
@@ -51387,6 +51388,7 @@
                  rust-cpufeatures-0.3.1
                  rust-crc-3.4.0
                  rust-crc-catalog-2.5.0
+                 rust-crc32fast-1.5.5
                  rust-crossbeam-deque-0.8.8
                  rust-crossbeam-epoch-0.9.21
                  rust-crossbeam-utils-0.8.23
@@ -51419,6 +51421,7 @@
                  rust-errno-0.3.14
                  rust-farm64-0.0.2
                  rust-fastrand-2.5.0
+                 rust-fdeflate-0.3.7
                  rust-ff-0.14.0
                  rust-fiat-crypto-0.2.9
                  rust-fiat-crypto-0.3.0
@@ -51504,6 +51507,8 @@
                  rust-memchr-2.8.0
                  rust-memoffset-0.7.1
                  rust-minimal-lexical-0.2.1
+                 rust-miniz-oxide-0.8.9
+                 rust-miniz-oxide-0.9.1
                  rust-mio-1.2.4
                  rust-multiversion-no-op-1.0.0
                  rust-munge-0.4.7
@@ -51538,6 +51543,7 @@
                  rust-pin-utils-0.1.1
                  rust-pkcs8-0.11.0
                  rust-pkg-config-0.3.34
+                 rust-png-0.18.1
                  rust-poly1305-0.8.0
                  rust-polyval-0.6.2
                  rust-portable-atomic-1.15.0
@@ -51609,6 +51615,7 @@
                  rust-shlex-2.0.1
                  rust-signal-hook-registry-1.4.8
                  rust-signature-3.0.0
+                 rust-simd-adler32-0.3.10
                  rust-simdutf8-0.1.5
                  rust-slab-0.4.12
                  rust-smallvec-1.16.5
@@ -51685,14 +51692,24 @@
                  rust-winapi-util-0.1.11
                  rust-winapi-x86-64-pc-windows-gnu-0.4.0
                  rust-windows-0.54.0
+                 rust-windows-0.62.2
+                 rust-windows-collections-0.3.2
                  rust-windows-core-0.54.0
+                 rust-windows-core-0.62.2
+                 rust-windows-future-0.3.2
+                 rust-windows-implement-0.60.2
+                 rust-windows-interface-0.59.3
                  rust-windows-link-0.2.1
+                 rust-windows-numerics-0.3.1
                  rust-windows-result-0.1.2
+                 rust-windows-result-0.4.1
+                 rust-windows-strings-0.5.1
                  rust-windows-sys-0.45.0
                  rust-windows-sys-0.52.0
                  rust-windows-sys-0.61.2
                  rust-windows-targets-0.42.2
                  rust-windows-targets-0.52.6
+                 rust-windows-threading-0.2.1
                  rust-windows-aarch64-gnullvm-0.42.2
                  rust-windows-aarch64-gnullvm-0.52.6
                  rust-windows-aarch64-msvc-0.42.2
