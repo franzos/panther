@@ -9,6 +9,23 @@
 (channel-news
  (version 0)
 
+ (entry (commit "325ff4e5caaeafdfb374adcf823a815aa70679d2")
+        (title
+         (en "OpenSnitch application firewall packages and service"))
+        (body
+         (en "The channel now provides @code{opensnitch-daemon} and
+@code{opensnitch-ui} built from a fork that reports processes running from
+@file{/gnu/store} under the profile that links them, so path rules keep
+matching across upgrades.  The service is @code{opensnitch-service-type}
+in @code{(px services opensnitch)}; don't import it unqualified together
+with @code{(gnu services opensnitch)}.
+
+Its @code{ebpf-modules} field takes the eBPF process monitor objects:
+@code{opensnitch-ebpf-modules} for @code{linux-libre},
+@code{opensnitch-ebpf-modules-nongnu} for the nonguix kernel.  They must
+match the running kernel; otherwise the daemon falls back to the
+@file{/proc} monitor.  See \"OpenSnitch\" in the README.")))
+
  (entry (commit "82c5f74")
         (title
          (en "Sandboxed package variants"))
