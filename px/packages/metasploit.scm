@@ -3125,29 +3125,6 @@ is part of the AWS SDK for Ruby.")
     (home-page "https://github.com/aws/aws-sdk-ruby")
     (license license:asl2.0)))
 
-(define-public ruby-pry-byebug
-  (package
-    (name "ruby-pry-byebug")
-    (version "3.11.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/deivid-rodriguez/pry-byebug")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "15vv1lii895bq6bj7j69vh5dcjfaq1dsrk6dy4p40rwzrzdid6nb"))))
-    (build-system ruby-build-system)
-    (arguments (list #:tests? #f))
-    (propagated-inputs (list ruby-byebug ruby-pry))
-    (synopsis "Step-by-step debugging and stack navigation in Pry")
-    (description
-     "This package adds step-by-step debugging and stack navigation
-capabilities to @code{pry}, using @code{byebug}.")
-    (home-page "https://github.com/deivid-rodriguez/pry-byebug")
-    (license license:expat)))
-
 
 ;; The Metasploit Framework itself: installed as a source tree with wrapper
 ;; scripts.  Keeps bundler (config/boot.rb), resolving against the pinned gems
@@ -3164,7 +3141,7 @@ capabilities to @code{pry}, using @code{byebug}.")
 (define %msf-skip-flaky-tests
   (package-input-rewriting/spec
    (map (lambda (n) (cons n ruby-without-tests))
-        '("ruby-byebug" "ruby-pry-byebug" "ruby-ruby-prof"
+        '("ruby-ruby-prof"
           "ruby-memory-profiler" "ruby-puma"))))
 
 (define-public metasploit-framework
@@ -3187,11 +3164,38 @@ capabilities to @code{pry}, using @code{byebug}.")
       #:tests? #f
       #:modules '((guix build gnu-build-system)
                   (guix build utils)
+                  (ice-9 regex)
                   (srfi srfi-1))
       #:phases
       #~(modify-phases %standard-phases
           (delete 'configure)
           (delete 'build)
+          ;; Bundler refuses to start when a locked version is missing, so
+          ;; lock each gem to the version Guix provides.
+          (add-after 'unpack 'lock-input-gem-versions
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((installed
+                     (append-map
+                      (lambda (entry)
+                        (let ((d (string-append (cdr entry)
+                                                "/lib/ruby/vendor_ruby/specifications")))
+                          (if (directory-exists? d)
+                              (map (lambda (f) (basename f ".gemspec"))
+                                   (find-files d "\\.gemspec$"))
+                              '())))
+                      inputs)))
+                (substitute* "Gemfile.lock"
+                  (("^    ([^ ]+) \\(([0-9][^)]*)\\)" all name version)
+                   (let ((m (any (lambda (g)
+                                   (string-match
+                                    (string-append "^" (regexp-quote name)
+                                                   "-([0-9][^-]*)$")
+                                    g))
+                                 installed)))
+                     (if m
+                         (string-append "    " name " ("
+                                        (match:substring m 1) ")")
+                         all)))))))
           (replace 'install
             (lambda* (#:key inputs #:allow-other-keys)
               (let* ((share (string-append #$output "/share/metasploit-framework"))
@@ -3282,11 +3286,11 @@ capabilities to @code{pry}, using @code{byebug}.")
            ruby-aws-sdk-kms ruby-aws-sdk-s3 ruby-aws-sdk-iam ruby-jmespath
            ruby-aws-sigv4 ruby-aws-partitions ruby-aws-eventstream
            ruby-aws-sdk-core ruby-aws-sdk-ec2 ruby-afm ruby-base64
-           ruby-builder ruby-byebug ruby-chunky-png ruby-diff-lcs ruby-erb
+           ruby-builder ruby-chunky-png ruby-diff-lcs ruby-erb
            ruby-eventmachine ruby-fivemat ruby-hashery ruby-lint-roller
            ruby-logger ruby-loofah ruby-memory-profiler ruby-method-source
            ruby-multi-json ruby-mutex-m ruby-netrc ruby-net-sftp
-           ruby-pry-byebug ruby-racc ruby-rackup ruby-rainbow ruby-rake
+           ruby-racc ruby-rackup ruby-rainbow ruby-rake
            ruby-redcarpet ruby-rest-client ruby-rspec ruby-rspec-rerun
            ruby-ruby2-keywords ruby-ruby-prof ruby-sawyer ruby-securerandom
            ruby-thor ruby-timeout ruby-tsort ruby-unicode-display-width))
