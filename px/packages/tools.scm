@@ -388,14 +388,14 @@ resources.  This package installs the upstream statically linked binary.")
 (define-public envstash
   (package
     (name "envstash")
-    (version "0.1.12")
+    (version "0.1.13")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "envstash" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "1yl66gkmhpcvfqhp87dxp337kwz7lq400vgl71ggi2pvxdsrq81g"))))
+        (base32 "18jj63i0b6vlf6699a0p8qwny7jf5adj24d75klfqy4zb1d6v9q4"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
