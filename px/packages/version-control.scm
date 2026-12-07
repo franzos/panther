@@ -48,17 +48,17 @@
 (define-public bitbucket-cli
   (package
     (name "bitbucket-cli")
-    (version "0.41.1")
+    (version "0.42.0")
     (source (origin
               (method go-fetch-vendored)
               (uri (go-git-reference
                     (url "https://github.com/avivsinai/bitbucket-cli")
                     (commit (string-append "v" version))
                     (sha (base32
-                          "1gacx8nzxahrcrjn4phic0vig75h5d3l9vyvf503fzqdxyypj5nf"))))
+                          "1qgr1q4ik6y5sn1xg7qvg4z0rfnd3sfnq1l96gib5w72pribi05f"))))
               (sha256
                (base32
-                "0lf6dp81gqs0w00xr64x4l6cf8q12cd9cslh01sx6vr3mh4wgj62"))))
+                "136mrk06gz3gxhjz4j07xcg7ipraq4pmfhj5x4l1mw80m9i80q2c"))))
     (build-system go-build-system)
     (arguments
      (list
