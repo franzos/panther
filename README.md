@@ -920,6 +920,51 @@ herd restart usbguard   # Reload after editing rules.conf by hand
 
 **Hardening:** The daemon is launched with `-C` (drop capabilities after startup) and `-W` (seccomp syscall allowlist). The D-Bus configuration and Polkit action from the `usbguard` package are registered automatically, so `usbguard-dbus` and desktop front-ends work without extra wiring.
 
+### OpenSnitch
+
+Runs `opensnitchd`, the [OpenSnitch](https://github.com/evilsocket/opensnitch) application firewall, built from the fork at [franzos/opensnitch](https://github.com/franzos/opensnitch). The channel provides `opensnitch-daemon` and `opensnitch-ui` from that fork, the eBPF process monitor objects as kernel-specific packages (`opensnitch-ebpf-modules` for `linux-libre`, `opensnitch-ebpf-modules-nongnu` for the nonguix `linux`, and `opensnitch-ebpf-modules-for` to build them against any other kernel), and `opensnitch-service-type` in `(px services opensnitch)`.
+
+The fork reports a process running from `/gnu/store/...` under the profile that links it: the system profile (`/run/current-system/profile/bin/curl`), or the process owner's `guix-home` or `guix-profile` profile under `/var/guix/profiles/per-user/<user>/`. A path rule written against that path keeps matching after an upgrade changes the store path. Only binaries linked from one of those profiles are covered; anything else is still reported by its store path.
+
+**Usage:**
+
+```scheme
+(use-modules (px services opensnitch)
+             ((px packages networking)
+              #:select (opensnitch-ebpf-modules opensnitch-ui)))
+
+(operating-system
+  ;; ...
+  (packages (cons opensnitch-ui %base-packages))
+  (services
+   (cons (service opensnitch-service-type
+                  (opensnitch-configuration
+                   (ebpf-modules opensnitch-ebpf-modules)))
+         %base-services)))
+```
+
+On the nonguix kernel, use `opensnitch-ebpf-modules-nongnu` instead. For a custom kernel, `(opensnitch-ebpf-modules-for my-kernel "opensnitch-ebpf-modules-custom")` returns a package built against `my-kernel`.
+
+**The eBPF modules must match the running kernel.** The objects only load into the kernel they were built for. A mismatch doesn't stop the daemon - it quietly falls back to the `/proc` monitor. Check `/var/log/opensnitchd.log` after a start: a failed load logs the warning `error starting ebpf monitor method`. With `(log-level 1)` the log also names the method in use, `Process monitor method ebpf` or `Process monitor method /proc`.
+
+**Don't import `(gnu services opensnitch)` and `(px services opensnitch)` unqualified together.** Both export `opensnitch-configuration` and `opensnitch-service-type`, the last import wins, and with the Guix one winning the `ebpf-modules` field fails as unknown. `(use-service-modules ... opensnitch)` pulls in the Guix module, so leave `opensnitch` out of it.
+
+**Configuration options:**
+
+The px service takes every field of Guix's `opensnitch-configuration` (see the Guix manual), and changes these:
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `opensnitch` | `opensnitch-daemon` (px, the fork) | The daemon package |
+| `ebpf-modules` | `#f` | Package with the eBPF objects under `lib/opensnitchd/ebpf`, or `#f` to let the daemon search its default locations |
+
+**Service management:**
+
+```bash
+sudo herd status opensnitch   # Check status
+opensnitch-ui                 # Listens on unix:///tmp/osui.sock; the daemon connects to it
+```
+
 ### AIDE
 
 Runs an [AIDE](https://aide.github.io/) file integrity check on a schedule. The baseline database lives in a git repository under `/var/lib/aide`, so every accepted baseline stays on record, and each run appends its result to `/var/log/aide.log`. The baseline is never updated by the timer: review the diff, then run `aide-accept`, which the service puts on PATH.

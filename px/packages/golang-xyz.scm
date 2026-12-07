@@ -3,6 +3,7 @@
 
 (define-module (px packages golang-xyz)
   #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (guix gexp)
   #:use-module (guix packages)
   #:use-module (guix git-download)
   #:use-module (guix build-system go)
@@ -13,6 +14,54 @@
   #:use-module (gnu packages golang-web)
   #:use-module (gnu packages golang-xyz)
   #:use-module (gnu packages vpn))
+
+;; Guix has 0.16.0, which fails to load programs on Linux 7.1 and later.
+(define-public go-github-com-cilium-ebpf
+  (package
+    (inherit (@ (gnu packages golang-xyz) go-github-com-cilium-ebpf))
+    (name "go-github-com-cilium-ebpf")
+    (version "0.22.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/cilium/ebpf")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1hw6p5v05aj2m71a38kin9s9qqis5145v7ifzx91xqnjx3w88wka"))))
+    (arguments
+     (substitute-keyword-arguments
+         (package-arguments
+          (@ (gnu packages golang-xyz) go-github-com-cilium-ebpf))
+       ((#:test-flags _)
+        #~(list "-skip"
+                (string-join
+                 (list "TestNewEvent"
+                       "TestFSType"
+                       "TestEventID"
+                       "TestSanitizePath"
+                       "TestGetTracefsPath"
+                       ;; The build sandbox has no bpf() or kallsyms addresses.
+                       "^TestBPF$"
+                       "TestAssignAddressesCaching"
+                       #$@(if (target-x86?)
+                              '("TestAuxvVDSOMemoryAddress/auxv64le.bin"
+                                "TestUnsafeB.*/.*_with_trailing_padding"
+                                "TestUnsafeB.*/.*_with_interspersed_padding"
+                                "TestUnsafeB.*/.*_between_slice_entries"
+                                "TestUnsafeB.*/.*_between_array_entries")
+                              '())
+                       #$@(if (target-arm?)
+                              '("TestVDSOVersion"
+                                "TestCurrentKernelVersion")
+                              '()))
+                 "|")))))
+    (propagated-inputs
+     (modify-inputs (package-propagated-inputs
+                     (@ (gnu packages golang-xyz) go-github-com-cilium-ebpf))
+       (delete "go-golang-org-x-exp")
+       (append go-golang-org-x-sync)))))
 
 (define-public go-github-com-rxwycdh-rxhash
   (package

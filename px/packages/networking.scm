@@ -12,6 +12,7 @@
   #:use-module (guix build-system cargo)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system go)
+  #:use-module (guix build-system linux-module)
   #:use-module (guix build-system pyproject)
   #:use-module (guix download)
   #:use-module (guix git-download)
@@ -40,6 +41,7 @@
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages jemalloc)
   #:use-module (gnu packages linux)
+  #:use-module (gnu packages llvm)
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages networking)
   #:use-module (gnu packages nss)
@@ -1070,3 +1072,86 @@ interface (@command{mitmweb}).")
                            version ".tar.xz"))
        (sha256
         (base32 "0cqy1gjczf2mbgp5h0zm0xqkf5g4cbaq0rysayr3kaw9h94jw63x"))))))
+
+(define-public opensnitch-daemon
+  (let ((commit "553fc2e2304794dbcbc1259a4fa1caa7bb58f1b9")
+        (revision "0")
+        (base (@ (gnu packages networking) opensnitch-daemon)))
+    (package
+      (inherit base)
+      (version (git-version "1.9.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/franzos/opensnitch")
+               (commit commit)))
+         (file-name (git-file-name "opensnitch" version))
+         (sha256
+          (base32 "11hm91dq1mmx37mwliz7clmm2kc6z8l76rcnlws7jlw5yvf6lyav"))))
+      (native-inputs
+       (modify-inputs (package-native-inputs base)
+         (replace "go-github-com-cilium-ebpf"
+           (@ (px packages golang-xyz) go-github-com-cilium-ebpf))
+         (prepend go-github-com-google-uuid))))))
+
+(define-public opensnitch-ui
+  (package
+    (inherit (@ (gnu packages networking) opensnitch-ui))
+    (version (package-version opensnitch-daemon))
+    (source (package-source opensnitch-daemon))))
+
+(define-public (opensnitch-ebpf-modules-for kernel name)
+  "Return a package called NAME holding the OpenSnitch eBPF objects built
+against KERNEL."
+  (package
+    (name name)
+    (version (package-version opensnitch-daemon))
+    (source (package-source opensnitch-daemon))
+    (build-system linux-module-build-system)
+    (arguments
+     (list
+      #:linux kernel
+      #:tests? #f
+      #:phases
+      #~(modify-phases %standard-phases
+          (replace 'build
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((kdir (search-input-directory inputs "lib/modules/build")))
+                ;; The Makefile maps i686 and x86_64 to x86, but not i386.
+                (when (equal? (getenv "ARCH") "i386")
+                  (setenv "ARCH" "x86"))
+                (invoke "make" "-C" "ebpf_prog"
+                        (string-append "KERNEL_DIR=" kdir)
+                        (string-append "KERNEL_HEADERS=" kdir)
+                        (string-append "KERNEL_VER=" #$(package-version kernel))
+                        (string-append "KERNEL_ARCH="
+                                       #$(car (string-split
+                                               (or (%current-target-system)
+                                                   (%current-system))
+                                               #\-)))
+                        "CC=clang"))))
+          (replace 'install
+            (lambda _
+              (let ((dest (string-append #$output "/lib/opensnitchd/ebpf")))
+                (for-each (lambda (object)
+                            (install-file object dest)
+                            (invoke "llvm-strip" "-g"
+                                    (string-append dest "/" (basename object))))
+                          (find-files "ebpf_prog" "\\.o$")))))
+          (delete 'strip))))
+    (native-inputs (list clang llvm))
+    (home-page "https://github.com/evilsocket/opensnitch")
+    (synopsis "OpenSnitch eBPF process monitor modules")
+    (description
+     "This package provides the eBPF objects the OpenSnitch daemon loads to
+follow process, connection and DNS events from the kernel.  The objects only
+load into the kernel they were built against.")
+    (license license:gpl3+)))
+
+(define-public opensnitch-ebpf-modules
+  (opensnitch-ebpf-modules-for linux-libre "opensnitch-ebpf-modules"))
+
+(define-public opensnitch-ebpf-modules-nongnu
+  (opensnitch-ebpf-modules-for (@ (nongnu packages linux) linux)
+                               "opensnitch-ebpf-modules-nongnu"))
