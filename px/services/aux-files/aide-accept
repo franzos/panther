@@ -66,6 +66,7 @@ if git -C "$STATE" diff --cached --quiet; then
 fi
 
 msg="accept: baseline updated $(date -Iseconds) on $host"
-git -C "$STATE" commit -q -m "$msg"
+# Under sudo git reads the caller's config; a gpgsign there fails without gpg on PATH.
+git -C "$STATE" -c commit.gpgsign=false commit -q -m "$msg"
 log "$msg"
 echo "New baseline committed."

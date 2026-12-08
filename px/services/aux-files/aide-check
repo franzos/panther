@@ -45,7 +45,7 @@ if [[ ! -f "$DB" ]]; then
     fi
     mv "$NEWDB" "$DB"
     git -C "$STATE" add -A
-    git -C "$STATE" commit -q -m "init: baseline $(date -Iseconds) on $host"
+    git -C "$STATE" -c commit.gpgsign=false commit -q -m "init: baseline $(date -Iseconds) on $host"
     log "baseline committed"
     exit 0
 fi
