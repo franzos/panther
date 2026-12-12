@@ -49,7 +49,7 @@
 (define-public rapidraw
   (package
     (name "rapidraw")
-    (version "1.7.2")
+    (version "1.7.3")
     (source
      (origin
        (method url-fetch)
@@ -57,7 +57,7 @@
              "https://github.com/CyberTimon/RapidRAW/releases/download/v"
              version "/03_RapidRAW_v" version "_ubuntu-24.04_amd64.deb"))
        (sha256
-        (base32 "14lf06yncn09ma7rx0cl0v54j7005mmc81w4hxdc2cblbwkkp7q9"))))
+        (base32 "1nr2qz1c7wswxckrplv3dxpfyqma9ncpsnj7d6kg2d0dg64rlgy8"))))
     (build-system binary-build-system)
     (arguments
      `(#:patchelf-plan `(("usr/bin/RapidRAW"
