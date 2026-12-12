@@ -28672,6 +28672,10 @@
   (crate-source "serde_json" "1.0.154"
                 "1mjby21g8fxhrsfp73yz8wg6n2f4h23ah0nczds409l53f5wrsg7"))
 
+(define rust-serde-json-1.0.157
+  (crate-source "serde_json" "1.0.157"
+                "1k5rgrb1glikgq6gqn0lb9zgmj6v6gc1wp5px74xyn2bhpbhgg6y"))
+
 (define rust-serde-path-to-error-0.1.16
   (crate-source "serde_path_to_error" "0.1.16"
                 "19hlz2359l37ifirskpcds7sxg0gzpqvfilibs7whdys0128i6dg"))
@@ -45402,7 +45406,7 @@
                       rust-serde-1.0.229
                       rust-serde-core-1.0.229
                       rust-serde-derive-1.0.229
-                      rust-serde-json-1.0.151
+                      rust-serde-json-1.0.157
                       rust-serde-spanned-1.1.1
                       rust-sha2-0.11.0
                       rust-sharded-slab-0.1.7
