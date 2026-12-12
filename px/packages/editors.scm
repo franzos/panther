@@ -449,7 +449,7 @@ predictive code completion, and integrations with development workflows.")
 (define-public zed
   (package
     (name "zed")
-    (version "1.31.0")
+    (version "1.32.0")
     (source #f)
     (build-system binary-build-system)
     (arguments
@@ -517,9 +517,9 @@ predictive code completion, and integrations with development workflows.")
                    (base32
                     (match (or (%current-system) (%current-target-system))
                       ("x86_64-linux"
-                       "1drb6afai6igqcldrx445nhfc2cqzydln7yp42giw9q61g8fghr4")
+                       "0712m31dnkbz73psaf8lzq2srmyhb79xmhf6g5rr9k4j3wzln5nf")
                       ("aarch64-linux"
-                       "16nq6mq286dwm493b65yw6nm7gl41ypy7gb3z2csdkzkncsi08av"))))))
+                       "0whkmqg1s58gl4k3cmdcp4f9302c1nm0lbnkawr0jydqjvz3n5sx"))))))
               ("bash-minimal" ,bash-minimal)
               ("glib" ,glib)
               ("gtk+" ,gtk+)
