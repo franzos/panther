@@ -40816,6 +40816,7 @@
                rust-lettre-0.11.23
                rust-levenshtein-automata-0.2.1
                rust-libc-0.2.191
+               rust-libmimalloc-sys-0.1.49
                rust-linked-hash-map-0.5.6
                rust-linux-raw-sys-0.12.1
                rust-litemap-0.8.3
@@ -40841,6 +40842,7 @@
                rust-measure-time-0.9.0
                rust-memchr-2.8.3
                rust-memmap2-0.9.12
+               rust-mimalloc-0.1.52
                rust-mime-0.3.18
                rust-mime-guess-2.0.5
                rust-minimal-lexical-0.2.1
