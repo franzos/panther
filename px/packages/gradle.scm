@@ -10,7 +10,7 @@
 (define-public gradle-8
   (package
     (inherit gradle)
-    (version "8.14.8")
+    (version "8.14.9")
     (source
      (origin
        (method url-fetch)
@@ -18,7 +18,7 @@
              "https://services.gradle.org/distributions/gradle-"
              version "-bin.zip"))
        (sha256
-        (base32 "0lgngaf7bwy7yn344i5sjwc0zsk2hxa4ifz61hnnvjn35xlqknll"))))))
+        (base32 "1zxq9k3ifn1wax4z966x5gzpdcaksq09q8180mk0zq75krhhsjx7"))))))
 
 (define-public gradle-7
   (package
