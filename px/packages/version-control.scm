@@ -316,7 +316,7 @@ Python and uses Qt for its interface.")
 (define-public gitkraken
   (package
     (name "gitkraken")
-    (version "12.7.0")
+    (version "12.7.1")
     (source
      (origin
        (method url-fetch)
@@ -325,7 +325,7 @@ Python and uses Qt for its interface.")
              version "/gitkraken-amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "0jn8g5wig2px9886ad6pr459wz9vmpbzc22rp8l54anrwg2rnrys"))))
+        (base32 "0zjvx53wd8nxz9kdsxr2d7830ldc825a912wyirmqndjgja1i86v"))))
     (supported-systems '("x86_64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
@@ -337,8 +337,7 @@ Python and uses Qt for its interface.")
            '(("share/gitkraken/gitkraken" (("out" "/share/gitkraken")))
              "share/gitkraken/chrome_crashpad_handler")
            (map (lambda (file) (string-append app file))
-                '("node_modules/@axosoft/nodegit/build/Release/nodegit.node"
-                  "node_modules/native-keymap/build/Release/keymapping.node"
+                '("node_modules/native-keymap/build/Release/keymapping.node"
                   "git/bin/git"
                   "git/bin/scalar"
                   "git/libexec/git-core/git"
