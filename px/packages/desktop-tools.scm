@@ -396,7 +396,7 @@ integration with various productivity tools.")
 (define-public appflowy
   (package
     (name "appflowy")
-    (version "0.15.1")
+    (version "0.15.2")
     (source
      (origin
        (method url-fetch)
@@ -404,7 +404,7 @@ integration with various productivity tools.")
              "https://github.com/AppFlowy-IO/AppFlowy/releases/download/"
              version "/AppFlowy-" version "-linux-x86_64.deb"))
        (sha256
-        (base32 "01qdy7sddwywdmqirlqjsap30svv3jsyw3xgnmifbnxhpihad01m"))))
+        (base32 "10agj694bff47y6302hpi276khlqyr4g7xfj390sgslq7n3gh39l"))))
     (supported-systems '("x86_64-linux"))
     (build-system binary-build-system)
     (arguments
