@@ -354,7 +354,7 @@ endif ()\n"
 (define-public slack-desktop
   (package
     (name "slack-desktop")
-    (version "4.53.292")
+    (version "4.53.304")
     (source
      (origin
        (method url-fetch)
@@ -363,7 +363,7 @@ endif ()\n"
          "https://downloads.slack-edge.com/desktop-releases/linux/x64/"
          version "/slack-desktop-" version "-amd64.deb"))
        (sha256
-        (base32 "1z8hr4sc2x84c6z5lb7k2ndqd2gdgfi8my47l8kpbhgb2mynlcf6"))))
+        (base32 "02fkyrdpqhnl332b62rsninq912rdcqy1896972jn1lgljcllias"))))
     (supported-systems '("x86_64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
