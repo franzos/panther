@@ -522,7 +522,7 @@ and under your control.")
 (define-public rustdesk
   (package
     (name "rustdesk")
-    (version "1.5.3")
+    (version "1.5.5")
     (source
      (origin
        (method url-fetch)
@@ -540,8 +540,8 @@ and under your control.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "109vgfwmrwpzx6alrylydwm2lwdhbfhvqlf380jkahzxclpns2c1")
-           ("aarch64-linux" "06dfhayzljxhr53vlf8fi0ysj6n5bnpmj4rd7hq2wpnlrk9yi1gs"))))))
+           ("x86_64-linux" "0vzjyi9c9yzyl4g495hmlk4d5n4z5hrzazi8f08hcbh4217dh6im")
+           ("aarch64-linux" "0815bngbkvb9gnrz7bxkc8xnj43mqisi015pyq3a6i3qdc85z7ix"))))))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system binary-build-system)
     (arguments
