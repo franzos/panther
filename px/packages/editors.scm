@@ -50,7 +50,7 @@
 (define-public vscode
   (package
     (name "vscode")
-    (version "1.149.0")
+    (version "1.150.0")
     (source
      #f)
     (build-system binary-build-system)
@@ -205,7 +205,7 @@
                                                  out) ":"))))) #t)))))
     (native-inputs `(("tar" ,tar)))
     (inputs `(("vscode" ,(make-vscode-release-asset version "vscode"
-                          "0ilxw5adz3hd273yhds282nn726y8yzr6r95fpa23qgm0iqx7ppi"))
+                          "018icrsxhp2mlq3j54xrwj05jpwjl0ksvx199jbfl0pjyzzb5jgf"))
               ("gcc:lib" ,gcc "lib")
               ("gcc" ,gcc "lib")
               ("glib" ,glib)
