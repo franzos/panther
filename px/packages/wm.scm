@@ -177,7 +177,7 @@ C++ rewrite.")
 (define-public noctalia-5
   (package
     (name "noctalia-5")
-    (version "5.6.0")
+    (version "5.7.0")
     (source
      (origin
        (method git-fetch)
@@ -186,7 +186,7 @@ C++ rewrite.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0phqv5i0xxx4w1jz8dm6hzi3p2cdq4h6sl3c80hvncykzmsph6yw"))))
+        (base32 "06y3jcq27b918sdfrs4c2i7nwh5gfcyxjfr3f6n55cxgw7ja523i"))))
     (build-system meson-build-system)
     (arguments
      (list
