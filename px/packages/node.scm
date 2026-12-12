@@ -16,7 +16,7 @@
 (define-public pnpm
   (package
     (name "pnpm")
-    (version "12.26.0")
+    (version "12.29.0")
     (source
      (origin
        (method url-fetch)
@@ -32,9 +32,9 @@
          (match (or (%current-system)
                     (%current-target-system))
            ("x86_64-linux"
-            "00j49qxn6xm4g23ksqcgzbf9skl99z1n7rd649bknxl6kln429qv")
+            "1bqynsw3sinxw5m1awsa06r55g8hb54hjx3y3ldhs42dadpm6fx5")
            ("aarch64-linux"
-            "0bhww2br42zah89k03q0j2v0420v1hf7vmzyfyax1hrrg7mnf5rj"))))))
+            "1ql0jwsxf50khwc40n4ybyc0sf5sqp7h2m8vhz4k6cpjl7wimnk2"))))))
     (build-system binary-build-system)
     (arguments
      `(#:patchelf-plan `(("pnpm" ("glibc" "gcc:lib")))
