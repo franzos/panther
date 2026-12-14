@@ -211,7 +211,7 @@ brand icons for easy, scalable vector graphics on websites and beyond.")
 (define-public qtforkawesome
   (package
     (name "qtforkawesome")
-    (version "0.3.4")
+    (version "0.3.5")
     (source
      (origin
        (method url-fetch)
@@ -219,7 +219,7 @@ brand icons for easy, scalable vector graphics on websites and beyond.")
              "https://github.com/Martchus/qtforkawesome/archive/refs/tags/v"
              version ".tar.gz"))
        (sha256
-        (base32 "0fzji348vfb384ada8687slrwldxz5g3swwnq9p16jml138284q0"))))
+        (base32 "014qihrdmyhr7xc5cgrp996scm5cnl3nx1ijs6ayiv4ns0jywcj1"))))
     (build-system cmake-build-system)
     (native-inputs (list qtutilities
                          cpputilities
