@@ -28794,6 +28794,10 @@
   (crate-source "serde" "1.0.229"
                 "1fp04fq4a79bpm61xz1zy0pbz4kpc7d771zii1k3inmszq55jj21"))
 
+(define rust-serde-1.0.230
+  (crate-source "serde" "1.0.230"
+                "1agphjlp1ay4cakcyjnniwpyc3kn3k980d3p1k771rqyc2sahdw4"))
+
 (define rust-serde-arrays-0.2.0
   (crate-source "serde_arrays" "0.2.0"
                 "1pyrv3f0ccfss4gqsw5j8fh0xh0f4snm6j6irkdf6kzaqncnp8cl"))
@@ -28821,6 +28825,10 @@
 (define rust-serde-core-1.0.229
   (crate-source "serde_core" "1.0.229"
                 "0j1ajiha76h3nmd976il9li6975k121xa7jb39ws8n0yqp4s5p37"))
+
+(define rust-serde-core-1.0.230
+  (crate-source "serde_core" "1.0.230"
+                "0a4xgplrx7pi5c4bhr68cgkfw90n9xg6jscnv78kin5hv7sbil8h"))
 
 (define rust-serde-derive-1.0.168
   (crate-source "serde_derive" "1.0.168"
@@ -28873,6 +28881,10 @@
 (define rust-serde-derive-1.0.229
   (crate-source "serde_derive" "1.0.229"
                 "0j4k63i7h1bikxwz2c89ig0hrwbnl9mz1czn85xx99x5cc9dg9g7"))
+
+(define rust-serde-derive-1.0.230
+  (crate-source "serde_derive" "1.0.230"
+                "0pmqrwi79ni485v1cm8pai5qyvg9kcydapahy2qij7rx9akprbmh"))
 
 (define rust-serde-derive-internals-0.29.0
   (crate-source "serde_derive_internals" "0.29.0"
@@ -45559,7 +45571,7 @@
                      rust-cpufeatures-0.3.0
                      rust-crypto-common-0.1.7
                      rust-crypto-common-0.2.2
-                     rust-ctutils-0.4.2
+                     rust-ctutils-0.4.8
                      rust-deadpool-0.12.3
                      rust-deadpool-runtime-0.1.4
                      rust-digest-0.10.7
@@ -45574,7 +45586,7 @@
                      rust-find-msvc-tools-0.1.9
                      rust-fnv-1.0.7
                      rust-foldhash-0.2.0
-                     rust-form-urlencoded-1.2.2
+                     rust-form-urlencoded-1.2.3
                      rust-fs-extra-1.3.0
                      rust-futures-0.3.33
                      rust-futures-channel-0.3.33
@@ -45591,7 +45603,7 @@
                      rust-h2-0.4.19
                      rust-hashbrown-0.16.1
                      rust-hashbrown-0.17.1
-                     rust-hashlink-0.11.1
+                     rust-hashlink-0.12.2
                      rust-hermit-abi-0.5.2
                      rust-hmac-0.13.0
                      rust-http-1.5.0
@@ -45624,7 +45636,7 @@
                      rust-lazy-static-1.5.0
                      rust-libc-0.2.189
                      rust-libnss-0.9.0.34ceb19
-                     rust-libsqlite3-sys-0.37.0
+                     rust-libsqlite3-sys-0.39.1
                      rust-linux-raw-sys-0.12.1
                      rust-litemap-0.8.2
                      rust-log-0.4.33
@@ -45639,13 +45651,13 @@
                      rust-password-hash-0.5.0
                      rust-pastey-0.2.3
                      rust-percent-encoding-2.3.2
-                     rust-pin-project-lite-0.2.17
+                     rust-pin-project-lite-0.2.19
                      rust-pkg-config-0.3.33
                      rust-potential-utf-0.1.5
                      rust-proc-macro2-1.0.107
                      rust-quinn-0.11.11
                      rust-quinn-proto-0.11.19
-                     rust-quinn-udp-0.5.15
+                     rust-quinn-udp-0.5.16
                      rust-quote-1.0.47
                      rust-r-efi-6.0.0
                      rust-rand-0.10.2
@@ -45658,26 +45670,26 @@
                      rust-reqwest-0.13.4
                      rust-ring-0.17.14
                      rust-rsqlite-vfs-0.1.1
-                     rust-rusqlite-0.39.0
+                     rust-rusqlite-0.41.1
                      rust-rustc-hash-2.1.3
                      rust-rustc-version-0.4.1
-                     rust-rustix-1.1.4
+                     rust-rustix-1.1.6
                      rust-rustls-0.23.46
                      rust-rustls-native-certs-0.8.4
                      rust-rustls-pki-types-1.15.1
                      rust-rustls-platform-verifier-0.7.0
                      rust-rustls-platform-verifier-android-0.1.1
-                     rust-rustls-webpki-0.103.15
+                     rust-rustls-webpki-0.103.16
                      rust-rustversion-1.0.23
                      rust-same-file-1.0.6
                      rust-schannel-0.1.29
                      rust-security-framework-3.7.0
                      rust-security-framework-sys-2.17.0
                      rust-semver-1.0.28
-                     rust-serde-1.0.229
-                     rust-serde-core-1.0.229
-                     rust-serde-derive-1.0.229
-                     rust-serde-json-1.0.151
+                     rust-serde-1.0.230
+                     rust-serde-core-1.0.230
+                     rust-serde-derive-1.0.230
+                     rust-serde-json-1.0.157
                      rust-serde-spanned-1.1.1
                      rust-sha2-0.11.0
                      rust-sharded-slab-0.1.7
@@ -45702,7 +45714,7 @@
                      rust-tinystr-0.8.3
                      rust-tinyvec-1.12.0
                      rust-tinyvec-macros-0.1.1
-                     rust-tokio-1.53.1
+                     rust-tokio-1.54.1
                      rust-tokio-macros-2.7.2
                      rust-tokio-rustls-0.26.4
                      rust-tokio-util-0.7.19
@@ -45723,7 +45735,7 @@
                      rust-typenum-1.20.1
                      rust-unicode-ident-1.0.24
                      rust-untrusted-0.9.0
-                     rust-url-2.5.8
+                     rust-url-2.5.9
                      rust-utf8-iter-1.0.4
                      rust-valuable-0.1.1
                      rust-vcpkg-0.2.15
@@ -45738,7 +45750,7 @@
                      rust-wasm-bindgen-shared-0.2.126
                      rust-web-sys-0.3.103
                      rust-web-time-1.1.0
-                     rust-webpki-root-certs-1.0.9
+                     rust-webpki-root-certs-1.0.11
                      rust-winapi-util-0.1.11
                      rust-windows-link-0.2.1
                      rust-windows-sys-0.52.0
