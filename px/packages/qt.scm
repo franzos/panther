@@ -156,7 +156,7 @@
 (define-public qtutilities
   (package
     (name "qtutilities")
-    (version "6.23.0")
+    (version "6.24.0")
     (source
      (origin
        (method url-fetch)
@@ -164,7 +164,7 @@
              "https://github.com/Martchus/qtutilities/archive/refs/tags/v"
              version ".tar.gz"))
        (sha256
-        (base32 "0y3s6j6g5xqxcnmbif2zvbpjdn2zhhl8cak1v9g8n9w0w00l765f"))))
+        (base32 "0iarxp8aykvbl6ykv7mnp1di2631vrwm39pq87hfqzg7axhvan6m"))))
     (build-system cmake-build-system)
     (native-inputs (list cpputilities qtbase qttools))
     (arguments
