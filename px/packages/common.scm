@@ -40,14 +40,14 @@
 (define-public python-pycapnp
   (package
     (name "python-pycapnp")
-    (version "2.2.4")
+    (version "2.3.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://github.com/capnproto/pycapnp/archive/v"
                            version ".tar.gz"))
        (sha256
-        (base32 "0wggd2lfwwnrj5yh8pk0hz7sl9dz0irjpin9apzxwza5d4qmagb6"))))
+        (base32 "0hys7h9r2j448zqhzh6b0qn0y3b9yaqkk8kg7dq0ff48l6lqpkjd"))))
     (build-system pyproject-build-system)
     (arguments
      `(#:tests? #f
