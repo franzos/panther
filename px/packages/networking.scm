@@ -575,7 +575,7 @@ captured data.")
 (define-public halloy
   (package
     (name "halloy")
-    (version "2026.10")
+    (version "2026.10.1")
     (source
      (origin
        (method url-fetch)
@@ -584,7 +584,7 @@ captured data.")
              version ".tar.gz"))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "02x055vk4gh91d8313a6sxrk6w877j5iwnzsid8yyrng15z7mdqr"))))
+        (base32 "15wak88hqm4fkgf2lgcmk78cd5d7i2qqyhj3gnhgg47j9mx4rhvf"))))
     (build-system cargo-build-system)
     (arguments
      (list
