@@ -13,6 +13,7 @@
   #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
+  #:use-module (gnu packages jemalloc)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages node)
@@ -51,7 +52,7 @@ Maildir, mbox and pimdir stores.  IMAP and SMTP authentication includes XOAUTH2
 and OAUTHBEARER.")
     (license (list license:expat license:asl2.0))))
 
-(define bichon-version "2.4.8")
+(define bichon-version "2.4.9")
 
 (define bichon-source
   (origin
@@ -61,7 +62,7 @@ and OAUTHBEARER.")
           (commit bichon-version)))
     (file-name (git-file-name "bichon" bichon-version))
     (sha256
-     (base32 "07y5w1waallj2jzr2vc6k024dn8g1nid2bkadvxf2kwd60rlpxi0"))
+     (base32 "15ppsxclv1pz155hainiqyr47qpdyk2hjxwxd298lsi9x1bmp2ps"))
     (snippet
         #~(begin
             (use-modules (guix build utils)
@@ -112,6 +113,10 @@ and OAUTHBEARER.")
                  (string-append #$nss-certs "/etc/ssl/certs/ca-certificates.crt"))
          (copy-recursively (string-append #$bichon-source "/web") "/tmp/web")
          (with-directory-excursion "/tmp/web"
+           ;; build-meta.json would otherwise carry the build time.
+           (substitute* "vite.config.ts"
+             (("new Date\\(\\)\\.toISOString\\(\\)")
+              "new Date(0).toISOString()"))
            ;; Skip native postinstall scripts (@swc/core, @parcel/watcher,
            ;; esbuild); the prebuilt platform binaries are installed anyway.
            (invoke "pnpm" "install" "--frozen-lockfile" "--ignore-scripts")
@@ -120,7 +125,7 @@ and OAUTHBEARER.")
            (invoke "node" "node_modules/vite/bin/vite.js" "build"))
          (copy-recursively "/tmp/web/dist" #$output)))
    #:options `(#:hash-algo sha256
-               #:hash ,(base32 "11jkzb1a7gr6r54rkm87z74pjpp1lciw6kk1s0dadz1mgdad8mvc")
+               #:hash ,(base32 "157xpd6xznw4p04k3zwg1j9x6ccqcx5sa4q1k1ahby45cfayxc0s")
                #:recursive? #t)))
 
 (define-public bichon
@@ -139,6 +144,11 @@ and OAUTHBEARER.")
        (modify-phases %standard-phases
          ;; The winapi *-windows-gnu crates ship prebuilt .a files.
          (delete 'check-for-pregenerated-files)
+         (add-before 'build 'use-system-jemalloc
+           (lambda* (#:key inputs #:allow-other-keys)
+             (setenv "CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS" "1")
+             (setenv "JEMALLOC_OVERRIDE"
+                     (search-input-file inputs "/lib/libjemalloc.so"))))
          (add-after 'unpack 'install-web-dist
            (lambda* (#:key native-inputs inputs #:allow-other-keys)
              ;; Prebuilt frontend for RustEmbed in the server crate
@@ -189,7 +199,7 @@ tracing = \"0.1\"
      `(("pkg-config" ,pkg-config)
        ("bichon-web-dist" ,bichon-web-dist)))
     (inputs
-     (cons* openssl `(,zstd "lib") (px-cargo-inputs 'bichon)))
+     (cons* jemalloc openssl `(,zstd "lib") (px-cargo-inputs 'bichon)))
     (home-page "https://github.com/rustmailer/bichon")
     (synopsis "Email archiver with full-text search and web interface")
     (description
