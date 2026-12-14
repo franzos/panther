@@ -14,14 +14,14 @@
 (define-public gitlab-runner
   (package
     (name "gitlab-runner")
-    (version "v19.5.0")
+    (version "v19.5.5")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://gitlab-runner-downloads.s3.amazonaws.com/"
              version "/binaries/gitlab-runner-linux-amd64"))
        (sha256
-        (base32 "0yamh812w1imbc39bwfbp1pgndzfnlbhfwsrn5v12bj8nln35wzm"))))
+        (base32 "0gl750kpsq4ch0a246hcbdvawzwb0ln7d9lify29laldsw3ykf8s"))))
     (build-system trivial-build-system)
     (supported-systems '("x86_64-linux" "i686-linux")) ;; As long as we download binaries
     (arguments
