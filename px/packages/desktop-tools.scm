@@ -271,7 +271,7 @@ brand icons for easy, scalable vector graphics on websites and beyond.")
 (define-public syncthingtray
   (package
     (name "syncthingtray")
-    (version "2.1.9")
+    (version "2.1.10")
     (source
      (origin
        (method url-fetch)
@@ -279,7 +279,7 @@ brand icons for easy, scalable vector graphics on websites and beyond.")
              "https://github.com/Martchus/syncthingtray/archive/refs/tags/v"
              version ".tar.gz"))
        (sha256
-        (base32 "1jnb4j4spbpp9n1r869fpwl8w771nhkh147xwgv8k6fija70pa8y"))))
+        (base32 "10m8ra9hp9ivs2myfgn5nv99l2g2fb93z0srrz3ps1glxnssnp7z"))))
     (build-system cmake-build-system)
     (arguments
      `(#:tests? #f
