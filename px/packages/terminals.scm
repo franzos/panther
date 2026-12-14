@@ -20,16 +20,16 @@
 (define-public ghostty
   (package
     (name "ghostty")
-    (version "1.4.0-1")
+    (version "1.4.0-2")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
              "https://github.com/dariogriffo/ghostty-debian/releases/download/"
-             "1.4.0%2B1/ghostty_1.4.0-1.griffo_amd64.deb"))
+             "1.4.0%2B2/ghostty_1.4.0-2.trixie_amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "04fv7ivp8jn14k2m9y7m3lrkl69sdmapajk6y1dzykpqfzymjpib"))))
+        (base32 "081wy2lsfbk0mivkxrgxwyxicwi7sskw8dw2w5dp4vwk5hvralb7"))))
     (supported-systems '("x86_64-linux"))
     (build-system binary-build-system)
     (arguments
