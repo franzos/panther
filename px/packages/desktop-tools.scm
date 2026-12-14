@@ -164,7 +164,7 @@ and based on the Qt6 framework.")
 (define-public cpputilities
   (package
     (name "cpputilities")
-    (version "5.37.0")
+    (version "5.38.0")
     (source
      (origin
        (method url-fetch)
@@ -172,7 +172,7 @@ and based on the Qt6 framework.")
              "https://github.com/Martchus/cpp-utilities/archive/refs/tags/v"
              version ".tar.gz"))
        (sha256
-        (base32 "027663xfwrpdj8lxak28llxsxnsxyvyaf8wypc8f8b9vhy62w8cy"))))
+        (base32 "0y6z2rcr1mwhjiblskkz53sc8yg4m4d0w9ib7s5cki6dx52sqfix"))))
     (build-system cmake-build-system)
     (arguments
      `(#:tests? #f
