@@ -44195,6 +44195,8 @@
                  rust-anyhow-1.0.102
                  rust-argon2-0.5.3
                  rust-autocfg-1.5.0
+                 rust-aws-lc-rs-1.19.0
+                 rust-aws-lc-sys-0.47.0
                  rust-base64-0.22.1
                  rust-base64ct-1.8.3
                  rust-bitflags-2.11.0
@@ -44211,6 +44213,7 @@
                  rust-clap-complete-4.5.66
                  rust-clap-derive-4.5.55
                  rust-clap-lex-1.0.0
+                 rust-cmake-0.1.58
                  rust-colorchoice-1.0.4
                  rust-colored-3.1.1
                  rust-comfy-table-7.2.2
@@ -44224,6 +44227,7 @@
                  rust-digest-0.10.7
                  rust-displaydoc-0.2.5
                  rust-document-features-0.2.12
+                 rust-dunce-1.0.5
                  rust-equivalent-1.0.2
                  rust-errno-0.3.14
                  rust-fallible-iterator-0.3.0
@@ -44233,6 +44237,7 @@
                  rust-flate2-1.1.9
                  rust-foldhash-0.1.5
                  rust-form-urlencoded-1.2.2
+                 rust-fs-extra-1.3.0
                  rust-generic-array-0.14.7
                  rust-getrandom-0.2.17
                  rust-getrandom-0.3.4
@@ -44305,9 +44310,9 @@
                  rust-rusqlite-0.32.1
                  rust-rusqlite-migration-1.3.1
                  rust-rustix-1.1.4
-                 rust-rustls-0.23.37
+                 rust-rustls-0.23.48
                  rust-rustls-pki-types-1.14.0
-                 rust-rustls-webpki-0.103.9
+                 rust-rustls-webpki-0.103.17
                  rust-rustversion-1.0.22
                  rust-scopeguard-1.2.0
                  rust-semver-1.0.27
