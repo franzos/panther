@@ -468,7 +468,7 @@ Chromium runtime for the Guix store.")
 (define-public maple
   (package
     (name "maple")
-    (version "3.4.10")
+    (version "3.4.11")
     (source
      (origin
        (method url-fetch)
@@ -476,7 +476,7 @@ Chromium runtime for the Guix store.")
              "https://github.com/MaplePrivacyLabs/Maple/releases/download/v"
              version "/Maple_" version "_amd64.deb"))
        (sha256
-        (base32 "1pzi0sw9l81nv0r8rsfbzqaylh0zppvh7y2757y9smwv29gd48ws"))))
+        (base32 "0a6rb5iibhbyfrqh2ck6l6x05pa2caig8bm2d7lz2l7vmkzf0wp7"))))
     (supported-systems '("x86_64-linux"))
     (build-system binary-build-system)
     (arguments
