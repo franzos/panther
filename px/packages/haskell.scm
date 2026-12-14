@@ -103,6 +103,27 @@ time zone conversions in a pure and efficient way.")
      "Track how fast a ByteString is being consumed, useful for progress reporting.")
     (license license:bsd-3)))
 
+(define-public ghc-pcre2
+  (package
+    (name "ghc-pcre2")
+    (version "2.3.1")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (hackage-uri "pcre2" version))
+       (sha256
+        (base32 "0lrl5p8g2hqklgzji4llysvw4pdkzv10b134jf05xamqfq4wmcw0"))))
+    (build-system haskell-build-system)
+    (properties '((upstream-name . "pcre2")))
+    (inputs (list ghc-microlens))
+    (native-inputs (list ghc-microlens-platform ghc-tasty ghc-tasty-hunit))
+    (home-page "https://github.com/sjshuck/hs-pcre2")
+    (synopsis "Regular expressions via the PCRE2 C library")
+    (description
+     "This package provides Haskell bindings to PCRE2, with the C library
+sources included.")
+    (license license:asl2.0)))
+
 (define-public arbtt
   (package
     (name "arbtt")
