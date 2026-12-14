@@ -42375,7 +42375,7 @@
              rust-pico-args-0.5.0
              rust-pin-project-1.1.10
              rust-pin-project-internal-1.1.10
-             rust-pin-project-lite-0.2.13
+             rust-pin-project-lite-0.2.19
              rust-pkg-config-0.3.34
              rust-plotters-0.3.4
              rust-plotters-backend-0.3.4
@@ -42471,7 +42471,7 @@
              rust-serde-core-1.0.229
              rust-serde-derive-1.0.229
              rust-serde-derive-internals-0.30.0
-             rust-serde-json-1.0.154
+             rust-serde-json-1.0.157
              rust-serde-spanned-1.1.3
              rust-serde-test-1.0.177
              rust-serde-yaml-0.9.34+deprecated
