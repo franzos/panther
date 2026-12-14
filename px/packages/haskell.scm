@@ -10,7 +10,6 @@
   #:use-module (gnu packages haskell-check)
   #:use-module (gnu packages haskell-web)
   #:use-module (gnu packages haskell-xyz)
-  #:use-module (gnu packages pcre)
   #:use-module (gnu packages xorg))
 
 (define-public ghc-tzdata
@@ -127,13 +126,13 @@ sources included.")
 (define-public arbtt
   (package
     (name "arbtt")
-    (version "0.12.0.3")
+    (version "0.12.0.4")
     (source
      (origin
        (method url-fetch)
        (uri (hackage-uri "arbtt" version))
        (sha256
-        (base32 "1wgc17fwnsqff8amwvv6jymhwjqrw653simv6gyxx89s1cla954d"))))
+        (base32 "1jg4z5nh6v2qfp5r7ak7946lgmjk3b5ljmprzgzb6ganczq0n460"))))
     (build-system haskell-build-system)
     (properties '((upstream-name . "arbtt")))
     (inputs (list ghc-utf8-string
@@ -142,7 +141,7 @@ sources included.")
                   ghc-attoparsec-aeson
                   ghc-tz
                   ghc-x11
-                  ghc-pcre-light
+                  ghc-pcre2
                   ghc-terminal-progress-bar
                   ghc-bytestring-progress
                   ghc-conduit
@@ -151,14 +150,11 @@ sources included.")
                   ghc-unliftio-core
                   ;; System libraries for X11 support
                   libx11
-                  libxscrnsaver
-                  pcre))
+                  libxscrnsaver))
     (native-inputs (list ghc-tasty ghc-tasty-golden ghc-tasty-hunit
                          ghc-process-extras))
     (arguments
-     `(#:tests? #f  ; Tests require /usr/share/zoneinfo and built executables
-       #:cabal-revision ("1"
-                         "1kbma0ssjg8pd1rk9vi2bi7gy0fkfqpd6syh9271z350avgiwhf9")))
+     `(#:tests? #f))  ; Tests require /usr/share/zoneinfo and built executables
     (home-page "http://arbtt.nomeata.de/")
     (synopsis "Automatic Rule-Based Time Tracker")
     (description
