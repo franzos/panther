@@ -109,7 +109,7 @@ the Crashpad backend for enhanced crash reporting capabilities.")))
 (define-public sentry-native
   (package
     (inherit sentry-native-0.9)
-    (version "0.17.7")
+    (version "0.17.8")
     (source
      (origin
        (method git-fetch)
@@ -119,4 +119,4 @@ the Crashpad backend for enhanced crash reporting capabilities.")))
              (recursive? #t)))
        (file-name (git-file-name "sentry-native" version))
        (sha256
-        (base32 "0wdfwfxbhasdm66nfqvfisfxkl8smchyg3g6pl4y10rnvwp8qb78"))))))
+        (base32 "0r232b0h98s1bpfpzz287gh743kmbj2p06r6fzc921smckw6ix30"))))))
