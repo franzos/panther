@@ -76,7 +76,7 @@
 (define-public keychain
   (package
     (name "keychain")
-    (version "3.0.10")
+    (version "3.0.11")
     (source
      (origin
        (method git-fetch)
@@ -85,7 +85,7 @@
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0raggqwy8iq3njdl31pic3qv7jsdmqa5wm4lzvg55yzfay8x7b9h"))))
+        (base32 "0hm0mwq1zphpq0bkacnkfkimibc6z8bgx2yhywy8j0jqp5j121dc"))))
     (build-system pyproject-build-system)
     (arguments
      (list
