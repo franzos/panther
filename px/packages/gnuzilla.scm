@@ -54,11 +54,11 @@
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xorg))
 
-;; Thunderbird 160 configures against nss >= 3.132; guix's nss-rapid is 3.131.1.
-(define nss-rapid-3.133
+;; Thunderbird 162 configures against nss >= 3.134; guix's nss-rapid is 3.131.1.
+(define nss-rapid-3.134
   (package
     (inherit nss-rapid)
-    (version "3.133")
+    (version "3.134")
     (source
      (origin
        (inherit (package-source nss-rapid))
@@ -67,7 +67,7 @@
                            (string-join (string-split version #\.) "_")
                            "_RTM/src/nss-" version ".tar.gz"))
        (sha256
-        (base32 "0r9hayifhc4asmbr3ggz9rm4yancnw4vvkw84nb1ssl4p4k2axad"))))
+        (base32 "0l4w8f4hi256b6khmxndwdd97idv6cxpr4c6jjddli3z8l5k0fxv"))))
     (arguments
      (substitute-keyword-arguments (package-arguments nss-rapid)
        ((#:phases phases)
@@ -82,8 +82,8 @@
                                              (string-suffix? "OBJ" f))))
                              port)))))))))))
 
-(define %thunderbird-version "161.0")
-(define %thunderbird-build-id "20261125000000") ;must be YYYYMMDDhhmmss
+(define %thunderbird-version "162.0")
+(define %thunderbird-build-id "20261214000000") ;must be YYYYMMDDhhmmss
 
 (define-public thunderbird
   (package
@@ -96,7 +96,7 @@
                            "releases/" version "/source/"
                            "thunderbird-" version ".source.tar.xz"))
        (sha256
-        (base32 "02cp8b9fqsl2ny5nr92ncwfig3kx0hy7qyzn3l6sck6xaxvknp4b"))))
+        (base32 "14jprln6n61qmm6nxsvksxbgfbjnq0l5lnrjvz4js7ix97dp2fcc"))))
     (properties
      `((cpe-name . "thunderbird")))
     (build-system gnu-build-system)
@@ -411,7 +411,7 @@ ca495991b7852b855"))
            mesa
            mit-krb5
            nspr
-           nss-rapid-3.133
+           nss-rapid-3.134
            pango
            pciutils
            pixman
