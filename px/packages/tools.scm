@@ -41,7 +41,7 @@
 (define-public codex
   (package
     (name "codex")
-    (version "0.177.4")
+    (version "0.178.0")
     (source
      (origin
        (method url-fetch)
@@ -54,8 +54,8 @@
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "0b6jcdz0gnv6v2mx4x6iipwd36z90lvs6b86g7jqaby4axfr6zyf")
-           ("aarch64-linux" "1zzy3gqamihh3bcliivaf9mmcf444pkvl6h50ih9s6j258r464hr"))))))
+           ("x86_64-linux" "0pvhp0skbz7n91kyhjrjkf4phb4jwgbzvdivdgcnsp56s87n6285")
+           ("aarch64-linux" "1slxhq5pckxmj0a4macmy8dyjmr6l209jy9662ddzpgv1jvw44mv"))))))
     (build-system binary-build-system)
     (arguments
      (list
