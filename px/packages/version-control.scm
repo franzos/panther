@@ -316,7 +316,7 @@ Python and uses Qt for its interface.")
 (define-public gitkraken
   (package
     (name "gitkraken")
-    (version "12.7.1")
+    (version "12.8.0")
     (source
      (origin
        (method url-fetch)
@@ -325,7 +325,7 @@ Python and uses Qt for its interface.")
              version "/gitkraken-amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "0zjvx53wd8nxz9kdsxr2d7830ldc825a912wyirmqndjgja1i86v"))))
+        (base32 "0al0pxk2r2r8d36vk8xl9yvf6yxvah2pys7kk0mw1qlhljpz2rzz"))))
     (supported-systems '("x86_64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
