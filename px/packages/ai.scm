@@ -614,7 +614,7 @@ pricing, and shows aggregated reports by day, month, session, or model.")
 (define onnx-for-onnxruntime-next
   (package
     (inherit onnx-for-onnxruntime)
-    (version "1.22.0")
+    (version "1.23.2")
     (source
      (origin
        (method git-fetch)
@@ -623,15 +623,15 @@ pricing, and shows aggregated reports by day, month, session, or model.")
              (commit (string-append "v" version))))
        (file-name (git-file-name "onnx" version))
        (sha256
-        (base32 "14ffc3zkq6apvlkdhldqjwwkwb79lj1icqnvaxplgpjdynvvkkl1"))
+        (base32 "0nwabhnygiass3hrz0wqr9ndf2npqphv60v86zbb0h979y21d3z6"))
        (patches
-        (list (local-file "patches/onnx-1.22.0-for-onnxruntime.patch")))))))
+        (list (local-file "patches/onnx-1.23.2-for-onnxruntime.patch")))))))
 
 (define-public onnxruntime-next
   (package
     (inherit onnxruntime)
     (name "onnxruntime")
-    (version "1.31.1")
+    (version "1.32.0")
     (source
      (origin
        (method git-fetch)
@@ -640,7 +640,7 @@ pricing, and shows aggregated reports by day, month, session, or model.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ncmqrpj1sscmwva9hpyii7p87b1q5xglxq3938lz795zgbysff1"))))
+        (base32 "088jwzgn6nv6p33g4baiv6xb7qhakbigvr9vx1f332rhmjjb3gcn"))))
     (build-system cmake-build-system)
     (arguments
      (list
