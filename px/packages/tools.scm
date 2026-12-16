@@ -263,7 +263,7 @@ and hexdump generation through an interactive command-line environment.")
 (define-public broot
   (package
     (name "broot")
-    (version "1.62.0")
+    (version "1.63.0")
     (source
      (origin
        (method url-fetch)
@@ -271,7 +271,7 @@ and hexdump generation through an interactive command-line environment.")
                            version ".tar.gz"))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "1fhn2z69hxxh65g620v3glird9ywz7hy1x71w9zycpzlxsk4ad3w"))))
+        (base32 "02j8yakz5vfmdfjiwx1qpskxbfbm2xwfby4g2qq1la7c8scknm73"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
