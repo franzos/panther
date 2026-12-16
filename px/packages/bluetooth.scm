@@ -133,7 +133,7 @@ selection.")
 (define-public goveebttemplogger
   (package
     (name "goveebttemplogger")
-    (version "5.20260525.0")
+    (version "5.20261208.0")
     (source
      (origin
        (method url-fetch)
@@ -141,7 +141,7 @@ selection.")
              "https://github.com/wcbonner/GoveeBTTempLogger/archive/refs/tags/v"
              version ".tar.gz"))
        (sha256
-        (base32 "0spws766ws1pppfa1mb3rffypxbwsqb8kp273yqr1ndh28mz2wam"))))
+        (base32 "1sna45f788zl7017pmldvx25hyx1fcliqa2l3jl4842a32klfmqj"))))
     (build-system cmake-build-system)
     (native-inputs (list pkg-config))
     (inputs (list bluez dbus openssl))
