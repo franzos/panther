@@ -53,9 +53,17 @@
   (crate-source "accesskit" "0.24.1"
                 "0863s1yvjk5f0a3ka46jhkaayaaqahi7dv80004nhpvybbwggdyk"))
 
+(define rust-accesskit-0.25.2
+  (crate-source "accesskit" "0.25.2"
+                "1gjin3fwx41nyp84x5y88lwzvwnr92yx5llyqxl5bzf550fkv22f"))
+
 (define rust-accesskit-atspi-common-0.18.1
   (crate-source "accesskit_atspi_common" "0.18.1"
                 "0m59m8dzp6cdvghsq100g171mivx410af1lxsdrafhhbx6z6330y"))
+
+(define rust-accesskit-atspi-common-0.21.1
+  (crate-source "accesskit_atspi_common" "0.21.1"
+                "03aqpggjfsjp80xlri29f0rsf8gqh93pws9x1v1sd91l5vvbmx94"))
 
 (define rust-accesskit-consumer-0.35.0
   (crate-source "accesskit_consumer" "0.35.0"
@@ -69,21 +77,45 @@
   (crate-source "accesskit_consumer" "0.38.0"
                 "0ic2z39avgqp2c26pkav3pq1whw5cw220ig4683xg1vgz4va442x"))
 
+(define rust-accesskit-consumer-0.39.2
+  (crate-source "accesskit_consumer" "0.39.2"
+                "1lrg797dvpqyvhpq7zfa6ak70cahh7v1vvk448dij5b0cckqznpk"))
+
+(define rust-accesskit-ios-0.2.2
+  (crate-source "accesskit_ios" "0.2.2"
+                "0cn2ab164h4nm72rffxyi4lkj6dp00sh33431arsigrvcwj0fa55"))
+
 (define rust-accesskit-macos-0.26.3
   (crate-source "accesskit_macos" "0.26.3"
                 "0xk0bg2xlw89c0nlv9np4x283j1d58qldjcsmyb9431zniixq0nf"))
+
+(define rust-accesskit-macos-0.27.2
+  (crate-source "accesskit_macos" "0.27.2"
+                "110zk5345lyqgp4jc1lax4nj14r9hnq6r5z3am9b0mf7xv72hf0j"))
 
 (define rust-accesskit-unix-0.21.1
   (crate-source "accesskit_unix" "0.21.1"
                 "0z0rrg48q3n0cwclgahn0yb2sjci0cjdda99zz7a43pan26wl5mh"))
 
+(define rust-accesskit-unix-0.24.1
+  (crate-source "accesskit_unix" "0.24.1"
+                "1xpkcym0vyjay5jj2pgj0hw1mq80y378ajpvn3qm9312f4l1km9h"))
+
 (define rust-accesskit-windows-0.32.1
   (crate-source "accesskit_windows" "0.32.1"
                 "08cfqzk32m2fsvixvfxszdn0q535r601w2lpcryr2bjk3agh1xzg"))
 
+(define rust-accesskit-windows-0.35.2
+  (crate-source "accesskit_windows" "0.35.2"
+                "1z1hqi20ih71mrmyzpd27lrk4sbmsk5awnh5l01576d91nwni1j9"))
+
 (define rust-accesskit-winit-0.32.2
   (crate-source "accesskit_winit" "0.32.2"
                 "04s32f7hq1s4ic1kr19q6bc87y2fpn425jk08v654qw9ji1sks8z"))
+
+(define rust-accesskit-winit-0.34.2
+  (crate-source "accesskit_winit" "0.34.2"
+                "1k6v90z0gh9j2jrn8pjk56ll8z8yl5v8dr7vi0qg03sjgd1v8jnd"))
 
 (define rust-activitypub-federation-0.6.5
   (crate-source "activitypub_federation" "0.6.5"
@@ -782,6 +814,10 @@
 (define rust-arboard-3.6.1
   (crate-source "arboard" "3.6.1"
                 "1byx6q5iipxkb0pyjp80k7c4akp4n5m7nsmqdbz4n7s9ak0a2j03"))
+
+(define rust-arboard-3.7.0
+  (crate-source "arboard" "3.7.0"
+                "05vr0gvk5fgs6xqf38c6b7mvpa3xdpy594lplmb8fb1ic8z5bfdf"))
 
 (define rust-arc-swap-1.5.0
   (crate-source "arc-swap" "1.5.0"
@@ -6676,6 +6712,16 @@
     (file-name (git-file-name "rust-dpi" "0.1.1.59ebfb7"))
     (sha256 (base32 "1rhga9051c4b3zavlbjw3s5nvl3rk5pr0ghmys1l2rf5nvlq1bc4"))))
 
+(define rust-dpi-0.1.1.87de1de
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/winit")
+          (commit "87de1de06e4561e7a77a1f05ab337fbaac4adbb9")))
+    (file-name (git-file-name "rust-dpi" "0.1.1.87de1de"))
+    (sha256 (base32 "0fhy61xmw51n2wvn5z9q1qvimsw7akz46id3lflahp4n9xycn3v4"))))
+
 (define rust-dpi-0.1.1.e850709
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -6882,6 +6928,16 @@
     (file-name (git-file-name "rust-ecolor" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-ecolor-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-ecolor" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-ed25519-2.2.3
   (crate-source "ed25519" "2.2.3"
                 "0lydzdf26zbn82g7xfczcac9d7mzm3qgx934ijjrd5hjpjx32m8i"))
@@ -6962,6 +7018,16 @@
     (file-name (git-file-name "rust-eframe" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-eframe-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-eframe" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-ego-tree-0.11.0
   (crate-source "ego-tree" "0.11.0"
                 "1qwqhi80xy418zs72ix3rgsymdkz0gk1ligjv5wil5agisiwakdh"))
@@ -7026,6 +7092,16 @@
     (file-name (git-file-name "rust-egui" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-egui-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-egui" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-egui-extras-0.27.2
   (crate-source "egui_extras" "0.27.2"
                 "14qmwif804d4pqzb58qyl883w1g17ysf173cg19silfy6ngpfy0v"))
@@ -7082,6 +7158,16 @@
     (file-name (git-file-name "rust-egui-extras" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-egui-extras-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-egui-extras" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-egui-glow-0.34.2
   (crate-source "egui_glow" "0.34.2"
                 "1jvpin79cvhf2zs6m709hy7k73hijhx88q5fqpi5h8yc8z54xakc"))
@@ -7130,6 +7216,16 @@
     (file-name (git-file-name "rust-egui-glow" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-egui-glow-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-egui-glow" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-egui-kittest-0.36.2
   (crate-source "egui_kittest" "0.36.2"
                 "1m8lh4sbnhsppli1fnsj6p7ccv5zmikkwaa96kigw9i7zgpz7csy"))
@@ -7165,6 +7261,10 @@
 (define rust-egui-plot-0.37.0
   (crate-source "egui_plot" "0.37.0"
                 "0slq2vgd3rs13lcc0b5qaybmkfy4qv6kzchi22j6bfrja0d73wwh"))
+
+(define rust-egui-table-0.12.0
+  (crate-source "egui_table" "0.12.0"
+                "1ib145sysdvcll3pysijm2vs15ggrknxxr7qx4air9fhk82dvds9"))
 
 (define rust-egui-wgpu-0.34.1
   (crate-source "egui-wgpu" "0.34.1"
@@ -7218,6 +7318,16 @@
     (file-name (git-file-name "rust-egui-wgpu" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-egui-wgpu-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-egui-wgpu" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-egui-winit-0.34.2
   (crate-source "egui-winit" "0.34.2"
                 "09p6ivn04cxdcgh51jk7zlp5xq8mypxr1iifp74as3zyq8jpdsg8"))
@@ -7265,6 +7375,16 @@
           (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
     (file-name (git-file-name "rust-egui-winit" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
+(define rust-egui-winit-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-egui-winit" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
 
 (define rust-either-1.13.0
   (crate-source "either" "1.13.0"
@@ -7413,6 +7533,16 @@
           (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
     (file-name (git-file-name "rust-emath" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
+(define rust-emath-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-emath" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
 
 (define rust-embed-resource-2.5.2
   (crate-source "embed-resource" "2.5.2"
@@ -7582,9 +7712,17 @@
   (crate-source "enum-map" "2.7.3"
                 "1sgjgl4mmz93jdkfdsmapc3dmaq8gddagw9s0fd501w2vyzz6rk8"))
 
+(define rust-enum-map-3.1.0
+  (crate-source "enum-map" "3.1.0"
+                "01isy509hxcch80b5i7668y4gk0f0hqydvp9alpvl5ac0dh2jlyl"))
+
 (define rust-enum-map-derive-0.17.0
   (crate-source "enum-map-derive" "0.17.0"
                 "1sv4mb343rsz4lc3rh7cyn0pdhf7fk18k1dgq8kfn5i5x7gwz0pj"))
+
+(define rust-enum-map-derive-1.0.1
+  (crate-source "enum-map-derive" "1.0.1"
+                "1zzr3a5qbp3h4g21kllnz2zpkf4141khsd8zv3vriq5kchpjf9vi"))
 
 (define rust-enum-ordinalize-3.1.13
   (crate-source "enum-ordinalize" "3.1.13"
@@ -7770,6 +7908,16 @@
     (file-name (git-file-name "rust-epaint" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
 
+(define rust-epaint-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-epaint" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
+
 (define rust-epaint-default-fonts-0.31.1
   (crate-source "epaint_default_fonts" "0.31.1"
                 "0bq8yliykcwpsfwkihjiy63a4q06yr2rwnkl3sssbxrcq1j7lzpw"))
@@ -7825,6 +7973,16 @@
           (commit "df1eace6bd5b30e4764d8dfcf4ef0132477630a0")))
     (file-name (git-file-name "rust-epaint-default-fonts" "0.36.2.df1eace"))
     (sha256 (base32 "0dfz2g75j0ninqkh6klrxx993w2djzpckaaajs2wf6l6wqbd9d32"))))
+
+(define rust-epaint-default-fonts-0.38.0.f10a393
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/egui")
+          (commit "f10a3930533697a5eabac28981bf559acd6e1f4a")))
+    (file-name (git-file-name "rust-epaint-default-fonts" "0.38.0.f10a393"))
+    (sha256 (base32 "0d2v3jhnzs8k9zr1lmvjvz6kk0g4lpcbw9lxhj6pfny5wrry63yk"))))
 
 (define rust-equator-0.4.2
   (crate-source "equator" "0.4.2"
@@ -8290,6 +8448,16 @@
     (file-name (git-file-name "rust-fastframe-audio" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-audio-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-audio" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-audio-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8360,6 +8528,16 @@
     (file-name (git-file-name "rust-fastframe-autostart" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-autostart-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-autostart" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-desktop-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8409,6 +8587,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-desktop" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-desktop-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-desktop" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-desktop-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8470,6 +8658,16 @@
     (file-name (git-file-name "rust-fastframe-dirs" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-dirs-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-dirs" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-dock-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8520,6 +8718,16 @@
     (file-name (git-file-name "rust-fastframe-dock" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-dock-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-dock" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-emoji-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8569,6 +8777,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-emoji" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-emoji-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-emoji" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-emoji-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8640,6 +8858,16 @@
     (file-name (git-file-name "rust-fastframe-file" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-file-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-file" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-file-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8699,6 +8927,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-fonts" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-fonts-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-fonts" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-fonts-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8760,6 +8998,16 @@
     (file-name (git-file-name "rust-fastframe-graphics" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-graphics-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-graphics" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-i18n-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8809,6 +9057,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-i18n" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-i18n-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-i18n" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-i18n-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -8880,6 +9138,16 @@
     (file-name (git-file-name "rust-fastframe-icons" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-icons-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-icons" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-icons-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -8950,6 +9218,16 @@
     (file-name (git-file-name "rust-fastframe-instance" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-instance-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-instance" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-instance-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9019,6 +9297,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-log" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-log-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-log" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-log-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -9100,6 +9388,16 @@
     (file-name (git-file-name "rust-fastframe-now-playing" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-now-playing-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-now-playing" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-now-playing-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9170,6 +9468,16 @@
     (file-name (git-file-name "rust-fastframe-power" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-power-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-power" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-power-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9229,6 +9537,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-scroll" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-scroll-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-scroll" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-scroll-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -9300,6 +9618,16 @@
     (file-name (git-file-name "rust-fastframe-shell" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-shell-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-shell" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-shell-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9369,6 +9697,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-text" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-text-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-text" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-text-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -9440,6 +9778,16 @@
     (file-name (git-file-name "rust-fastframe-theme" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-theme-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-theme" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-theme-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9510,6 +9858,16 @@
     (file-name (git-file-name "rust-fastframe-titlebar" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-titlebar-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-titlebar" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-titlebar-0.6.0.0d65ca9
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9570,6 +9928,16 @@
     (file-name (git-file-name "rust-fastframe-tray" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
 
+(define rust-fastframe-tray-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-tray" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
+
 (define rust-fastframe-tray-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -9589,6 +9957,16 @@
           (commit "0d65ca99eb6d00f10ff556bf985249658feed469")))
     (file-name (git-file-name "rust-fastframe-tray" "0.6.0.0d65ca9"))
     (sha256 (base32 "0g4swanqmhwv4yfc8bdmzmkinm1m50wcssdarkn95imnnz26wrn0"))))
+
+(define rust-fastframe-ui-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-ui" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-update-0.14.0.dfd2db7
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -9639,6 +10017,16 @@
           (commit "e71de0621157bb62f26e5e5842cb4c900aaefa0a")))
     (file-name (git-file-name "rust-fastframe-update" "0.17.2.e71de06"))
     (sha256 (base32 "10rb5l1lpbij48ccmsbhn81bqnw6v1bc6zmyz7v0q7aphhpqlmzx"))))
+
+(define rust-fastframe-update-0.19.0.f90acaa
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/fastframe")
+          (commit "f90acaa23b41f928b700d18d07e6cc9b6ea40ecd")))
+    (file-name (git-file-name "rust-fastframe-update" "0.19.0.f90acaa"))
+    (sha256 (base32 "1wfa3z6ya92jy7bksiim0v5ky76h920biq3a6b6p6pbsj4j91aam"))))
 
 (define rust-fastframe-update-0.4.1.23d87e0
   ;; TODO REVIEW: Define standalone package if this is a workspace.
@@ -9747,6 +10135,10 @@
 (define rust-fearless-simd-1.2.0
   (crate-source "fearless_simd" "1.2.0"
                 "0lc6yqj2519xbpgnqjk5n6n3l0aaj96hz670i5061d9hdxmrv732"))
+
+(define rust-fearless-simd-1.3.0
+  (crate-source "fearless_simd" "1.3.0"
+                "16g5k4gm2inql5kprw8qmph8nd04zvdz7594x7zs9scbd98hfwba"))
 
 (define rust-fearless-simd-macros-0.1.0
   (crate-source "fearless_simd_macros" "0.1.0"
@@ -13251,6 +13643,10 @@
   (crate-source "glifo" "0.2.0"
                 "02ll9zhq9yqxb3hjzczxrql9nskxw121n6qc4ckisa9186r1njpd"))
 
+(define rust-glifo-0.5.0
+  (crate-source "glifo" "0.5.0"
+                "1ypyc8gn9gh27azf3lv7m35d80a92paf81d4jk4lbk51ksqf7qls"))
+
 (define rust-glob-0.3.1
   (crate-source "glob" "0.3.1"
                 "16zca52nglanv23q5qrwd5jinw3d3as5ylya6y1pbx47vkxvrynj"))
@@ -13933,6 +14329,14 @@
 (define rust-harfrust-0.12.0
   (crate-source "harfrust" "0.12.0"
                 "1ybn0c0yq6f1xw1749g45126hzwa95mdfz9g52xrn25a2jd98gf0"))
+
+(define rust-harfrust-0.15.0
+  (crate-source "harfrust" "0.15.0"
+                "053ir7xhl7c55z478gv1ypfyrj79nmsjvfzdiwyk476m0m0wqpc6"))
+
+(define rust-harfrust-0.16.2
+  (crate-source "harfrust" "0.16.2"
+                "0pqmdr2vlymmva81gyxniaqi9zpvz88rzjv0rxybvc9r42pn756j"))
 
 (define rust-harfrust-0.4.1
   (crate-source "harfrust" "0.4.1"
@@ -21947,6 +22351,10 @@
   (crate-source "mpris-server" "0.10.0"
                 "0aqkg6w8d31m5l6cvcx2ly8523z8rdbbvvj0xlswq5lmka73bkvh"))
 
+(define rust-mpris-server-0.11.0
+  (crate-source "mpris-server" "0.11.0"
+                "0jihbn61c5scx3ygwd0cw9m5j274ziaq32psj73xb2bzz0nxg2qb"))
+
 (define rust-muda-0.17.2
   (crate-source "muda" "0.17.2"
                 "0xv1x0rgzr9pi63074rg1f7qz0q5lrihblbqsy1h71l99rdfr7vw"))
@@ -21954,6 +22362,10 @@
 (define rust-muda-0.20.0
   (crate-source "muda" "0.20.0"
                 "15krlg07w00skxprkz17f0s758sgx1k3xr49y4kkff54gpjkk8fc"))
+
+(define rust-muda-0.22.0
+  (crate-source "muda" "0.22.0"
+                "1ap0lybkf8f5qpk2blzxgps9g2zapgrvvvsn9jj2141qwmdnfxd7"))
 
 (define rust-multer-3.1.0
   (crate-source "multer" "3.1.0"
@@ -22544,6 +22956,10 @@
   (crate-source "notify" "8.2.2"
                 "1aq5088m1j07fs25yb5j35hq344zsz96sa2pqqn35ycxynjh86n4"))
 
+(define rust-notify-9.0.0
+  (crate-source "notify" "9.0.0"
+                "0knwb68xdazhmafhj5y2nk7xqnqizr95s3lq45sk66mr26yxb0jl"))
+
 (define rust-notify-debouncer-full-0.6.0
   (crate-source "notify-debouncer-full" "0.6.0"
                 "0y50dx3bl46qbh2pqqfzg5dvbgscvwisdr406kzzwyxy72hx6nrp"))
@@ -22591,6 +23007,10 @@
 (define rust-notify-types-2.3.0
   (crate-source "notify-types" "2.3.0"
                 "0ycrsp2i90gbcssn75s3qza0ja51720xnp2nvwhfr7xg9cw1ljcc"))
+
+(define rust-notify-types-2.3.1
+  (crate-source "notify-types" "2.3.1"
+                "0psf1zh48xi0plvxgb5pxsjd1irpnyika71awgc3kngkbpl49l6b"))
 
 (define rust-notmuch-0.8.0
   (crate-source "notmuch" "0.8.0"
@@ -26652,6 +27072,14 @@
   (crate-source "read-fonts" "0.41.0"
                 "02c7q458gz6cfsyryiss5w6xp0k8dl2n4l1gncjrhidg9mkpssh4"))
 
+(define rust-read-fonts-0.46.0
+  (crate-source "read-fonts" "0.46.0"
+                "0c5kh4p62q7qh6hgapv94kiv7f8551wjk5zsag1s4g7zx7zlzamx"))
+
+(define rust-read-fonts-0.47.0
+  (crate-source "read-fonts" "0.47.0"
+                "15rqjpiqkvik44p1lh2izlx3khjsfxl8agngpfyafc0hd27jz7d3"))
+
 (define rust-realfft-3.3.0
   (crate-source "realfft" "3.3.0"
                 "0w854bh695cxhrng7jz3sip65hpgjq92amml8wsrd06xbiz9ygcm"))
@@ -27202,6 +27630,10 @@
   (crate-source "resvg" "0.48.1"
                 "1gcn2590qwl3hzs3qqz1j96j00l1gb8csvkwpw6fi6drjwzq1qv7"))
 
+(define rust-resvg-0.50.0
+  (crate-source "resvg" "0.50.0"
+                "037sa69gmd6g58mv7pbg3795bdvz719sz50mfapci9gq9hl4pfvp"))
+
 (define rust-retry-error-0.11.0
   (crate-source "retry-error" "0.11.0"
                 "1nx5f835sakw9lhkbgp2aizdlbav0mk64nk82czmlv3346jjwchc"))
@@ -27394,6 +27826,10 @@
   (crate-source "ron" "0.12.2"
                 "1czbkmp4wz87ngrqrf9k6b5bqd94dd5qw8pb3b2an7nn66ann4c1"))
 
+(define rust-ron-0.12.3
+  (crate-source "ron" "0.12.3"
+                "1byflg4fn78h9rzk3j0bzdk45cryd72h5y2nxacl5wlgq6bzxcwp"))
+
 (define rust-ron-0.8.1
   (crate-source "ron" "0.8.1"
                 "154w53s895yxdfg7rn87c6f6x4yncc535x1x31zpcj7p0pzpw7xr"))
@@ -27421,6 +27857,10 @@
 (define rust-roxmltree-0.21.1
   (crate-source "roxmltree" "0.21.1"
                 "1fxc3jgvl2rk05bw0hj86azqg6mzlijh06gyi9pw69b1qw84p5pi"))
+
+(define rust-roxmltree-0.21.2
+  (crate-source "roxmltree" "0.21.2"
+                "01srvmbc48n5yp0c0hzvg8ahzmgs4n4h3qgyh6qhb55h529zb9wx"))
 
 (define rust-roxmltree-0.21.3
   (crate-source "roxmltree" "0.21.3"
@@ -28878,6 +29318,10 @@
   (crate-source "semver_rs" "0.2.0"
                 "11i58yfy3909ksp6njv42bfa0yqwynz581rkpgnbbrbjp6mf354m"))
 
+(define rust-send-wrapper-0.6.0
+  (crate-source "send_wrapper" "0.6.0"
+                "0wrxzsh9fzgkkkms621ydnz8mj30ilyq299a8cf65jn1y72hw2yd"))
+
 (define rust-serde-1.0.168
   (crate-source "serde" "1.0.168"
                 "1br697rmgkfm1p578midw90s7wwkpr1wicq8s7g6f0vj92azh56n"))
@@ -29736,6 +30180,14 @@
   (crate-source "skrifa" "0.44.0"
                 "0s5a3fnyrxfv514vjjrn268lyhihmh5nb9fyv7cp4ghx5gbbg6l1"))
 
+(define rust-skrifa-0.49.0
+  (crate-source "skrifa" "0.49.0"
+                "17bkkdm7ssnndkynpajinhn19pxr5zx97lkx6rgrmbc812v9yid7"))
+
+(define rust-skrifa-0.50.0
+  (crate-source "skrifa" "0.50.0"
+                "1zlxywq79xpg0lym44xg8vpp8rhn3h7pgj3q18yhcfh2lrwacnz8"))
+
 (define rust-slab-0.4.11
   (crate-source "slab" "0.4.11"
                 "12bm4s88rblq02jjbi1dw31984w61y2ldn13ifk5gsqgy97f8aks"))
@@ -30149,6 +30601,10 @@
 (define rust-souvlaki-0.8.3
   (crate-source "souvlaki" "0.8.3"
                 "1j4v2bmsipaq5qlsxhhz479xsx59xjlyllmqjvc0gbr12prwhmaq"))
+
+(define rust-souvlaki-0.9.3
+  (crate-source "souvlaki" "0.9.3"
+                "1ry6qjmf76hl7xsh3nhq1kny4fr4pxcqpkpjyi3m57b4l22kgx7d"))
 
 (define rust-spade-2.15.0
   (crate-source "spade" "2.15.0"
@@ -34068,6 +34524,10 @@
   (crate-source "tray-icon" "0.25.1"
                 "0wlxzwdhnjgkhgbpc1mrffy8w53liywj8jnd7j058id9b4lcbfdj"))
 
+(define rust-tray-icon-0.27.0
+  (crate-source "tray-icon" "0.27.0"
+                "0v8l177ab7pvxyb5yc5ri46ai26s9qws31rpkyhdrb80wxin720r"))
+
 (define rust-tree-magic-mini-3.1.6
   (crate-source "tree_magic_mini" "3.1.6"
                 "0qwx2b0xfr00vdskl951cvh3m040zj5n8vm7ln4k6p143ybyiida"))
@@ -34863,6 +35323,10 @@
   (crate-source "usvg" "0.48.1"
                 "149y95i3g0dwlcbg1ipb1awqkq3napwhkzlr9913z4zgpm50lzcp"))
 
+(define rust-usvg-0.50.0
+  (crate-source "usvg" "0.50.0"
+                "00l8r7cc90z78bfpfigiw2n3zw2bgv2iy6f3pc2pif9h8zq9df5x"))
+
 (define rust-utf-8-0.7.6
   (crate-source "utf-8" "0.7.6"
                 "1a9ns3fvgird0snjkd3wbdhwd3zdpc2h5gpyybrfr6ra5pkqxk09"))
@@ -35132,6 +35596,10 @@
   (crate-source "vec_map" "0.8.2"
                 "1481w9g1dw9rxp3l6snkdqihzyrd2f8vispzqmwjwsdyhw8xzggi"))
 
+(define rust-vec1-1.12.1
+  (crate-source "vec1" "1.12.1"
+                "08k370srixpnqgvyxqjqvkzig4j9c5kapqzvzsqfys8ghib8pdpa"))
+
 (define rust-vello-api-0.0.7
   (crate-source "vello_api" "0.0.7"
                 "0d265jv7nqyr7bfck0vqdki97g734lw5091zfln37i9v2788q255"))
@@ -35148,6 +35616,10 @@
   (crate-source "vello_common" "0.1.0"
                 "18jglsw0f5rkma34gi167z16bi3k5lvdipzdr5982zhi33csxsdj"))
 
+(define rust-vello-common-0.4.0
+  (crate-source "vello_common" "0.4.0"
+                "0rpinbdp4sr9yrmndplp7jbzlzy6viqm90mxq5hlh8iqhl0lg53d"))
+
 (define rust-vello-cpu-0.0.6
   (crate-source "vello_cpu" "0.0.6"
                 "1p4yhkvsdsszlrq3qd5vp8n0q9lzgn6646s0rpyskxmbibjbyqh1"))
@@ -35159,6 +35631,10 @@
 (define rust-vello-cpu-0.1.0
   (crate-source "vello_cpu" "0.1.0"
                 "1slkvbnb526q1a8i900yy8h7ygm59vgmhy97ghf80sszyphljwxc"))
+
+(define rust-vello-cpu-0.4.0
+  (crate-source "vello_cpu" "0.4.0"
+                "1grywgpxdxh5j3f45xyh1gvjs53pi8nh876bhf3smly542vksssx"))
 
 (define rust-vergen-9.0.6
   (crate-source "vergen" "9.0.6"
@@ -37945,6 +38421,16 @@
     (file-name (git-file-name "rust-winit" "0.30.13.59ebfb7"))
     (sha256 (base32 "1rhga9051c4b3zavlbjw3s5nvl3rk5pr0ghmys1l2rf5nvlq1bc4"))))
 
+(define rust-winit-0.30.13.87de1de
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/crmne/winit")
+          (commit "87de1de06e4561e7a77a1f05ab337fbaac4adbb9")))
+    (file-name (git-file-name "rust-winit" "0.30.13.87de1de"))
+    (sha256 (base32 "0fhy61xmw51n2wvn5z9q1qvimsw7akz46id3lflahp4n9xycn3v4"))))
+
 (define rust-winit-0.30.13.e850709
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
@@ -38200,6 +38686,10 @@
 (define rust-wl-clipboard-rs-0.9.4
   (crate-source "wl-clipboard-rs" "0.9.4"
                 "1hfa8sn09la92fiygql1y6vaxwjxm1896fjds6r4fr49sk68hy2d"))
+
+(define rust-wl-clipboard-rs-0.9.5
+  (crate-source "wl-clipboard-rs" "0.9.5"
+                "0j38mackj73qzdvvzk3y1csq6awvy8baqj3lg97qdpmgp31pm74m"))
 
 (define rust-wnaf-0.14.1
   (crate-source "wnaf" "0.14.1"
@@ -38694,6 +39184,10 @@
 (define rust-zbus-macros-6.3.0
   (crate-source "zbus_macros" "6.3.0"
                 "0ac5ddzd38b4vy6kdp8kxm5fb1nsa0pqc0i9rdpw2igix95xvj9p"))
+
+(define rust-zbus-macros-6.5.0
+  (crate-source "zbus_macros" "6.5.0"
+                "1r232wqjfdrs2wk88b7qskclv96inkyzxfi6zg6bg0gaqkrafnig"))
 
 (define rust-zbus-names-2.6.0
   (crate-source "zbus_names" "2.6.0"
@@ -39226,6 +39720,10 @@
 (define rust-zruntime-0.2.3
   (crate-source "zruntime" "0.2.3"
                 "0wmw1rgivpaljiq7hi43vi08rzh8jmvrcyqgldsh8xi1ypa5asnf"))
+
+(define rust-zruntime-0.2.4
+  (crate-source "zruntime" "0.2.4"
+                "17jxma9rayja1rmm0smnqiwdp2hpnrmxnx26ih8441y0jxmhjrxc"))
 
 (define rust-zstd-0.13.2
   (crate-source "zstd" "0.13.2"
@@ -59713,15 +60211,14 @@
  (spotifast =>
             (list rust-ab-glyph-0.2.32
                   rust-ab-glyph-rasterizer-0.1.10
-                  rust-accesskit-0.24.1
-                  rust-accesskit-atspi-common-0.18.1
-                  rust-accesskit-consumer-0.35.0
-                  rust-accesskit-consumer-0.36.0
-                  rust-accesskit-consumer-0.38.0
-                  rust-accesskit-macos-0.26.3
-                  rust-accesskit-unix-0.21.1
-                  rust-accesskit-windows-0.32.1
-                  rust-accesskit-winit-0.32.2
+                  rust-accesskit-0.25.2
+                  rust-accesskit-atspi-common-0.21.1
+                  rust-accesskit-consumer-0.39.2
+                  rust-accesskit-ios-0.2.2
+                  rust-accesskit-macos-0.27.2
+                  rust-accesskit-unix-0.24.1
+                  rust-accesskit-windows-0.35.2
+                  rust-accesskit-winit-0.34.2
                   rust-adler2-2.0.1
                   rust-aes-0.8.4
                   rust-aes-0.9.3
@@ -59741,7 +60238,7 @@
                   rust-anstyle-wincon-3.0.11
                   rust-anyhow-1.0.104
                   rust-apple-native-keyring-store-1.0.2
-                  rust-arboard-3.6.1
+                  rust-arboard-3.7.0
                   rust-arrayref-0.3.9
                   rust-arrayvec-0.7.8
                   rust-as-raw-xcb-connection-1.0.1
@@ -59769,7 +60266,7 @@
                   rust-bit-set-0.10.0
                   rust-bit-vec-0.9.1
                   rust-bitflags-1.3.2
-                  rust-bitflags-2.13.1
+                  rust-bitflags-2.13.2
                   rust-block-0.1.6
                   rust-block-buffer-0.10.4
                   rust-block-buffer-0.12.1
@@ -59806,8 +60303,6 @@
                   rust-clipboard-win-5.4.1
                   rust-cmake-0.1.58
                   rust-cmov-0.5.4
-                  rust-cocoa-0.24.1
-                  rust-cocoa-foundation-0.1.2
                   rust-codespan-reporting-0.13.1
                   rust-color-0.3.3
                   rust-color-quant-1.1.0
@@ -59823,9 +60318,10 @@
                   rust-core-foundation-0.9.4
                   rust-core-foundation-0.10.1
                   rust-core-foundation-sys-0.8.7
-                  rust-core-graphics-0.22.3
                   rust-core-graphics-0.23.2
+                  rust-core-graphics-0.25.0
                   rust-core-graphics-types-0.1.3
+                  rust-core-graphics-types-0.2.0
                   rust-coreaudio-rs-0.14.2
                   rust-cpal-0.18.2.fcd8b6e
                   rust-cpubits-0.1.1
@@ -59864,76 +60360,78 @@
                   rust-dlib-0.5.3
                   rust-document-features-0.2.12
                   rust-downcast-rs-1.2.1
-                  rust-dpi-0.1.1.e850709
+                  rust-dpi-0.1.1.87de1de
                   rust-dpi-0.1.2
-                  rust-ecolor-0.36.2.df1eace
-                  rust-eframe-0.36.2.df1eace
-                  rust-egui-0.36.2.df1eace
-                  rust-egui-wgpu-0.36.2.df1eace
-                  rust-egui-winit-0.36.2.df1eace
-                  rust-egui-extras-0.36.2.df1eace
-                  rust-egui-glow-0.36.2.df1eace
+                  rust-ecolor-0.38.0.f10a393
+                  rust-eframe-0.38.0.f10a393
+                  rust-egui-0.38.0.f10a393
+                  rust-egui-wgpu-0.38.0.f10a393
+                  rust-egui-winit-0.38.0.f10a393
+                  rust-egui-extras-0.38.0.f10a393
+                  rust-egui-glow-0.38.0.f10a393
+                  rust-egui-table-0.12.0
                   rust-either-1.18.0
-                  rust-emath-0.36.2.df1eace
+                  rust-emath-0.38.0.f10a393
                   rust-encoding-rs-0.8.35
                   rust-endi-1.1.1
-                  rust-enum-map-2.7.3
-                  rust-enum-map-derive-0.17.0
+                  rust-enum-map-3.1.0
+                  rust-enum-map-derive-1.0.1
                   rust-enum-primitive-derive-0.3.0
                   rust-enumflags2-0.7.12
                   rust-enumflags2-derive-0.7.12
                   rust-enumn-0.1.14
                   rust-env-filter-2.0.0
                   rust-env-logger-0.11.11
-                  rust-epaint-0.36.2.df1eace
-                  rust-epaint-default-fonts-0.36.2.df1eace
+                  rust-epaint-0.38.0.f10a393
+                  rust-epaint-default-fonts-0.38.0.f10a393
                   rust-equivalent-1.0.2
                   rust-errno-0.3.14
                   rust-error-code-3.4.0
                   rust-euclid-0.22.14
                   rust-event-listener-5.4.2
                   rust-event-listener-strategy-0.5.4
-                  rust-fastframe-audio-0.17.2.e71de06
-                  rust-fastframe-autostart-0.17.2.e71de06
-                  rust-fastframe-desktop-0.17.2.e71de06
-                  rust-fastframe-dirs-0.17.2.e71de06
-                  rust-fastframe-dock-0.17.2.e71de06
-                  rust-fastframe-emoji-0.17.2.e71de06
-                  rust-fastframe-file-0.17.2.e71de06
-                  rust-fastframe-fonts-0.17.2.e71de06
-                  rust-fastframe-graphics-0.17.2.e71de06
-                  rust-fastframe-i18n-0.17.2.e71de06
-                  rust-fastframe-icons-0.17.2.e71de06
-                  rust-fastframe-instance-0.17.2.e71de06
-                  rust-fastframe-log-0.17.2.e71de06
-                  rust-fastframe-now-playing-0.17.2.e71de06
-                  rust-fastframe-power-0.17.2.e71de06
-                  rust-fastframe-scroll-0.17.2.e71de06
-                  rust-fastframe-shell-0.17.2.e71de06
-                  rust-fastframe-text-0.17.2.e71de06
-                  rust-fastframe-theme-0.17.2.e71de06
-                  rust-fastframe-titlebar-0.17.2.e71de06
-                  rust-fastframe-tray-0.17.2.e71de06
-                  rust-fastframe-update-0.17.2.e71de06
+                  rust-fastframe-audio-0.19.0.f90acaa
+                  rust-fastframe-autostart-0.19.0.f90acaa
+                  rust-fastframe-desktop-0.19.0.f90acaa
+                  rust-fastframe-dirs-0.19.0.f90acaa
+                  rust-fastframe-dock-0.19.0.f90acaa
+                  rust-fastframe-emoji-0.19.0.f90acaa
+                  rust-fastframe-file-0.19.0.f90acaa
+                  rust-fastframe-fonts-0.19.0.f90acaa
+                  rust-fastframe-graphics-0.19.0.f90acaa
+                  rust-fastframe-i18n-0.19.0.f90acaa
+                  rust-fastframe-icons-0.19.0.f90acaa
+                  rust-fastframe-instance-0.19.0.f90acaa
+                  rust-fastframe-log-0.19.0.f90acaa
+                  rust-fastframe-now-playing-0.19.0.f90acaa
+                  rust-fastframe-power-0.19.0.f90acaa
+                  rust-fastframe-scroll-0.19.0.f90acaa
+                  rust-fastframe-shell-0.19.0.f90acaa
+                  rust-fastframe-text-0.19.0.f90acaa
+                  rust-fastframe-theme-0.19.0.f90acaa
+                  rust-fastframe-titlebar-0.19.0.f90acaa
+                  rust-fastframe-tray-0.19.0.f90acaa
+                  rust-fastframe-ui-0.19.0.f90acaa
+                  rust-fastframe-update-0.19.0.f90acaa
                   rust-fastrand-2.5.0
                   rust-fax-0.2.7
                   rust-fdeflate-0.3.7
-                  rust-fearless-simd-0.4.1
+                  rust-fearless-simd-1.3.0
+                  rust-fearless-simd-macros-0.1.0
                   rust-filetime-0.2.29
                   rust-find-msvc-tools-0.1.11
+                  rust-fixedbitset-0.5.9
                   rust-flate2-1.1.10
                   rust-float-cmp-0.9.0
                   rust-flume-0.12.0
                   rust-fnv-1.0.7
+                  rust-foldhash-0.1.5
                   rust-foldhash-0.2.0
-                  rust-font-types-0.12.4
-                  rust-foreign-types-0.3.2
+                  rust-font-types-0.12.7
                   rust-foreign-types-0.5.0
                   rust-foreign-types-macros-0.2.4
-                  rust-foreign-types-shared-0.1.1
                   rust-foreign-types-shared-0.3.1
                   rust-form-urlencoded-1.2.2
-                  rust-fsevent-sys-4.1.0
                   rust-futures-0.3.34
                   rust-futures-channel-0.3.34
                   rust-futures-core-0.3.34
@@ -59952,7 +60450,7 @@
                   rust-getrandom-0.4.3
                   rust-gif-0.14.2
                   rust-gl-generator-0.14.0
-                  rust-glifo-0.2.0
+                  rust-glifo-0.5.0
                   rust-glob-0.3.4
                   rust-glow-0.17.0
                   rust-glutin-0.32.3
@@ -59965,6 +60463,9 @@
                   rust-h2-0.4.19
                   rust-half-2.7.1
                   rust-harfrust-0.12.0
+                  rust-harfrust-0.15.0
+                  rust-harfrust-0.16.2
+                  rust-hashbrown-0.15.5
                   rust-hashbrown-0.16.1
                   rust-hashbrown-0.17.1
                   rust-headers-0.4.1
@@ -60001,7 +60502,7 @@
                   rust-if-addrs-0.15.0
                   rust-image-0.25.10
                   rust-image-webp-0.2.4
-                  rust-imagesize-0.13.0
+                  rust-imagesize-0.15.0
                   rust-include-po-0.2.1
                   rust-indexmap-2.14.0
                   rust-inotify-0.11.5
@@ -60033,7 +60534,6 @@
                   rust-kqueue-1.2.1
                   rust-kqueue-sys-1.1.2
                   rust-ksni-0.3.6
-                  rust-kurbo-0.11.3
                   rust-kurbo-0.13.1
                   rust-lazy-static-1.5.0
                   rust-libc-0.2.189
@@ -60056,9 +60556,8 @@
                   rust-litemap-0.8.3
                   rust-litrs-1.0.0
                   rust-lock-api-0.4.14
-                  rust-log-0.4.34
+                  rust-log-0.4.35
                   rust-lru-slab-0.1.2
-                  rust-mac-usernotifications-0.3.1
                   rust-mach2-0.6.0
                   rust-malloc-buf-0.0.6
                   rust-md-5-0.10.6
@@ -60073,8 +60572,8 @@
                   rust-miniz-oxide-0.9.1
                   rust-mio-1.2.2
                   rust-moxcms-0.8.1
-                  rust-mpris-server-0.10.0
-                  rust-muda-0.20.0
+                  rust-mpris-server-0.11.0
+                  rust-muda-0.22.0
                   rust-naga-30.0.1
                   rust-naga-types-30.0.1
                   rust-ndk-0.9.0
@@ -60086,8 +60585,8 @@
                   rust-nom-8.0.0
                   rust-nom-language-0.1.0
                   rust-nonzero-ext-0.3.0
-                  rust-notify-8.2.0
-                  rust-notify-types-2.1.0
+                  rust-notify-9.0.0
+                  rust-notify-types-2.3.1
                   rust-ntapi-0.4.3
                   rust-num-0.4.3
                   rust-num-bigint-0.4.8
@@ -60120,7 +60619,7 @@
                   rust-objc2-core-graphics-0.3.2
                   rust-objc2-core-image-0.2.2
                   rust-objc2-core-location-0.2.2
-                  rust-objc2-core-location-0.3.2
+                  rust-objc2-core-services-0.3.2
                   rust-objc2-encode-4.1.0
                   rust-objc2-exception-helper-0.1.1
                   rust-objc2-foundation-0.2.2
@@ -60137,7 +60636,6 @@
                   rust-objc2-ui-kit-0.3.2
                   rust-objc2-uniform-type-identifiers-0.2.2
                   rust-objc2-user-notifications-0.2.2
-                  rust-objc2-user-notifications-0.3.2
                   rust-once-cell-1.21.4
                   rust-once-cell-polyfill-1.70.2
                   rust-open-5.4.5
@@ -60145,6 +60643,7 @@
                   rust-option-ext-0.2.0
                   rust-orbclient-0.3.55
                   rust-ordered-stream-0.2.0
+                  rust-os-pipe-1.2.3
                   rust-owned-ttf-parser-0.25.1
                   rust-parking-2.2.1
                   rust-parking-lot-0.12.5
@@ -60154,14 +60653,15 @@
                   rust-pem-rfc7468-0.7.0
                   rust-peniko-0.6.1
                   rust-percent-encoding-2.3.2
+                  rust-petgraph-0.8.3
                   rust-phf-0.11.3
-                  rust-phf-0.13.1
+                  rust-phf-0.14.0
                   rust-phf-generator-0.11.3
-                  rust-phf-generator-0.13.1
+                  rust-phf-generator-0.14.0
                   rust-phf-macros-0.11.3
-                  rust-phf-macros-0.13.1
+                  rust-phf-macros-0.14.0
                   rust-phf-shared-0.11.3
-                  rust-phf-shared-0.13.1
+                  rust-phf-shared-0.14.0
                   rust-pico-args-0.5.0
                   rust-pin-project-1.1.13
                   rust-pin-project-internal-1.1.13
@@ -60218,6 +60718,8 @@
                   rust-rand-pcg-0.10.2
                   rust-raw-window-handle-0.6.2
                   rust-read-fonts-0.41.0
+                  rust-read-fonts-0.46.0
+                  rust-read-fonts-0.47.0
                   rust-redox-syscall-0.4.1
                   rust-redox-syscall-0.5.18
                   rust-redox-syscall-0.9.3
@@ -60227,22 +60729,25 @@
                   rust-regex-syntax-0.8.11
                   rust-renderdoc-sys-1.1.0
                   rust-reqwest-0.12.28
-                  rust-resvg-0.45.1
+                  rust-reqwest-0.13.5
+                  rust-resvg-0.50.0
                   rust-rfd-0.17.2
                   rust-rgb-0.8.53
                   rust-ring-0.17.14
                   rust-rodio-0.21.1
-                  rust-ron-0.12.2
-                  rust-roxmltree-0.20.0
+                  rust-ron-0.12.3
+                  rust-roxmltree-0.21.2
                   rust-rsa-0.9.10
                   rust-rustc-hash-1.1.0
                   rust-rustc-hash-2.1.3
                   rust-rustc-version-0.4.1
                   rust-rustix-0.38.44
-                  rust-rustix-1.1.4
+                  rust-rustix-1.1.6
                   rust-rustls-0.23.46
                   rust-rustls-native-certs-0.8.4
                   rust-rustls-pki-types-1.15.1
+                  rust-rustls-platform-verifier-0.7.1
+                  rust-rustls-platform-verifier-android-0.2.0
                   rust-rustls-webpki-0.103.16
                   rust-rustversion-1.0.23
                   rust-ryu-1.0.23
@@ -60256,6 +60761,7 @@
                   rust-security-framework-sys-2.17.0
                   rust-self-cell-1.3.0
                   rust-semver-1.0.28
+                  rust-send-wrapper-0.6.0
                   rust-serde-1.0.229
                   rust-serde-core-1.0.229
                   rust-serde-derive-1.0.229
@@ -60279,16 +60785,18 @@
                   rust-simplecss-0.2.2
                   rust-siphasher-1.0.3
                   rust-skrifa-0.44.0
+                  rust-skrifa-0.49.0
+                  rust-skrifa-0.50.0
                   rust-slab-0.4.12
                   rust-slotmap-1.1.1
-                  rust-smallvec-1.15.2
+                  rust-smallvec-1.16.6
                   rust-smithay-client-toolkit-0.19.2
                   rust-smithay-client-toolkit-0.20.0
                   rust-smithay-clipboard-0.7.3
                   rust-smol-str-0.2.2
                   rust-socket-pktinfo-0.4.1
                   rust-socket2-0.6.5
-                  rust-souvlaki-0.8.3
+                  rust-souvlaki-0.9.3
                   rust-spin-0.9.9
                   rust-spinning-top-0.3.0
                   rust-spki-0.7.3
@@ -60297,7 +60805,7 @@
                   rust-strict-num-0.1.1
                   rust-strsim-0.11.1
                   rust-subtle-2.6.1
-                  rust-svgtypes-0.15.3
+                  rust-svgtypes-0.16.2
                   rust-symphonia-0.5.5
                   rust-symphonia-bundle-flac-0.5.5
                   rust-symphonia-bundle-mp3-0.5.5
@@ -60327,7 +60835,9 @@
                   rust-time-core-0.1.9
                   rust-time-macros-0.2.32
                   rust-tiny-skia-0.11.4
+                  rust-tiny-skia-0.12.0
                   rust-tiny-skia-path-0.11.4
+                  rust-tiny-skia-path-0.12.0
                   rust-tinystr-0.8.4
                   rust-tinyvec-1.12.0
                   rust-tinyvec-macros-0.1.1
@@ -60351,7 +60861,8 @@
                   rust-tracing-attributes-0.1.31
                   rust-tracing-core-0.1.36
                   rust-trait-variant-0.1.3
-                  rust-tray-icon-0.25.1
+                  rust-tray-icon-0.27.0
+                  rust-tree-magic-mini-3.2.2
                   rust-try-lock-0.2.5
                   rust-ttf-parser-0.25.1
                   rust-tungstenite-0.28.0
@@ -60364,18 +60875,20 @@
                   rust-unicode-bidi-0.3.18
                   rust-unicode-general-category-1.1.0
                   rust-unicode-ident-1.0.24
+                  rust-unicode-properties-0.1.5
                   rust-unicode-segmentation-1.13.3
                   rust-unicode-width-0.2.2
                   rust-untrusted-0.9.0
                   rust-url-2.5.8
                   rust-urlencoding-2.1.3
-                  rust-usvg-0.45.1
+                  rust-usvg-0.50.0
                   rust-utf-8-0.7.6
                   rust-utf8-iter-1.0.4
                   rust-utf8parse-0.2.2
                   rust-uuid-1.26.0
-                  rust-vello-common-0.1.0
-                  rust-vello-cpu-0.1.0
+                  rust-vec1-1.12.1
+                  rust-vello-common-0.4.0
+                  rust-vello-cpu-0.4.0
                   rust-vergen-9.0.6
                   rust-vergen-gitcl-1.0.8
                   rust-vergen-lib-0.1.6
@@ -60404,6 +60917,7 @@
                   rust-web-sys-0.3.104
                   rust-web-time-1.1.0
                   rust-webbrowser-1.2.4
+                  rust-webpki-root-certs-1.0.12
                   rust-webpki-roots-1.0.9
                   rust-weezl-0.1.12
                   rust-wgpu-30.0.1
@@ -60417,7 +60931,6 @@
                   rust-winapi-i686-pc-windows-gnu-0.4.0
                   rust-winapi-util-0.1.11
                   rust-winapi-x86-64-pc-windows-gnu-0.4.0
-                  rust-windows-0.44.0
                   rust-windows-0.61.3
                   rust-windows-0.62.2
                   rust-windows-collections-0.2.0
@@ -60441,38 +60954,31 @@
                   rust-windows-sys-0.52.0
                   rust-windows-sys-0.60.2
                   rust-windows-sys-0.61.2
-                  rust-windows-targets-0.42.2
                   rust-windows-targets-0.52.6
                   rust-windows-targets-0.53.5
                   rust-windows-threading-0.1.0
                   rust-windows-threading-0.2.1
-                  rust-windows-aarch64-gnullvm-0.42.2
                   rust-windows-aarch64-gnullvm-0.52.6
                   rust-windows-aarch64-gnullvm-0.53.1
-                  rust-windows-aarch64-msvc-0.42.2
                   rust-windows-aarch64-msvc-0.52.6
                   rust-windows-aarch64-msvc-0.53.1
-                  rust-windows-i686-gnu-0.42.2
                   rust-windows-i686-gnu-0.52.6
                   rust-windows-i686-gnu-0.53.1
                   rust-windows-i686-gnullvm-0.52.6
                   rust-windows-i686-gnullvm-0.53.1
-                  rust-windows-i686-msvc-0.42.2
                   rust-windows-i686-msvc-0.52.6
                   rust-windows-i686-msvc-0.53.1
-                  rust-windows-x86-64-gnu-0.42.2
                   rust-windows-x86-64-gnu-0.52.6
                   rust-windows-x86-64-gnu-0.53.1
-                  rust-windows-x86-64-gnullvm-0.42.2
                   rust-windows-x86-64-gnullvm-0.52.6
                   rust-windows-x86-64-gnullvm-0.53.1
-                  rust-windows-x86-64-msvc-0.42.2
                   rust-windows-x86-64-msvc-0.52.6
                   rust-windows-x86-64-msvc-0.53.1
-                  rust-winit-0.30.13.e850709
+                  rust-winit-0.30.13.87de1de
                   rust-winnow-1.0.4
                   rust-winresource-0.1.31
                   rust-wit-bindgen-0.57.1
+                  rust-wl-clipboard-rs-0.9.5
                   rust-writeable-0.6.4
                   rust-x11-dl-2.21.0
                   rust-x11rb-0.13.2
@@ -60481,15 +60987,18 @@
                   rust-xkbcommon-dl-0.4.2
                   rust-xkeysym-0.2.1
                   rust-xml-rs-0.8.29
-                  rust-xmlwriter-0.1.0
+                  rust-xxhash-rust-0.8.21
                   rust-yoke-0.8.3
                   rust-yoke-derive-0.8.2
                   rust-zbus-5.19.0
+                  rust-zbus-6.3.0
                   rust-zbus-lockstep-0.5.2
                   rust-zbus-lockstep-macros-0.5.2
                   rust-zbus-secret-service-keyring-store-1.0.1
                   rust-zbus-macros-5.19.0
+                  rust-zbus-macros-6.5.0
                   rust-zbus-names-4.3.4
+                  rust-zbus-utils-6.1.0
                   rust-zbus-xml-5.2.1
                   rust-zcheapstr-1.1.0
                   rust-zerocopy-0.8.56
@@ -60503,6 +61012,7 @@
                   rust-zip-9.1.3
                   rust-zlib-rs-0.6.8
                   rust-zmij-1.0.23
+                  rust-zruntime-0.2.4
                   rust-zune-core-0.5.3
                   rust-zune-jpeg-0.5.15
                   rust-zvariant-5.15.0

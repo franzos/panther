@@ -223,7 +223,7 @@ Discord integration, and media key support.")
 (define-public spotifast
   (package
     (name "spotifast")
-    (version "0.17.3")
+    (version "0.18.0")
     (source
      (origin
        (method git-fetch)
@@ -232,7 +232,7 @@ Discord integration, and media key support.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0lnd5y34rxzw6jh8lp3xl3cyw7g034v7czqziim111nmm7qwhv5x"))))
+        (base32 "0jyhllcy6jqn4sa49v32pwhjqv0nwpkf4d605ry1xn5nxmfzvlj9"))))
     (build-system cargo-build-system)
     (arguments
      (list
@@ -257,8 +257,8 @@ Discord integration, and media key support.")
                                  (map cdr inputs))))
                       (dst (string-append "guix-git/" repo)))
                   (copy-recursively src dst #:keep-permissions? #f)))
-              (checkout "egui" "rust-egui-0.36.2")
-              (checkout "fastframe" "rust-fastframe-text-0.17.2")
+              (checkout "egui" "rust-egui-0.38.0")
+              (checkout "fastframe" "rust-fastframe-text-0.19.0")
               (checkout "winit" "rust-winit-0.30.13")
               (checkout "librespot" "rust-librespot-core-0.8.0")
               (checkout "hyper-proxy2" "rust-hyper-proxy2-0.1.0")
