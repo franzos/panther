@@ -41,7 +41,7 @@
 (define-public claude-code
   (package
     (name "claude-code")
-    (version "2.1.346")
+    (version "2.1.348")
     (source
      (origin
        (method url-fetch)
@@ -50,7 +50,7 @@
              version "/claude-linux-x64.tar.gz"))
        (file-name (string-append name "-" version "-linux-x64.tar.gz"))
        (sha256
-        (base32 "0vmdy4lzr1151vxbddbc5w0m37fxknjm364wmn6wrr5mhn9a1yb0"))))
+        (base32 "0bdlrwgrq1b71z6qqg4cm1m0295fkwjsfccqi6pyhmynlbclzbfb"))))
     (build-system binary-build-system)
     (arguments
      (list
