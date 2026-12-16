@@ -229,7 +229,7 @@ Linux support is currently in beta.")
 (define-public chatgpt
   (package
     (name "chatgpt")
-    (version "26.1209.41427")
+    (version "26.1212.41233")
     (source
      (origin
        (method url-fetch)
@@ -243,8 +243,8 @@ Linux support is currently in beta.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "0l19z34ya2r8k1shnrk2248gh9hfvwrnp2gq7rawbrfrys9n9cgm")
-           ("aarch64-linux" "16wvqdwkpiq8zxzvnircqyn0hz4lka595dzpbw012vbnpqrlrjay"))))))
+           ("x86_64-linux" "1zlgmhpb7lvavqpdhjsb5w296pkc528yd79cw5xivjvg011r8987")
+           ("aarch64-linux" "14j4zp9qf76fbjqsnkg72fia5wh202ak6iw0a9ypxpk4ixgas9aw"))))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -298,9 +298,9 @@ Linux support is currently in beta.")
                      (string-append "resources/cua_node/lib/node_modules/@oai/cua/bin/linux/sky_linux_"
                                     arch)
                      (string-append "resources/cua_node/lib/node_modules/@img/sharp-libvips-linux-"
-                                    arch "/lib/libvips-cpp.so.8.18.7")
+                                    arch "/lib/libvips-cpp.so.8.18.8")
                      (string-append "resources/cua_node/lib/node_modules/@img/sharp-linux-"
-                                    arch "/lib/sharp-linux-" arch "-0.35.5.node"))))
+                                    arch "/lib/sharp-linux-" arch "-0.35.6.node"))))
       #:install-plan
       #~'(("usr/lib/chatgpt/" "/share/chatgpt")
           ("usr/share/applications/" "/share/applications")
@@ -334,7 +334,7 @@ Linux support is currently in beta.")
                       (string-append
                        #$output "/share/chatgpt/resources/cua_node/lib"
                        "/node_modules/@img/sharp-linux-" #$(chatgpt-arch) "/lib"
-                       "/sharp-linux-" #$(chatgpt-arch) "-0.35.5.node"))))
+                       "/sharp-linux-" #$(chatgpt-arch) "-0.35.6.node"))))
           ;; Chromium picks its password backend from the desktop environment;
           ;; on unrecognized ones (wlroots compositors such as niri) it falls
           ;; back to the plaintext store and won't persist logins.  Force
