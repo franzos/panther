@@ -333,8 +333,8 @@ backends.")
                    (delete-file-recursively "src/gumbo"))))))))
 
 (define-public litebrowser
-  (let ((commit "d7b61cb1a04329327d0d8635ed89e469c0e7c0ba")
-        (revision "3"))
+  (let ((commit "25e73c48995501c9ea2ec34c3d390e128e318165")
+        (revision "4"))
     (package
       (name "litebrowser")
       (version (git-version "0.0.0" revision commit))
@@ -347,7 +347,7 @@ backends.")
                (recursive? #t)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "17mfawbvi61g17il7z2938knsi6brfn3zbdmk4v01ncqq7jah2pq"))))
+          (base32 "0jhzmzl8fnm06xzvw3h2kmisa0hkxyyxaimcpczi5rghrryjl9ns"))))
       (build-system cmake-build-system)
       (arguments
        (list
