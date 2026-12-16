@@ -200,11 +200,18 @@ against.")
 (define (opensnitch-activation config)
   "Return the activation gexp for CONFIG."
   (match-record config <opensnitch-configuration>
-    (rules-path)
+    (opensnitch rules-path fw-config-path)
     (with-imported-modules '((guix build utils))
       #~(begin
           (use-modules (guix build utils))
-          (mkdir-p #$rules-path)))))
+          (mkdir-p #$rules-path)
+          ;; The UI edits this file, so it lives outside the store.
+          (unless (file-exists? #$fw-config-path)
+            (mkdir-p (dirname #$fw-config-path))
+            (copy-file #$(file-append opensnitch
+                                      "/etc/opensnitchd/system-fw.json")
+                       #$fw-config-path)
+            (chmod #$fw-config-path #o644))))))
 
 (define (opensnitch-shepherd-service config)
   (match-record config <opensnitch-configuration>

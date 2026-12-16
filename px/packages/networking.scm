@@ -1074,8 +1074,8 @@ interface (@command{mitmweb}).")
         (base32 "0cqy1gjczf2mbgp5h0zm0xqkf5g4cbaq0rysayr3kaw9h94jw63x"))))))
 
 (define-public opensnitch-daemon
-  (let ((commit "553fc2e2304794dbcbc1259a4fa1caa7bb58f1b9")
-        (revision "0")
+  (let ((commit "c38916fed8466afeb56f82e13c7462095bb7e253")
+        (revision "1")
         (base (@ (gnu packages networking) opensnitch-daemon)))
     (package
       (inherit base)
@@ -1088,7 +1088,7 @@ interface (@command{mitmweb}).")
                (commit commit)))
          (file-name (git-file-name "opensnitch" version))
          (sha256
-          (base32 "11hm91dq1mmx37mwliz7clmm2kc6z8l76rcnlws7jlw5yvf6lyav"))))
+          (base32 "08yav1gl5aiw7zjzhdplx04gmmrvdz8ic1pcdmhrwp644mx9kl1k"))))
       (native-inputs
        (modify-inputs (package-native-inputs base)
          (replace "go-github-com-cilium-ebpf"

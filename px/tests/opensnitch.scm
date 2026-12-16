@@ -82,7 +82,7 @@
           (define log-file "/var/log/opensnitchd.log")
           (define modules #$%modules-directory)
           (define curl #$(file-append curl "/bin/curl"))
-          (define profile-curl "/run/current-system/profile/bin/curl")
+          (define alias-curl "/gnu/store/curl/bin/curl")
 
           (define (read-log)
             (marionette-eval
@@ -148,6 +148,11 @@
                   (and s (live-service-running s) #t)))
              marionette))
 
+          (test-assert "system firewall configuration seeded"
+            (marionette-eval
+             '(file-exists? "/etc/opensnitchd/system-fw.json")
+             marionette))
+
           ;; Debug level enables verifier logging, which slows loading.
           (test-assert "eBPF modules loaded from the modules package"
             (wait-for-log
@@ -187,22 +192,22 @@
                     pid))
              marionette))
 
-          (test-assert "connection reported under the system profile path"
+          (test-assert "connection reported under the store alias"
             (wait-for-log
              (lambda (text)
                (any (lambda (line)
                       (and (connection-line? line)
-                           (string-contains line profile-curl)
+                           (string-contains line alias-curl)
                            (string-contains line "10.0.2.2")))
                     (string-split text #\newline)))
              30))
 
           (marionette-eval `(waitpid ,curl-pid) marionette)
 
-          (test-assert "no connection line with a store path for curl"
+          (test-assert "no connection line with the store path of curl"
             (not (any (lambda (line)
                         (and (curl-line? line)
-                             (string-contains line "/gnu/store/")))
+                             (string-contains line curl)))
                       (log-lines))))
 
           (test-assert "connection attributed through eBPF"
@@ -224,5 +229,5 @@
 eBPF process monitor and @code{opensnitch-ebpf-modules}, then assert the three
 eBPF objects load, the eBPF monitor is used, and a connection from
 @command{curl} started by its store path is reported under
-@file{/run/current-system/profile/bin/curl}.")
+@file{/gnu/store/curl/bin/curl}.")
    (value (run-opensnitch-ebpf-test))))
