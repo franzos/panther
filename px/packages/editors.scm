@@ -248,12 +248,12 @@ building and debugging modern web and cloud applications.")
 (define-public cursor
   (package
     (name "cursor")
-    (version "3.34.14")
+    (version "3.35.3")
     (source
      (origin
        (method url-fetch)
-       (uri "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/linux/x64/deb/amd64/deb/cursor_3.34.14_amd64.deb")
-       (sha256 (base32 "15wk4jiglbzwq3hcc83gmy15abfgmsj0g6r0gw9nrijsrl9v8wdz"))))
+       (uri "https://downloads.cursor.com/production/a89e62f98472d4db3947d2db9fc07c5273e206e1/linux/x64/deb/amd64/deb/cursor_3.35.3_amd64.deb")
+       (sha256 (base32 "0l2x5abjp8qjpncckywisjnhh5fhfpd9c0m3vc9hqn81kvp3xr5v"))))
     (build-system binary-build-system)
     (arguments
      `(#:patchelf-plan `(("usr/share/cursor/cursor"
