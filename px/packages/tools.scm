@@ -415,7 +415,7 @@ optional encryption using GPG or password-based AES-256-GCM.")
 (define-public shelf
   (package
     (name "shelf")
-    (version "0.1.2")
+    (version "0.1.3")
     (source
      (origin
        (method git-fetch)
@@ -424,7 +424,7 @@ optional encryption using GPG or password-based AES-256-GCM.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "12x4k5qndzbhpz73cwy2c4flfji0cf94zkp86qdlgbirsmfg526i"))))
+        (base32 "1kicc2il88283q0wmxfnic03g0qjrl9rmgn0ca1876zz6q94p35z"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
