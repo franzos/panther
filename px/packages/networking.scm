@@ -1073,19 +1073,6 @@ interface (@command{mitmweb}).")
        (sha256
         (base32 "0cqy1gjczf2mbgp5h0zm0xqkf5g4cbaq0rysayr3kaw9h94jw63x"))))))
 
-(define-public syncthing
-  (package
-    (inherit (@ (gnu packages syncthing) syncthing))
-    (version "2.2.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://github.com/syncthing/syncthing"
-                           "/releases/download/v" version
-                           "/syncthing-source-v" version ".tar.gz"))
-       (sha256
-        (base32 "0h2m7fcvnyzfa39pjw88ik37j0wxrd442kr8bx493r4kn9yd3iaj"))))))
-
 (define-public opensnitch-daemon
   (let ((commit "553fc2e2304794dbcbc1259a4fa1caa7bb58f1b9")
         (revision "0")
