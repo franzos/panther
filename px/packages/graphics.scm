@@ -590,7 +590,7 @@ and metadata can be preserved.")
 (define-public vitrine
   (package
     (name "vitrine")
-    (version "0.1.4")
+    (version "0.1.5")
     (source
      (origin
        (method git-fetch)
@@ -599,15 +599,21 @@ and metadata can be preserved.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "16881rd1y30bril20gxs1rp0fpsmv2dhgbks8v31zpwda5rn12vx"))))
+        (base32 "1g2z9hq183ymkqnr61s17cnax9a7cqsii2vnsdqpp9nxbdvrpb7j"))))
     (build-system cargo-build-system)
     (arguments
      (list
       #:install-source? #f
       #:rust rust-1.95
       #:cargo-test-flags
-      ;; Writes a /bin/sh script, which the build environment lacks.
-      ''("--" "--skip=index::tests::cancel_stops_a_running_tool_call")
+      ;; These write /bin/sh scripts, which the build environment lacks.
+      ''("--"
+         "--skip=index::tests::cancel_stops_a_running_tool_call"
+         "--skip=delete::tests::partial_delete_splits_and_reports_stderr"
+         "--skip=delete::tests::command_runs_once_per_chunk"
+         "--skip=gui::app::tests::gui_delete_from_the_viewer_moves_on"
+         "--skip=gui::app::tests::gui_delete_asks_first_and_marks_gone_files_missing"
+         "--skip=gui::app::tests::gui_rescan_and_hide_wait_for_a_running_delete")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'install 'wrap-program
@@ -646,9 +652,10 @@ and metadata can be preserved.")
             wayland
             (px-cargo-inputs 'vitrine)))
     (home-page "https://github.com/franzos/vitrine")
-    (synopsis "Read-only image catalog and viewer with face recognition")
+    (synopsis "Image catalog and viewer with face recognition")
     (description
      "Vitrine is a local viewer for a dated photo folder tree.  It indexes
 images and videos, offers place filters and a world map, and can optionally
-group photos by face.  It never modifies image files.")
+group photos by face.  It never modifies image files, and deletes them only
+when asked.")
     (license license:gpl3)))

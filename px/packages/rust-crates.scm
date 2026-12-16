@@ -18303,6 +18303,10 @@
   (crate-source "jiff" "1.0.3"
                 "0gsv93g57isz4xjh7d739zjikn4l1mxpixi5818ihs3baf4jwzqh"))
 
+(define rust-jiff-1.1.1
+  (crate-source "jiff" "1.1.1"
+                "1v62fx52glmbljghkjqwg3nxgwfbkzc5hbh8sjs2fm7x9ml96lwx"))
+
 (define rust-jiff-core-0.1.0
   (crate-source "jiff-core" "0.1.0"
                 "02axx56pkh2w4bw5rp94qlvcpwzd3n2w2025fnikvrgg762aiv3z"))
@@ -18338,6 +18342,10 @@
 (define rust-jiff-core-1.0.2
   (crate-source "jiff-core" "1.0.2"
                 "13zmvsh1sn4skdfhdl7z3m19xs7nw6g1lgr5halmdx1bvwz94k6l"))
+
+(define rust-jiff-core-1.1.1
+  (crate-source "jiff-core" "1.1.1"
+                "0b76pj63743n0rk8vm7r4xs77bya43fm32znd44jayby5bq1iydi"))
 
 (define rust-jiff-icu-0.2.4
   (crate-source "jiff-icu" "0.2.4"
@@ -18422,6 +18430,10 @@
 (define rust-jiff-static-1.0.3
   (crate-source "jiff-static" "1.0.3"
                 "1j7mhnhyw2d4xlzb756mn45w6z82y3w8xhi5p4r3wflyaqggg5j9"))
+
+(define rust-jiff-static-1.1.1
+  (crate-source "jiff-static" "1.1.1"
+                "06w5pdblwggrf66sgbg4050b9kcps6mbfv6x00qgh5npag9l74xm"))
 
 (define rust-jiff-tzdb-0.1.10
   (crate-source "jiff-tzdb" "0.1.10"
@@ -34515,6 +34527,10 @@
 (define rust-trash-5.2.9
   (crate-source "trash" "5.2.9"
                 "05q3q290qzw56r7wn8czvpzmlr8cchx2ylpqqjdd4rb92pzb72dy"))
+
+(define rust-trash-5.4.2
+  (crate-source "trash" "5.4.2"
+                "0yafd8pg5kzim6y29rwvfgriwwpnzwkzlkwwryn9rsa7bsx205wy"))
 
 (define rust-tray-icon-0.21.3
   (crate-source "tray-icon" "0.21.3"
@@ -62235,8 +62251,11 @@
                 rust-itertools-0.15.0
                 rust-itoa-1.0.18
                 rust-jiff-0.2.38
+                rust-jiff-1.1.1
                 rust-jiff-core-0.1.1
+                rust-jiff-core-1.1.1
                 rust-jiff-static-0.2.38
+                rust-jiff-static-1.1.1
                 rust-jni-0.22.4
                 rust-jni-macros-0.22.4
                 rust-jni-sys-0.3.1
@@ -62389,6 +62408,7 @@
                 rust-regex-automata-0.4.18
                 rust-renderdoc-sys-1.1.0
                 rust-ring-0.17.14
+                rust-ron-0.12.2
                 rust-rsqlite-vfs-0.1.1
                 rust-rusqlite-0.40.2
                 rust-rusqlite-migration-2.6.0
@@ -62464,6 +62484,7 @@
                 rust-tract-onnx-0.23.10
                 rust-tract-onnx-opl-0.23.10
                 rust-transpose-0.2.3
+                rust-trash-5.4.2
                 rust-turbojpeg-1.5.1
                 rust-turbojpeg-sys-1.2.0
                 rust-type-map-0.5.1
@@ -62478,6 +62499,7 @@
                 rust-untrusted-0.9.0
                 rust-ureq-3.4.2
                 rust-ureq-proto-0.6.4
+                rust-urlencoding-2.1.3
                 rust-utf8-zero-0.8.1
                 rust-utf8parse-0.2.2
                 rust-uuid-1.27.0
@@ -62517,13 +62539,23 @@
                 rust-wgpu-naga-bridge-30.0.1
                 rust-wgpu-types-30.0.1
                 rust-winapi-util-0.1.11
+                rust-windows-0.62.2
+                rust-windows-collections-0.3.2
+                rust-windows-core-0.62.2
+                rust-windows-future-0.3.2
+                rust-windows-implement-0.60.2
+                rust-windows-interface-0.59.3
                 rust-windows-link-0.2.1
+                rust-windows-numerics-0.3.1
+                rust-windows-result-0.4.1
+                rust-windows-strings-0.5.1
                 rust-windows-sys-0.52.0
                 rust-windows-sys-0.59.0
                 rust-windows-sys-0.60.2
                 rust-windows-sys-0.61.2
                 rust-windows-targets-0.52.6
                 rust-windows-targets-0.53.5
+                rust-windows-threading-0.2.1
                 rust-windows-aarch64-gnullvm-0.52.6
                 rust-windows-aarch64-gnullvm-0.53.1
                 rust-windows-aarch64-msvc-0.52.6
