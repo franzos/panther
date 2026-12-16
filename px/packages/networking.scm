@@ -998,14 +998,14 @@ interface (@command{mitmweb}).")
   (package
     (inherit strongswan)
     (name "strongswan")
-    (version "6.1.0")
+    (version "6.2.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://download.strongswan.org/strongswan-"
                            version ".tar.bz2"))
        (sha256
-        (base32 "1m109xjrjc18y2fcpx0z926h3n7x57da3sf2rw9p4xlq2949fv7y"))
+        (base32 "0722l3rlrwvg3g56a5knq6i52zv1w8v8gr8qy3jr6hjwkmxm4znn"))
        (snippet
         #~(begin
             (use-modules (guix build utils))
