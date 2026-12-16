@@ -149,7 +149,7 @@ but is also able to connect tens of thousands of computers.")
 (define-public ngrok
   (package
     (name "ngrok")
-    (version "3.39.14")
+    (version "3.39.15")
     (source
      ;; The equinox.io download serves whatever release is current, ignoring
      ;; the version in the path, so its hash changes without the version
@@ -173,9 +173,9 @@ but is also able to connect tens of thousands of computers.")
         (base32
          (match (or (%current-system) (%current-target-system))
            ("x86_64-linux"
-            "01mfi4z2g99v1cgw02p2i24jvxq88gwja5h6637y0n3vqnbdig68")
+            "11spqyd98zff2xk2xnmnrq0rygyyrcmspgh5nl4jlywjl0qxnm0x")
            ("aarch64-linux"
-            "1x0ar1zri1m1q9j9sz3zc32wbg2kb5sc7kfg9ybykrfndvx1jimp"))))))
+            "1s2qmify7457g8j64xvw1rwjc8lgc0bn64fajj8id4f82jxapi2q"))))))
     (build-system binary-build-system)
     (arguments
      (list
