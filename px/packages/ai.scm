@@ -361,7 +361,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
 (define-public orca-ide
   (package
     (name "orca-ide")
-    (version "1.4.311")
+    (version "1.4.312")
     (source
      (origin
        (method url-fetch)
@@ -369,7 +369,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
                            version "/orca-ide_" version "_amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "0m5v4n1rkqisk6h2lips2wgavqpbjkp1is8vh2dyh9bd56nl3rvp"))))
+        (base32 "0xqypdpr8ac941qf77fc7ii10lfla1p1grrhmkrnz2p18r8y8is4"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
