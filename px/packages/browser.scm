@@ -160,17 +160,17 @@ optimizations (thinLTO, PGO, AVX2), all codecs enabled (including HEVC), Widevin
 DRM support, and VA-API hardware video acceleration patches.")
     (license license:bsd-3)))
 
-(define ladybird-commit "d43b0f6e43e4be440db2fd6a34e4b9d38c64eaf4")
+(define ladybird-commit "1f642808437bbb82640466cda88e9be609b08755")
 
 (define ladybird-source
   (origin
     (method git-fetch)
     (uri (git-reference
           (url "https://github.com/LadybirdBrowser/ladybird")
-          (commit "2026.50.2")))
-    (file-name (git-file-name "ladybird" "2026.50.2"))
+          (commit "2026.51.0")))
+    (file-name (git-file-name "ladybird" "2026.51.0"))
     (sha256
-     (base32 "09adraljysddpbxxfibzbl47iqg95aq92ks3n78m1xi6hy5c4dby"))))
+     (base32 "03j65h380jd0h9aq4nmiqzh4d9x29l4ffcpgly7wdyhbqk9qvgm1"))))
 
 (define-public zmij
   (package
@@ -558,14 +558,14 @@ provides, such as desktop OpenGL.  Browsers use it to run WebGL content.")
 (define-public ffmpeg-for-ladybird
   (package
     (name "ffmpeg-for-ladybird")
-    (version "9.0.2")
+    (version "9.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://ffmpeg.org/releases/ffmpeg-" version
                            ".tar.xz"))
        (sha256
-        (base32 "0bh0dslibv4vhjh83vq9gcs1ggp0a50a0y1090ka0pxj7ql50f4c"))))
+        (base32 "0cr4vs7hppm786myydyzwb2vamn12m2fnlnhdi90l69xwr53jk8s"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -582,7 +582,6 @@ provides, such as desktop OpenGL.  Browsers use it to run WebGL content.")
                           #$ladybird-source
                           "/Meta/CMake/vcpkg/overlay-ports/ffmpeg/" patch)))
                '("0100-ladybird-symbol-version-nodes.patch"
-                 "0101-vulkan-decode-dpb-distinct-no-drm-modifiers.patch"
                  "0102-vulkan-av1-clear-unused-ref-frame-mvs.patch"))))
           (replace 'configure
             (lambda _
@@ -658,7 +657,7 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
 (define-public ladybird
   (package
     (name "ladybird")
-    (version "2026.50.2")
+    (version "2026.51.0")
     (source ladybird-source)
     (build-system qt-build-system)
     (arguments
