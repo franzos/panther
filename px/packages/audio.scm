@@ -159,10 +159,28 @@ an unprivileged user and uses capabilities, resource limits, and chroot to
 minimize its security impact.")
     (license license:gpl3+)))
 
+(define %voxtype-test-skips
+  '("--skip=test_network"
+    ;; Need a running PipeWire or audio device.
+    "--skip=audio::echo_cancel::tests"
+    "--skip=meeting::playback::tests"
+    ;; Need curl, python3, which or agent CLIs on PATH.
+    "--skip=daemon::tests::history_excludes_delivery_destination_before_post_hook_restores_focus"
+    "--skip=meeting::announce::tests::fetch_keeps_only_a_clip_with_the_pinned_sha"
+    "--skip=meeting::assistant::agent::tests"
+    "--skip=meeting::assistant::jail::tests::a_mise_shim_resolves_to_the_real_binary"
+    "--skip=meeting::assistant::tests::without_consent_ask_refuses_and_names_the_command"
+    "--skip=meeting::waveform::tests"
+    "--skip=output::paste::tests::fake_clipboard"
+    "--skip=daemon::tests::a_model_that_failed_at_startup_loads_on_the_next_recording"
+    "--skip=daemon::tests::tray_language_next_backend_receives_hint_resident_and_on_demand"
+    ;; Hangs in the build sandbox.
+    "--skip=meeting::view::client::tests::reads_lines_and_reconnects_after_the_daemon_restarts"))
+
 (define-public voxtype
   (package
     (name "voxtype")
-    (version "1.1.1")
+    (version "1.3.2")
     (source
      (origin
        (method git-fetch)
@@ -171,15 +189,16 @@ minimize its security impact.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "02gh63z9nd90w9cgh1npi33ngm2sryln117hd7vs48nlp6mxnf7c"))))
+        (base32 "17cmm5v99zxy1qgz946vy3fmwppnb1hc1adrspsldacf3igdbn9y"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
        #:rust ,rust-1.95
        #:cargo-test-flags
-       ;; Skip doctests: rust-1.95 doesn't provide rustdoc.
-       '("--release" "--lib" "--bins" "--tests" "--"
-         "--skip=test_network")
+       ;; Skip doctests (rust-1.95 has no rustdoc) and the integration tests,
+       ;; which need PipeWire, python3 and clipboard tools.
+       '("--release" "--lib" "--bins" "--"
+         ,@%voxtype-test-skips)
        #:phases
        (modify-phases %standard-phases
          (add-after 'unpack 'drop-openvino
@@ -193,10 +212,10 @@ minimize its security impact.")
          (add-after 'unpack 'patch-test-shebang
            (lambda _
              ;; /bin/sh doesn't exist in the build sandbox.
-             (substitute* "src/setup/binary.rs"
+             (substitute* (find-files "src" "\\.rs$")
                (("#!/bin/sh") (string-append "#!" (which "sh")))))))))
     (native-inputs (list clang cmake git pkg-config))
-    (inputs (cons* alsa-lib sqlite (px-cargo-inputs 'voxtype)))
+    (inputs (cons* alsa-lib sqlite-next (px-cargo-inputs 'voxtype)))
     (home-page "https://github.com/peteonrails/voxtype")
     (synopsis "Push-to-talk voice-to-text for Wayland")
     (description
@@ -218,8 +237,8 @@ acceleration (Vulkan, CUDA) is available but not yet enabled.")
        #:rust ,rust-1.95
        #:cargo-build-flags '("--release" "--features" "gpu-vulkan")
        #:cargo-test-flags
-       '("--release" "--features" "gpu-vulkan" "--lib" "--bins" "--tests" "--"
-         "--skip=test_network")
+       '("--release" "--features" "gpu-vulkan" "--lib" "--bins" "--"
+         ,@%voxtype-test-skips)
        #:phases
        (modify-phases %standard-phases
          (add-after 'unpack 'drop-openvino
@@ -233,7 +252,7 @@ acceleration (Vulkan, CUDA) is available but not yet enabled.")
          (add-after 'unpack 'patch-test-shebang
            (lambda _
              ;; /bin/sh doesn't exist in the build sandbox.
-             (substitute* "src/setup/binary.rs"
+             (substitute* (find-files "src" "\\.rs$")
                (("#!/bin/sh") (string-append "#!" (which "sh"))))))
          (add-after 'unpack 'patch-vulkan-detection
            (lambda* (#:key inputs #:allow-other-keys)
