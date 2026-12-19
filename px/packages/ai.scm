@@ -361,7 +361,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
 (define-public orca-ide
   (package
     (name "orca-ide")
-    (version "1.4.312")
+    (version "1.4.314")
     (source
      (origin
        (method url-fetch)
@@ -369,7 +369,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
                            version "/orca-ide_" version "_amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "0xqypdpr8ac941qf77fc7ii10lfla1p1grrhmkrnz2p18r8y8is4"))))
+        (base32 "0chgah7l14qcn8s1hkfra95dvhpy5jaal67y6r5n9px11p7423kc"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -393,6 +393,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
                 "resources/node_modules/node-pty/build/Release/pty.node"
                 "resources/node_modules/@koromix/koffi-linux-x64/linux_x64/koffi.node"
                 "resources/bin/orca-provider-exec"
+                "resources/bin/orca-worktree-cow-clone"
                 "resources/bin/journal-file-lock"))
          ;; Patching drops $ORIGIN; the ggml backends load their siblings.
          (let ((dir "resources/node_modules/@transcribe-cpp/linux-x64-cpu-vulkan/"))
