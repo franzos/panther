@@ -23,6 +23,7 @@
   #:use-module (gnu packages gl)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
+  #:use-module (gnu packages gstreamer)
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages gettext)
   #:use-module (gnu packages image)
@@ -49,7 +50,7 @@
 (define-public rapidraw
   (package
     (name "rapidraw")
-    (version "1.7.3")
+    (version "1.7.4")
     (source
      (origin
        (method url-fetch)
@@ -57,7 +58,7 @@
              "https://github.com/CyberTimon/RapidRAW/releases/download/v"
              version "/03_RapidRAW_v" version "_ubuntu-24.04_amd64.deb"))
        (sha256
-        (base32 "1nr2qz1c7wswxckrplv3dxpfyqma9ncpsnj7d6kg2d0dg64rlgy8"))))
+        (base32 "1gfpyfafj7v3l3763mxn7bxqj7sxvhnifkvv06fr5ikiz3mlzdcn"))))
     (build-system binary-build-system)
     (arguments
      `(#:patchelf-plan `(("usr/bin/RapidRAW"
@@ -71,7 +72,9 @@
                          ("usr/lib/RapidRAW/resources/ffmpeg/libavutil.so.61"
                           ("glibc"))
                          ("usr/lib/RapidRAW/resources/ffmpeg/libavcodec.so.63"
-                          ("glibc" ("out" "/lib/RapidRAW/resources/ffmpeg"))))
+                          ("glibc" ("out" "/lib/RapidRAW/resources/ffmpeg")))
+                         ("usr/lib/RapidRAW/gstreamer-1.0/libgsttauriasset.so"
+                          ("glibc" "glib" "gstreamer")))
        #:phases
        (modify-phases %standard-phases
          (replace 'unpack
@@ -142,6 +145,7 @@
               ("glib" ,glib)
               ("glibc" ,glibc)
               ("gcc:lib" ,gcc "lib")
+              ("gstreamer" ,gstreamer)
               ("gtk+" ,gtk+)
               ("libsoup" ,libsoup)
               ("mesa" ,mesa)
