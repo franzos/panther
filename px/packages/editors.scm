@@ -611,7 +611,7 @@ editors that support the Language Server Protocol.")
 (define-public antigravity
   (package
     (name "antigravity")
-    (version "2.41.1-6030960702128128")
+    (version "2.42.0-6194469217894400")
     (source
      (origin
        (method url-fetch)
@@ -621,13 +621,13 @@ editors that support the Language Server Protocol.")
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
         (base32
-         "0f98ra8na3di71sxmw90iid50m63jb5ksbp5kkhnqg3kqvzl1fnr"))))
+         "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
       #:substitutable? #f
       #:wrapper-plan
-      #~'("antigravity"
+      #~'("antigravity-app"
           "chrome-sandbox"
           "chrome_crashpad_handler"
           "libffmpeg.so"
@@ -685,7 +685,7 @@ Categories=Development;
           (add-before 'install-wrapper 'install-exe
             (lambda _
               (mkdir-p (string-append #$output "/bin"))
-              (symlink (string-append #$output "/share/antigravity/antigravity")
+              (symlink (string-append #$output "/share/antigravity/antigravity-app")
                        (string-append #$output "/bin/antigravity"))))
           ;; The main binary NEEDs the co-located libffmpeg.so and the NSS
           ;; libs in nss/lib/nss, neither of which patchelf adds.
@@ -695,7 +695,7 @@ Categories=Development;
                       (string-append #$output "/share/antigravity" ":"
                                      (assoc-ref inputs "nss") "/lib/nss")
                       (string-append #$output
-                                     "/share/antigravity/antigravity")))))))
+                                     "/share/antigravity/antigravity-app")))))))
     (supported-systems '("x86_64-linux"))
     (home-page "https://antigravity.google")
     (synopsis "Agentic desktop application from Google")
