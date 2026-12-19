@@ -78,7 +78,7 @@
 (define-public tidal-hifi
   (package
     (name "tidal-hifi")
-    (version "9.0.1")
+    (version "9.1.0")
     (source
      (origin
        (method url-fetch)
@@ -87,7 +87,7 @@
                "https://github.com/Mastermindzh/tidal-hifi/releases/download/"
                version "/tidal-hifi_" base-version "_amd64.deb")))
        (sha256
-        (base32 "06h3njjvqlypigpd62584w4g1qw4xshkd9lyc9cz3hfxabq5ya9k"))))
+        (base32 "11qmfwg0pz3g9v2q2f4yg4fw5pv8c44v36l4f0crgx3iny6z2r8a"))))
     (supported-systems '("x86_64-linux"))
     (build-system gnu-build-system)
     (arguments
