@@ -166,7 +166,7 @@ single-binary replacement for tools such as Prettier and ESLint.")
 (define-public bun
   (package
     (name "bun")
-    (version "1.4.5")
+    (version "1.5.0")
     (source
      (origin
        (method url-fetch)
@@ -179,8 +179,8 @@ single-binary replacement for tools such as Prettier and ESLint.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "1sv66qnb056jih5002kfs3byzwklxi641wpraaaa95c9a8xrnmcl")
-           ("aarch64-linux" "116ziib8adwk6zrx5phg1akpjm95flxj3r3ag7sl2mpay0xnlr8q"))))))
+           ("x86_64-linux" "13ivad1jr0ms3np8kj3rn61w6l9qfnppf68zyh5xvhqj63a710m8")
+           ("aarch64-linux" "0ngic9q7z9xncjks70b3cdkps1afp8i7l690i7s7qx3hrc5j7w14"))))))
     (build-system binary-build-system)
     (arguments
      (list
