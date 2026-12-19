@@ -229,7 +229,7 @@ Linux support is currently in beta.")
 (define-public chatgpt
   (package
     (name "chatgpt")
-    (version "26.1212.42035")
+    (version "26.1215.40051")
     (source
      (origin
        (method url-fetch)
@@ -243,8 +243,8 @@ Linux support is currently in beta.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "0kwn3h4grbd62axb81awbv8n0jg4f4433vvq3d2ipnm41ifll97x")
-           ("aarch64-linux" "189v2cqakn809lxcmfkdjxisz8ckw9hr5az37cwv4xlnwndvmh4b"))))))
+           ("x86_64-linux" "1xb83angnxmscsch2l53c8qd5ivlws0jmvpfiny7jznspqv4qxcb")
+           ("aarch64-linux" "09kbn68b8r50331daipc8irzhl6y6z7qj41nn6xph1l22vy82fwr"))))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
