@@ -37,6 +37,7 @@
   #:use-module (nongnu packages password-utils)
   #:use-module (nongnu packages productivity)
   #:use-module ((px packages databases) #:select (dbeaver))
+  #:use-module ((px packages browser) #:select (ladybird))
   #:use-module (px packages desktop-tools)
   #:use-module (px packages document)
   #:use-module (px packages gnuzilla)
@@ -626,6 +627,22 @@
                        '("--own=info.febvre.Komikku"
                          "--talk=org.freedesktop.Notifications"
                          "--talk=org.freedesktop.secrets"))))))
+
+(define-public ladybird-sandboxed
+  (sandboxed ladybird
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              (writable-paths '(".config/Ladybird" ".local/share/Ladybird"
+                                ".cache/Ladybird" "Downloads"))
+              (file-arguments? #t)
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (audio? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--talk=org.freedesktop.Notifications"))))))
 
 (define-public lagrange-sandboxed
   (sandboxed lagrange
