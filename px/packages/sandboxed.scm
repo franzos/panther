@@ -34,6 +34,7 @@
   #:use-module ((nongnu packages mozilla) #:select (firefox))
   #:use-module (nongnu packages password-utils)
   #:use-module (nongnu packages productivity)
+  #:use-module ((px packages databases) #:select (dbeaver))
   #:use-module (px packages desktop-tools)
   #:use-module (px packages document)
   #:use-module (px packages gnuzilla)
@@ -195,6 +196,22 @@
               (x11? #t)
               (gpu? #t)
               (dbus-rules %portal-settings-dbus-rules))))
+
+(define-public dbeaver-sandboxed
+  (sandboxed dbeaver
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              ;; Workspace, connections and downloaded drivers.
+              (writable-paths '(".local/share/DBeaverData" ".eclipse" ".swt"))
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (ssh-agent? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--talk=org.freedesktop.Notifications"
+                         "--talk=org.freedesktop.secrets"))))))
 
 (define-public dino-sandboxed
   (sandboxed dino
