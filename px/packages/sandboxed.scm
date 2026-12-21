@@ -125,6 +125,19 @@
                          "--talk=org.kde.StatusNotifierWatcher"
                          "--talk=org.freedesktop.secrets"))))))
 
+(define-public bitwig-studio-sandboxed
+  (sandboxed bitwig-studio
+             (sandbox-policy
+              (read-only-paths '("/etc/machine-id" ".cache/fontconfig"))
+              ;; Settings, then projects and the downloaded sound library.
+              (writable-paths '(".BitwigStudio" "Bitwig Studio"))
+              (file-arguments? #t)
+              (network? #t)
+              ;; Built for X11 only.
+              (x11? #t)
+              (gpu? #t)
+              (audio? #t))))
+
 (define-public blender-sandboxed
   (sandboxed blender
              (sandbox-policy
