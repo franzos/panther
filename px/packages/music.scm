@@ -409,12 +409,15 @@ no browser engine.  Playback requires a Spotify Premium account.")
                      (lib (string-append out "/lib/bitwig-studio"))
                      (libs (list
                             #$(this-package-input "alsa-lib")
+                            #$(this-package-input "at-spi2-core")
                             #$(this-package-input "cairo")
                             #$(this-package-input "eudev")
                             #$(this-package-input "fontconfig-minimal")
                             #$(this-package-input "freetype")
+                            #$(this-package-input "gdk-pixbuf")
                             #$(this-package-input "glib")
                             #$(this-package-input "gtk+")
+                            #$(this-package-input "harfbuzz")
                             #$(this-package-input "libglvnd")
                             #$(this-package-input "libx11")
                             #$(this-package-input "libxcb")
@@ -426,7 +429,8 @@ no browser engine.  Playback requires a Spotify Premium account.")
                             #$(this-package-input "pipewire")
                             #$(this-package-input "vulkan-loader")
                             #$(this-package-input "xcb-util")
-                            #$(this-package-input "xcb-util-wm")))
+                            #$(this-package-input "xcb-util-wm")
+                            #$(this-package-input "zlib")))
                      (ld-lib-path (string-join
                                    (append
                                     (list lib
@@ -434,12 +438,29 @@ no browser engine.  Playback requires a Spotify Premium account.")
                                           (string-append lib "/lib/jre/lib")
                                           (string-append lib "/lib/jre/lib/server")
                                           (string-append lib "/lib/bitwig-studio"))
-                                    (list (string-append
-                                           #$(this-package-input "gcc") "/lib"))
+                                    (list (dirname
+                                           (search-input-file
+                                            inputs "/lib/libstdc++.so.6")))
                                     (map (lambda (pkg)
                                            (string-append pkg "/lib"))
                                          libs))
                                    ":")))
+                ;; The launcher drops LD_LIBRARY_PATH for the processes it
+                ;; starts.
+                (for-each
+                 (lambda (binary)
+                   (invoke "patchelf" "--force-rpath" "--set-rpath" ld-lib-path
+                           (string-append lib "/" binary)))
+                 '("BitwigStudio"
+                   "bin/BitwigAudioEngine-X64-AVX2"
+                   "bin/BitwigPluginHost-X64-AVX2"
+                   "bin/BitwigPluginHost-X86-AVX2"
+                   "bin/BitwigVampHost"
+                   "bin/show-splash-gtk"
+                   "bin/show-file-dialog-gtk3"
+                   "bin/ffmpeg"
+                   "bin/ffprobe"
+                   "lib/jre/bin/java"))
                 (wrap-program (string-append lib "/bitwig-studio")
                   `("LD_LIBRARY_PATH" ":" prefix (,ld-lib-path))
                   `("FONTCONFIG_PATH" ":" prefix
@@ -453,12 +474,15 @@ no browser engine.  Playback requires a Spotify Premium account.")
     (inputs
      (list `(,gcc "lib")
            alsa-lib
+           at-spi2-core
            cairo
            eudev
            fontconfig
            freetype
+           gdk-pixbuf
            glib
            gtk+
+           harfbuzz
            libglvnd
            libx11
            libxcb
@@ -471,7 +495,8 @@ no browser engine.  Playback requires a Spotify Premium account.")
            vulkan-loader
            xcb-imdkit
            xcb-util
-           xcb-util-wm))
+           xcb-util-wm
+           zlib))
     (home-page "https://www.bitwig.com/")
     (synopsis "Music production and performance system")
     (description
