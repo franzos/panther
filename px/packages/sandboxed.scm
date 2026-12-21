@@ -41,6 +41,8 @@
   #:use-module (px packages maths)
   #:use-module (px packages music)
   #:use-module ((px packages networking) #:select (halloy))
+  #:use-module ((px packages version-control)
+                #:select (gitkraken github-desktop))
   #:use-module (px sandbox))
 
 (define-public amberol-sandboxed
@@ -368,6 +370,25 @@
                          "--own=org.mozilla.icecat.*"
                          "--own=org.mpris.MediaPlayer2.icecat.*"
                          "--talk=org.freedesktop.Notifications"))))))
+
+(define-public gitkraken-sandboxed
+  (sandboxed gitkraken
+             (sandbox-policy
+              (read-only-paths '(".gitconfig" ".config/git" ".cache/fontconfig"))
+              (writable-paths '(".gitkraken" ".config/GitKraken" "git"))
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (user-namespaces? #t)
+              (ssh-agent? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '(;; Chromium appends its PID, always 2 in the sandbox.
+                         "--own=org.freedesktop.StatusNotifierItem-2-1"
+                         "--talk=org.freedesktop.Notifications"
+                         "--talk=org.kde.StatusNotifierWatcher"
+                         "--talk=org.freedesktop.secrets"))))))
 
 (define-public halloy-sandboxed
   (sandboxed halloy
