@@ -312,6 +312,25 @@
                          "--talk=org.freedesktop.Notifications"
                          "--talk=org.freedesktop.secrets"))))))
 
+(define-public github-desktop-sandboxed
+  (sandboxed github-desktop
+             (sandbox-policy
+              (read-only-paths '(".gitconfig" ".config/git" ".cache/fontconfig"))
+              (writable-paths '(".config/GitHub Desktop" "git"))
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (user-namespaces? #t)
+              (ssh-agent? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '(;; Chromium appends its PID, always 2 in the sandbox.
+                         "--own=org.freedesktop.StatusNotifierItem-2-1"
+                         "--talk=org.freedesktop.Notifications"
+                         "--talk=org.kde.StatusNotifierWatcher"
+                         "--talk=org.freedesktop.secrets"))))))
+
 (define-public gimp-sandboxed
   (sandboxed gimp
              (sandbox-policy
