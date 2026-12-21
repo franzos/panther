@@ -707,6 +707,13 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
                  (string-append
                   all "\n    TRY(add_path_if_exists(paths, \"/gnu/store\"sv, "
                   "PathRule::Access::ReadOnly));")))
+              ;; FFmpeg is opened by soname, which the store path doesn't
+              ;; resolve.
+              (substitute* "Libraries/LibMediaCodecs/CMakeLists.txt"
+                (("=\"\\$\\{(LADYBIRD_BUNDLED_[A-Z]+_SONAME)\\}\"" _ variable)
+                 (string-append "=\""
+                                #$(this-package-input "ffmpeg-for-ladybird")
+                                "/lib/${" variable "}\"")))
               ;; revision.cmake asks git for the commit otherwise.
               (call-with-output-file "REVISION"
                 (lambda (port)
