@@ -1261,6 +1261,7 @@ Everything is off by default, so `(sandboxed curl)` has no network and sees no f
 | `audio?` | `#f` | Bind the PulseAudio socket (served by `pipewire-pulse` on PipeWire systems). This allows recording as well as playback |
 | `camera?` | `#f` | Bind the `/dev/video*` devices present at launch, and the `/sys` entries that describe them |
 | `user-namespaces?` | `#f` | Let the program create user namespaces. Chromium and Electron need this for their own renderer sandbox |
+| `ssh-agent?` | `#f` | Bind the `$SSH_AUTH_SOCK` socket, if there is one. The program can use the agent's keys, not read them |
 | `file-arguments?` | `#f` | Bind files named on the command line (paths or `file://` URIs) read-only |
 | `working-directory?` | `#f` | Bind the directory the program was started in, writable, and start there. Skipped, with a warning, when that is `$HOME` or a directory above it |
 | `dbus-rules` | `'()` | `xdg-dbus-proxy` filter options. `%portal-settings-dbus-rules` allows the portal's settings interface and nothing else; `%portal-open-dbus-rules` opens files the program can read in your default app, or shows them in the file manager; `%portal-screencast-dbus-rules` allows screen and window capture, which the portal confirms with the user |

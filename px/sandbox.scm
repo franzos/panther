@@ -50,6 +50,9 @@
   ;; Chromium and Electron build their own sandbox from user namespaces.
   (user-namespaces? sandbox-policy-user-namespaces?
                     (default #f))
+  ;; The socket of $SSH_AUTH_SOCK; keys are used, never read.
+  (ssh-agent? sandbox-policy-ssh-agent?
+              (default #f))
   ;; Files named on the command line, read-only.
   (file-arguments? sandbox-policy-file-arguments?
                    (default #f))
@@ -121,7 +124,8 @@ ctl.!default { type pulse }~%"
 (define (sandbox-launcher base base-output policy)
   (match-record policy <sandbox-policy>
     (read-only-paths writable-paths network? wayland? x11? gpu? audio? camera?
-     user-namespaces? file-arguments? working-directory? dbus-rules)
+     user-namespaces? ssh-agent? file-arguments? working-directory?
+     dbus-rules)
     (program-file
      (string-append (package-name base) "-sandbox-launcher")
      (with-imported-modules '((guix build utils))
@@ -317,6 +321,11 @@ the home directory~%" directory)
                               "--ro-bind-try" "/etc/hosts" "/etc/hosts"
                               "--ro-bind-try" "/etc/ssl" "/etc/ssl")
                             '())
+                     (let ((socket (getenv "SSH_AUTH_SOCK")))
+                       (if (and #$ssh-agent? socket (file-exists? socket))
+                           (list "--ro-bind" socket socket
+                                 "--setenv" "SSH_AUTH_SOCK" socket)
+                           '()))
                      (append-map profile '#$%sandbox-profiles)
                      ;; Before the policy paths, which cover them; a file in
                      ;; a writable directory stays writable.
@@ -345,7 +354,8 @@ each program running BASE's under bubblewrap as POLICY allows."
 (define (sandbox-metadata base base-output policy)
   (match-record policy <sandbox-policy>
     (read-only-paths writable-paths network? wayland? x11? gpu? audio? camera?
-     user-namespaces? file-arguments? working-directory? dbus-rules)
+     user-namespaces? ssh-agent? file-arguments? working-directory?
+     dbus-rules)
     `((base . ,(package-name base))
       (output . ,base-output)
       (policy . ((read-only-paths . ,read-only-paths)
@@ -357,6 +367,7 @@ each program running BASE's under bubblewrap as POLICY allows."
                  (audio? . ,audio?)
                  (camera? . ,camera?)
                  (user-namespaces? . ,user-namespaces?)
+                 (ssh-agent? . ,ssh-agent?)
                  (file-arguments? . ,file-arguments?)
                  (working-directory? . ,working-directory?)
                  (dbus-rules . ,dbus-rules))))))
