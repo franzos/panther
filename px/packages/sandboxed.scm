@@ -575,6 +575,19 @@
                          "--talk=org.freedesktop.Notifications"
                          "--talk=org.freedesktop.secrets"))))))
 
+(define-public lagrange-sandboxed
+  (sandboxed lagrange
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              (writable-paths '(".config/lagrange" "Downloads"))
+              (file-arguments? #t)
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (audio? #t)
+              (dbus-rules %portal-settings-dbus-rules))))
+
 (define-public libreoffice-sandboxed
   (sandboxed libreoffice
              (sandbox-policy
