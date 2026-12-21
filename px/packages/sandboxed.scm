@@ -29,6 +29,7 @@
   #:use-module (gnu packages tor-browsers)
   #:use-module (gnu packages video)
   #:use-module ((gnu packages web) #:select (kiwix-desktop))
+  #:use-module ((gnu packages web-browsers) #:select (lagrange qutebrowser))
   #:use-module ((nongnu packages chrome) #:select (google-chrome-stable))
   #:use-module (nongnu packages messaging)
   #:use-module ((nongnu packages mozilla) #:select (firefox))
@@ -765,6 +766,27 @@
               (x11? #t)
               (gpu? #t)
               (dbus-rules %portal-settings-dbus-rules))))
+
+(define-public qutebrowser-sandboxed
+  (sandboxed qutebrowser
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              ;; The IPC socket that hands links to the running instance.
+              (writable-paths '(".config/qutebrowser" ".local/share/qutebrowser"
+                                ".cache/qutebrowser" "$XDG_RUNTIME_DIR/qutebrowser"
+                                "Downloads"))
+              (file-arguments? #t)
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (audio? #t)
+              (camera? #t)
+              (user-namespaces? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       %portal-screencast-dbus-rules
+                       '("--talk=org.freedesktop.Notifications"))))))
 
 (define-public qbittorrent-sandboxed
   (sandboxed qbittorrent
