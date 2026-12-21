@@ -42,6 +42,7 @@
   #:use-module (px packages maths)
   #:use-module (px packages music)
   #:use-module ((px packages networking) #:select (halloy))
+  #:use-module ((px packages security) #:select (autofirma))
   #:use-module ((px packages tools) #:select (bruno))
   #:use-module ((px packages version-control)
                 #:select (gitkraken github-desktop))
@@ -106,6 +107,20 @@
               (gpu? #t)
               (audio? #t)
               (dbus-rules %portal-settings-dbus-rules))))
+
+(define-public autofirma-sandboxed
+  (sandboxed autofirma
+             (sandbox-policy
+              ;; Certificates in the NSS database, and smartcards through
+              ;; pcscd.
+              (read-only-paths '(".pki/nssdb" "/run/pcscd" ".cache/fontconfig"))
+              ;; Signed files are written next to the originals.
+              (writable-paths '(".afirma" ".java/.userPrefs/es/gob" "Documents"))
+              (file-arguments? #t)
+              ;; Browsers reach it through a local socket.
+              (network? #t)
+              ;; Swing is X11 only.
+              (x11? #t))))
 
 (define-public bitwarden-desktop-sandboxed
   (sandboxed bitwarden-desktop
