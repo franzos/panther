@@ -410,7 +410,7 @@
   (sandboxed github-desktop
              (sandbox-policy
               (read-only-paths '(".gitconfig" ".config/git" ".cache/fontconfig"))
-              (writable-paths '(".config/GitHub Desktop" "git"))
+              (writable-paths '(".config/GitHub Desktop" "Documents/GitHub"))
               (network? #t)
               (wayland? #t)
               (x11? #t)
@@ -502,7 +502,9 @@
   (sandboxed gitkraken
              (sandbox-policy
               (read-only-paths '(".gitconfig" ".config/git" ".cache/fontconfig"))
-              (writable-paths '(".gitkraken" ".config/GitKraken" "git"))
+              ;; GitKraken clones into $HOME unless its clone path is set to
+              ;; this directory.
+              (writable-paths '(".gitkraken" ".config/GitKraken" "gitkraken"))
               (network? #t)
               (wayland? #t)
               (x11? #t)
