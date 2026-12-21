@@ -79,6 +79,21 @@
                          "--talk=org.kde.StatusNotifierWatcher"
                          "--talk=org.freedesktop.secrets"))))))
 
+(define-public appflowy-sandboxed
+  (sandboxed appflowy
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              (writable-paths '(".local/share/io.appflowy.appflowy"))
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--own=io.appflowy.appflowy"
+                         "--talk=org.freedesktop.Notifications"
+                         "--talk=org.freedesktop.secrets"))))))
+
 (define-public audacity-sandboxed
   (sandboxed audacity
              (sandbox-policy
