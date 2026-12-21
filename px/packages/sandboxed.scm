@@ -833,6 +833,21 @@
                          "--talk=org.freedesktop.Notifications"
                          "--talk=org.kde.StatusNotifierWatcher"))))))
 
+(define-public pidgin-sandboxed
+  (sandboxed pidgin
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              (writable-paths '(".purple" "Downloads"))
+              (network? #t)
+              ;; GTK 2 is X11 only.
+              (x11? #t)
+              (audio? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '(;; Remote control through purple-remote.
+                         "--own=im.pidgin.purple.PurpleService"
+                         "--talk=org.freedesktop.Notifications"))))))
+
 (define-public qalculate-gtk-sandboxed
   (sandboxed qalculate-gtk
              (sandbox-policy
