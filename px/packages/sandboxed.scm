@@ -257,6 +257,19 @@
                        '("--talk=org.freedesktop.Notifications"
                          "--talk=org.freedesktop.secrets"))))))
 
+(define-public deluge-sandboxed
+  (sandboxed deluge
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              (writable-paths '(".config/deluge" "Downloads"))
+              (file-arguments? #t)
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--talk=org.freedesktop.Notifications"))))))
+
 (define-public dino-sandboxed
   (sandboxed dino
              (sandbox-policy
