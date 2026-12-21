@@ -22,6 +22,7 @@
   #:use-module (gnu packages librewolf)
   #:use-module (gnu packages messaging)
   #:use-module (gnu packages nicotine)
+  #:use-module ((gnu packages password-utils) #:select (keepassxc))
   #:use-module ((gnu packages pdf) #:select (xournalpp zathura))
   #:use-module (gnu packages photo)
   #:use-module (gnu packages telegram)
@@ -559,6 +560,28 @@
                (append %portal-settings-dbus-rules
                        '(;; KDE appends its PID, always 2 in the sandbox.
                          "--own=org.kde.kdenlive-2"))))))
+
+(define-public keepassxc-sandboxed
+  (sandboxed keepassxc
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              (writable-paths '(".config/keepassxc" ".local/state/keepassxc" "Passwords"
+                                ;; The socket browser extensions connect to.
+                                "$XDG_RUNTIME_DIR/app/org.keepassxc.KeePassXC"))
+              (file-arguments? #t)
+              (wayland? #t)
+              (x11? #t)
+              ;; Adds keys to the agent when a database is unlocked.
+              (ssh-agent? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--own=org.keepassxc.KeePassXC.MainWindow"
+                         ;; Serves passwords to other programs, if enabled.
+                         "--own=org.freedesktop.secrets"
+                         ;; Qt appends its PID, always 2 in the sandbox.
+                         "--own=org.kde.StatusNotifierItem-2-1"
+                         "--talk=org.kde.StatusNotifierWatcher"
+                         "--talk=org.freedesktop.Notifications"))))))
 
 (define-public kiwix-desktop-sandboxed
   (sandboxed kiwix-desktop

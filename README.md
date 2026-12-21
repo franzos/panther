@@ -1284,6 +1284,7 @@ The same data (original package, its output and the policy) is on the package as
 - `zoom-sandboxed`, `vlc-sandboxed`, `kodi-sandboxed`, `blender-sandboxed`: X11 only, because these builds have no working Wayland backend. A Wayland session needs Xwayland for them, and the X11 limit above applies.
 - `zoom-sandboxed`, `kdenlive-sandboxed`: `~/.config/zoomus.conf` and `~/.config/kdenliverc` are bound read-only, so settings changed in the sandbox are gone when the program exits. Change them with the original.
 - `vlc-sandboxed`, `blender-sandboxed`: no network, so no streams in VLC and no online extensions in Blender.
+- `keepassxc-sandboxed`: databases have to be in `~/Passwords`; for another directory, build a variant as above. Don't run it next to an unsandboxed KeePassXC: neither sees the other, and the last one started takes over the browser integration socket.
 - `papers-sandboxed`: the "Open" dialog only sees the sandbox, so pass the file on the command line or open it from your file manager. Links in a document don't open.
 - `vitrine-sandboxed`: `vitrine faces fetch` and `vitrine geo fetch` need the network, so run those with the original. The external viewer and "show in file manager" don't work.
 
