@@ -448,6 +448,20 @@
                          ;; Passwords and cookies are encrypted with a key kept here.
                          "--talk=org.freedesktop.secrets"))))))
 
+(define-public hexchat-sandboxed
+  (sandboxed hexchat
+             (sandbox-policy
+              (read-only-paths '(".cache/fontconfig"))
+              ;; Files received over DCC go to Downloads.
+              (writable-paths '(".config/hexchat" "Downloads"))
+              (network? #t)
+              ;; GTK 2 is X11 only.
+              (x11? #t)
+              (audio? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--talk=org.freedesktop.Notifications"))))))
+
 (define-public icecat-sandboxed
   (sandboxed icecat
              (sandbox-policy
