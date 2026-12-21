@@ -41,6 +41,7 @@
   #:use-module (px packages maths)
   #:use-module (px packages music)
   #:use-module ((px packages networking) #:select (halloy))
+  #:use-module ((px packages tools) #:select (bruno))
   #:use-module ((px packages version-control)
                 #:select (gitkraken github-desktop))
   #:use-module (px sandbox))
@@ -118,6 +119,24 @@
               (x11? #t)
               (gpu? #t)
               (audio? #t))))
+
+(define-public bruno-sandboxed
+  (sandboxed bruno
+             (sandbox-policy
+              ;; Stored secrets are encrypted with the machine ID, read
+              ;; through a shell.
+              (read-only-paths '("/bin/sh" "/etc/machine-id" ".cache/fontconfig"))
+              ;; The default location for new collections.
+              (writable-paths '(".config/bruno" "bruno"))
+              (network? #t)
+              (wayland? #t)
+              (x11? #t)
+              (gpu? #t)
+              (user-namespaces? #t)
+              (dbus-rules
+               (append %portal-settings-dbus-rules
+                       '("--talk=org.freedesktop.Notifications"
+                         "--talk=org.freedesktop.secrets"))))))
 
 (define-public calibre-sandboxed
   (sandboxed calibre
