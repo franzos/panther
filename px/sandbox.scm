@@ -53,6 +53,9 @@
   ;; Files named on the command line, read-only.
   (file-arguments? sandbox-policy-file-arguments?
                    (default #f))
+  ;; The directory it was started in, writable; never $HOME or above.
+  (working-directory? sandbox-policy-working-directory?
+                      (default #f))
   ;; xdg-dbus-proxy filter options; empty means no session bus.
   (dbus-rules sandbox-policy-dbus-rules
               (default '())))
@@ -118,7 +121,7 @@ ctl.!default { type pulse }~%"
 (define (sandbox-launcher base base-output policy)
   (match-record policy <sandbox-policy>
     (read-only-paths writable-paths network? wayland? x11? gpu? audio? camera?
-     user-namespaces? file-arguments? dbus-rules)
+     user-namespaces? file-arguments? working-directory? dbus-rules)
     (program-file
      (string-append (package-name base) "-sandbox-launcher")
      (with-imported-modules '((guix build utils))
@@ -126,6 +129,7 @@ ctl.!default { type pulse }~%"
            (use-modules (guix build utils)
                         (ice-9 ftw)
                         (ice-9 regex)
+                        (ice-9 textual-ports)
                         (srfi srfi-1)
                         (srfi srfi-26)
                         (web uri))
@@ -194,6 +198,29 @@ ctl.!default { type pulse }~%"
                              "--ro-bind" socket bus
                              "--setenv" "DBUS_SESSION_BUS_ADDRESS"
                              (string-append "unix:path=" bus)))))
+                  (working-directory
+                   (and #$working-directory?
+                        (let ((directory (getcwd)))
+                          (if (or (string=? directory "/")
+                                  (string=? directory home)
+                                  (string-prefix? (string-append directory "/")
+                                                  home))
+                              (begin
+                                (format (current-error-port)
+                                        "sandbox: not binding ~a, it holds \
+the home directory~%" directory)
+                                (force-output (current-error-port))
+                                #f)
+                              directory))))
+                  ;; Without it, the program could push input into the
+                  ;; terminal (TIOCSTI) unless the kernel refuses that.
+                  (new-session?
+                   (not (false-if-exception
+                         (string=? "0"
+                                   (string-trim-both
+                                    (call-with-input-file
+                                        "/proc/sys/dev/tty/legacy_tiocsti"
+                                      get-string-all))))))
                   ;; Every bin/ entry links here; the invoked name picks the program.
                   (program (string-append (ungexp base base-output) "/bin/"
                                           (basename (car (command-line)))))
@@ -219,6 +246,7 @@ ctl.!default { type pulse }~%"
                      '#$(if user-namespaces?
                             '()
                             '("--disable-userns"))
+                     (if new-session? '("--new-session") '())
                      '("--unshare-all" "--unshare-user" "--clearenv"
                        "--ro-bind" "/gnu/store" "/gnu/store"
                        "--proc" "/proc" "--dev" "/dev" "--tmpfs" "/tmp"
@@ -297,6 +325,10 @@ ctl.!default { type pulse }~%"
                          '())
                      (append-map (bind "--ro-bind-try") '#$read-only-paths)
                      (append-map (bind "--bind") '#$writable-paths)
+                     (if working-directory
+                         (list "--bind" working-directory working-directory
+                               "--chdir" working-directory)
+                         '())
                      (if (null? '#$dbus-rules)
                          '()
                          (session-bus '#$dbus-rules))
@@ -313,7 +345,7 @@ each program running BASE's under bubblewrap as POLICY allows."
 (define (sandbox-metadata base base-output policy)
   (match-record policy <sandbox-policy>
     (read-only-paths writable-paths network? wayland? x11? gpu? audio? camera?
-     user-namespaces? file-arguments? dbus-rules)
+     user-namespaces? file-arguments? working-directory? dbus-rules)
     `((base . ,(package-name base))
       (output . ,base-output)
       (policy . ((read-only-paths . ,read-only-paths)
@@ -326,6 +358,7 @@ each program running BASE's under bubblewrap as POLICY allows."
                  (camera? . ,camera?)
                  (user-namespaces? . ,user-namespaces?)
                  (file-arguments? . ,file-arguments?)
+                 (working-directory? . ,working-directory?)
                  (dbus-rules . ,dbus-rules))))))
 
 ;; Not named OUTPUT, which would shadow the builder's #$output.

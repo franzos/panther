@@ -1214,6 +1214,7 @@ Inside the sandbox, the program gets:
 - **Its own namespaces** (PID, IPC, network, user). There's no network unless the policy allows it.
 - **A directory shared by all its instances**, `$XDG_RUNTIME_DIR/app/<package>`, as `TMPDIR`. A second launch finds the running instance's socket there instead of starting another one. `/tmp` stays private to each instance.
 - **A fixed list of environment variables**. Everything else is dropped, tokens included.
+- **Its own terminal session**, so it can't push input into the terminal it was started from. Skipped when the kernel already refuses that (`dev.tty.legacy_tiocsti = 0`), so terminal programs keep resizing and job control.
 - **No session bus**, unless the policy sets `dbus-rules`; then it gets a filtered one through `xdg-dbus-proxy`.
 
 `guix search sandboxed` lists the variants; each one's policy is in `px/packages/sandboxed.scm`.
@@ -1261,6 +1262,7 @@ Everything is off by default, so `(sandboxed curl)` has no network and sees no f
 | `camera?` | `#f` | Bind the `/dev/video*` devices present at launch, and the `/sys` entries that describe them |
 | `user-namespaces?` | `#f` | Let the program create user namespaces. Chromium and Electron need this for their own renderer sandbox |
 | `file-arguments?` | `#f` | Bind files named on the command line (paths or `file://` URIs) read-only |
+| `working-directory?` | `#f` | Bind the directory the program was started in, writable, and start there. Skipped, with a warning, when that is `$HOME` or a directory above it |
 | `dbus-rules` | `'()` | `xdg-dbus-proxy` filter options. `%portal-settings-dbus-rules` allows the portal's settings interface and nothing else; `%portal-open-dbus-rules` opens files the program can read in your default app, or shows them in the file manager; `%portal-screencast-dbus-rules` allows screen and window capture, which the portal confirms with the user |
 
 **Verifying:**
