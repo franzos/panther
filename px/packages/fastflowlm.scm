@@ -309,7 +309,7 @@ submodule in FastFlowLM.")
 (define-public fastflowlm
   (package
     (name "fastflowlm")
-    (version "1.0.16")
+    (version "1.0.17")
     (source
      (origin
        (method git-fetch)
@@ -319,7 +319,7 @@ submodule in FastFlowLM.")
              (recursive? #t)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0hh3rhqycjx92zasj3l5sg8sim7awccd49fy9cz4frpgdfh3wxyf"))))
+        (base32 "0a5cq98x00cbxx1cqf1sa8a37s9zghx4mlmjgg92rj4q274q586m"))))
     (build-system cmake-build-system)
     (arguments
      (list
