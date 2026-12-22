@@ -46,7 +46,7 @@
 (define-public dbeaver
   (package
     (name "dbeaver")
-    (version "26.3.0")
+    (version "26.3.1")
     (source
      (origin
        (method url-fetch)
@@ -59,8 +59,8 @@
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "1m827abgv0vvfpdva0l7qi2v5bsr38zpksi7g5zgq3xzmyj561ix")
-           ("aarch64-linux" "0gq8djahva88wnrkqlwfbz8cg24fx9zw0ypgf0il0gylyw3wjh91"))))))
+           ("x86_64-linux" "16aq8qp4c0flkafvbs3kmss1c5v9nbzqpix23dq0jy44dg9a9rix")
+           ("aarch64-linux" "1jhjyr9bqvlsphsvrjwk4ga728d82fvld6pksand8y327lhk8mi4"))))))
     (build-system binary-build-system)
     (arguments
      (list
