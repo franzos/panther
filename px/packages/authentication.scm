@@ -26,7 +26,7 @@
 (define-public keycloak
   (package
     (name "keycloak")
-    (version "26.8.3")
+    (version "26.8.4")
     (source
      (origin
        (method url-fetch)
@@ -34,7 +34,7 @@
              "https://github.com/keycloak/keycloak/releases/download/"
              version "/keycloak-" version ".tar.gz"))
        (sha256
-        (base32 "0h96iswjb0fi01kmvakb8pdb80bfxdzww5jgqlr068adwdgz7hck"))))
+        (base32 "1kgrx59bwqldf5xww33zxx42cvb0203bjsimw4z2s9nzhqxsqs16"))))
     (build-system copy-build-system)
     (arguments
      (list
