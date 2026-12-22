@@ -361,7 +361,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
 (define-public orca-ide
   (package
     (name "orca-ide")
-    (version "1.4.314")
+    (version "1.4.318")
     (source
      (origin
        (method url-fetch)
@@ -369,7 +369,7 @@ Linux support is currently a preview; Computer Use is not available on it.")
                            version "/orca-ide_" version "_amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "0chgah7l14qcn8s1hkfra95dvhpy5jaal67y6r5n9px11p7423kc"))))
+        (base32 "0aadfjfnilj0wjfmwi79kg0gaichxi85i8am08bbzqawdyr9if7l"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -444,6 +444,13 @@ Linux support is currently a preview; Computer Use is not available on it.")
                         (string-append app ":" (assoc-ref inputs "nss")
                                        "/lib/nss")
                         (string-append app "/orca-ide")))))
+          ;; A Bun executable segfaults once patchelf rewrites its RPATH.
+          (add-after 'install-exe 'set-runtime-interpreter
+            (lambda* (#:key inputs #:allow-other-keys)
+              (invoke "patchelf" "--set-interpreter"
+                      (search-input-file inputs "/lib/ld-linux-x86-64.so.2")
+                      (string-append #$output "/share/orca-ide/resources/"
+                                     "runtime/bun-aot/orca-runtime"))))
           ;; Chromium picks its password backend from the desktop environment;
           ;; on unrecognized ones (wlroots compositors such as niri) it falls
           ;; back to the plaintext store and won't persist logins.  Force
