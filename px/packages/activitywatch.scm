@@ -49,7 +49,7 @@
 (define-public activitywatch
   (package
     (name "activitywatch")
-    (version "0.14.4")
+    (version "0.14.5")
     (source
      #f)
     (build-system binary-build-system)
@@ -171,7 +171,7 @@
                                                  out) ":"))))) #t)))))
     (native-inputs `(("unzip" ,unzip)))
     (inputs `(("activitywatch" ,(make-aw-release-asset version "activitywatch"
-                                 "106awrja0iq1xzk5vqq07gyam7d7dwp92x1f9qgkks4w66811kz4"))
+                                 "1a3l1dq21mcwdgg123jhwjcsgz0driqwxhkhn8i3rakbgl7zfi41"))
               ("gcc:lib" ,gcc "lib")
               ("gcc" ,gcc "lib")
               ("glibc" ,glibc)
