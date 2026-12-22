@@ -138,13 +138,13 @@ with git and your code.")
 (define-public gitbutler
   (package
     (name "gitbutler")
-    (version "0.23.6")
+    (version "0.23.7")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
              "https://releases.gitbutler.com/releases/release/"
-             version "-3406/linux/"
+             version "-3413/linux/"
              (match (or (%current-system) (%current-target-system))
                ("x86_64-linux" "x86_64")
                ("aarch64-linux" "aarch64"))
@@ -155,8 +155,8 @@ with git and your code.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "1271dhc3ygrklm42g42fqax83fymdihrs7ncs8wram73fwhpn8jp")
-           ("aarch64-linux" "1m30695ix1387dn64rn9xmcz4wab0d1ab3yr4j1p3a2j2ik0771l"))))))
+           ("x86_64-linux" "18jx4cqmi75civrp4ynyxwj1yk1y20kwviaskss90bf6m9v2mfxg")
+           ("aarch64-linux" "0lgngidx19b3pd2rmxy6n5144y1llyy5swh0s4wpmdbdiknxsbsx"))))))
     (build-system binary-build-system)
     (arguments
      `(#:patchelf-plan `(("usr/bin/gitbutler-tauri"
