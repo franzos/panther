@@ -92,7 +92,7 @@ handle entire workflows.  This package disables auto-updates.")
 (define-public opencode
   (package
     (name "opencode")
-    (version "2.6.4")
+    (version "2.6.6")
     (source
      (origin
        (method url-fetch)
@@ -100,7 +100,7 @@ handle entire workflows.  This package disables auto-updates.")
              "https://github.com/anomalyco/opencode/releases/download/v"
              version "/opencode-linux-x64.tar.gz"))
        (sha256
-        (base32 "0w6ipn0g67vvkxgrss0nv869vw7sjcv30hr6b2ig5dswx7qm29fz"))))
+        (base32 "0bh7lmmbrj1jk7h3lmjq2k215aqrwhdm0wp4zd5140rgb983kjb6"))))
     (build-system binary-build-system)
     (arguments
      (list
