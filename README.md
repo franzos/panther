@@ -87,6 +87,8 @@ The darkman home service lives upstream now: `home-darkman-service-type` in `(gn
 
 Foot server mode runs the foot terminal emulator as a background daemon, allowing fast terminal startup with `footclient`.
 
+The server needs a running compositor, so it starts after Guix's `wayland-display` service, which waits up to 10 seconds for one. If your compositor comes up later, run `herd start foot-server` from it, or raise the limit with `(service home-wayland-service-type 60)` from `(gnu home services desktop)`.
+
 **Usage:**
 
 ```scheme

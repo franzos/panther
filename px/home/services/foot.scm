@@ -7,6 +7,7 @@
 
 (define-module (px home services foot)
   #:use-module (gnu home services)
+  #:use-module (gnu home services desktop)
   #:use-module (gnu home services shepherd)
   #:use-module (gnu services configuration)
   #:use-module (gnu packages terminals)
@@ -42,22 +43,30 @@ default configuration from @file{~/.config/foot/foot.ini} if it exists.")
    (shepherd-service
     (documentation "Run foot terminal emulator in server mode.")
     (provision '(foot-server))
-    (requirement '())
+    (requirement '(wayland-display))
     (modules '((shepherd support)))      ;for '%user-log-dir'
-    (start #~(make-forkexec-constructor
-              (list #$(file-append (home-foot-server-configuration-foot config)
-                                  "/bin/foot")
-                    "--server"
-                    #$@(if (home-foot-server-configuration-hold? config)
-                           '("--hold")
-                           '())
-                    #$@(if (maybe-value-set?
-                            (home-foot-server-configuration-config-file config))
-                           (list "--config"
-                                 (home-foot-server-configuration-config-file config))
-                           '()))
-              #:log-file
-              (string-append %user-log-dir "/foot-server.log")))
+    ;; WAYLAND_DISPLAY is only known once 'wayland-display has started.
+    (start #~(lambda args
+               (apply
+                (make-forkexec-constructor
+                 (list #$(file-append (home-foot-server-configuration-foot config)
+                                      "/bin/foot")
+                       "--server"
+                       #$@(if (home-foot-server-configuration-hold? config)
+                              '("--hold")
+                              '())
+                       #$@(if (maybe-value-set?
+                               (home-foot-server-configuration-config-file config))
+                              (list "--config"
+                                    (home-foot-server-configuration-config-file config))
+                              '()))
+                 #:environment-variables
+                 (cons (string-append "WAYLAND_DISPLAY="
+                                      (getenv "WAYLAND_DISPLAY"))
+                       (default-environment-variables))
+                 #:log-file
+                 (string-append %user-log-dir "/foot-server.log"))
+                args)))
     (stop #~(make-kill-destructor)))))
 
 (define (home-foot-server-profile config)
@@ -69,6 +78,8 @@ default configuration from @file{~/.config/foot/foot.ini} if it exists.")
    (extensions
     (list (service-extension home-shepherd-service-type
                             home-foot-server-shepherd-service)
+          ;; Brings in the 'wayland-display service.
+          (service-extension home-wayland-service-type (const #t))
           (service-extension home-profile-service-type
                             home-foot-server-profile)))
    (default-value (home-foot-server-configuration))
