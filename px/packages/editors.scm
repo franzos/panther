@@ -240,7 +240,7 @@
     (description
      "Visual Studio Code is a code editor redefined and optimized for
 building and debugging modern web and cloud applications.")
-    (license license:expat)))
+    (license (undistributable "https://code.visualstudio.com/license"))))
 
 (define-public cursor
   (package
