@@ -389,6 +389,13 @@ All other fields (`operating-system-file`, `schedule`, `channels`, `reboot?`, `s
 
 Runs `chronyd`, the NTP daemon from the [Chrony project](https://chrony-project.org). Keeps the system clock in sync with the configured time servers. The service creates a dedicated `chrony:chrony` system user and the drift directory at `/var/lib/chrony` — no manual setup required.
 
+chrony replaces ntpd, which `%desktop-services` and `%os-desktop-services` include. Running both is a build error (`service 'ntpd' provided more than once`), so remove it:
+
+```scheme
+(modify-services %os-desktop-services
+  (delete ntp-service-type))
+```
+
 **Default configuration uses NTS** ([RFC 8915](https://www.rfc-editor.org/rfc/rfc8915)) to authenticate time packets via TLS, preventing on-path attackers from forging NTP responses. The default sources are a geographically diverse mix of Stratum 1 servers:
 
 ```

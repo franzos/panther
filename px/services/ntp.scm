@@ -71,7 +71,8 @@ drift file."
     (package config)
     (let ((chrony.conf (plain-file "chrony.conf" config)))
       (list (shepherd-service
-             (provision '(chrony))
+             ;; ntpd too, so that a second NTP daemon is a build error.
+             (provision '(chrony ntpd))
              (documentation "Run chronyd, the NTP daemon.")
              (requirement '(user-processes networking))
              (actions (list (shepherd-configuration-action chrony.conf)))
