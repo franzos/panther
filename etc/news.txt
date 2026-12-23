@@ -72,6 +72,10 @@ includes WebRTC now
 @code{onnxruntime} 1.32 is gone as well, because nothing here uses it any more;
 Guix has 1.22.
 
+Two packages were renamed, because Guix and nonguix have different software
+under the old names: @code{ectool} is @code{fw-ectool} now (the command is still
+@command{ectool}), and @code{bluez-firmware} is @code{bluez-firmware-rpi}.
+
 If your configuration uses one of the 26 as a variable, such as
 @code{darkman} from @code{(px packages desktop-tools)}, import the Guix module
 instead.  @command{guix show darkman} prints where it is.")))
