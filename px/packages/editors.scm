@@ -436,6 +436,7 @@ building and debugging modern web and cloud applications.")
               ("fontconfig" ,fontconfig)
               ("zlib" ,zlib)
               ("bash-minimal" ,bash-minimal)))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://www.cursor.com/")
     (synopsis "AI-powered code editor")
     (description
