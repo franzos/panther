@@ -49,4 +49,4 @@
     (description
      "ECTool is a utility for interacting with the Embedded Controller (EC) 
       in ChromeOS devices and Framework laptops.")
-    (license license:expat))))
+    (license license:bsd-3))))
