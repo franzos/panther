@@ -136,6 +136,7 @@ daemon under the Shepherd.  Enrollment stays a manual step:
                         (install-file "nebula" bin)
                         (install-file "nebula-cert" bin)))))))
     (inputs `(("expat" ,expat)))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/slackhq/nebula")
     (synopsis
      "A scalable overlay networking tool with a focus on performance, simplicity and security")
