@@ -151,7 +151,7 @@
     (synopsis "SDDM theme from Darkine KDE collection")
     (description
      "SDDM theme from Darkine KDE collection, a pure QtQuick2 based SDDM login theme")
-    (license license:expat)))
+    (license license:gpl3+)))
 
 (define-public chilie-login-theme
   (package
