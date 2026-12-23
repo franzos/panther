@@ -245,7 +245,7 @@
             libspelling
             libtiff
             libxml2
-            poppler-next
+            poppler
             zlib)
       (cargo-inputs 'papers #:module '(px packages rust-crates))))
     (home-page "https://gitlab.gnome.org/GNOME/papers")
