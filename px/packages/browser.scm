@@ -315,7 +315,9 @@ math functions, at the revision Ladybird builds against.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0wggzrvnlmyg5kv4l7gv2zn89kr9mg5av9l9n55zxy1phjkidsbj"))))))
+        (base32 "0wggzrvnlmyg5kv4l7gv2zn89kr9mg5av9l9n55zxy1phjkidsbj"))))
+    ;; By name, 'simdutf' should be Guix's.
+    (properties '((hidden? . #t)))))
 
 (define-public skia-for-ladybird
   (let ((milestone "148")
