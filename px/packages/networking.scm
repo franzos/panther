@@ -258,6 +258,7 @@ privacy. See our website for more information.")
                     (lambda* (#:key source #:allow-other-keys)
                       (invoke "unzip" source))))))
     (native-inputs (list unzip))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://tricks.aseman.io")
     (synopsis
      " A platform for building proxies to bypass network restrictions.")
