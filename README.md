@@ -1007,7 +1007,7 @@ sudo aide-accept              # adopt the current state as the new baseline
 sudo git -C /var/lib/aide log # every baseline ever accepted
 ```
 
-The first run initialises the baseline instead of checking. AIDE's exit codes 1 to 7 mean changes were found and are logged as a diff; 8 and above are errors.
+The first run initialises the baseline instead of checking. After that, a baseline that is missing or differs from the last commit is logged as an error, and nothing is checked. AIDE's exit codes 1 to 7 mean changes were found and are logged as a diff; 8 and above are errors.
 
 ### Lynis
 

@@ -36,7 +36,16 @@ if [[ ! -d "$STATE/.git" ]]; then
     log "initialized git repo at $STATE"
 fi
 
-if [[ ! -f "$DB" ]]; then
+if git -C "$STATE" cat-file -e HEAD:aide.db 2>/dev/null; then
+    if [[ ! -f "$DB" ]]; then
+        log "ERROR: baseline $DB is missing; restore it with 'git -C $STATE checkout -- aide.db'"
+        exit 1
+    fi
+    if ! git -C "$STATE" diff --quiet HEAD -- aide.db; then
+        log "ERROR: baseline $DB differs from the committed one"
+        exit 1
+    fi
+elif [[ ! -f "$DB" ]]; then
     log "no baseline found, initializing"
     aide --init --config="$CONF" < /dev/null >> "$LOG" 2>&1
     if [[ ! -f "$NEWDB" ]]; then
