@@ -184,7 +184,7 @@ use in your code.")
     (home-page "")
     (synopsis "")
     (description "todo.")
-    (license license:psfl)))
+    (license license:expat)))
 
 (define-public python-persist-queue
   (package
