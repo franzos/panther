@@ -152,6 +152,7 @@
               ("openssl" ,openssl)
               ("vulkan-loader" ,vulkan-loader)
               ("webkitgtk-for-gtk3" ,webkitgtk-for-gtk3)))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/CyberTimon/RapidRAW")
     (synopsis "GPU-accelerated RAW image editor")
     (description
