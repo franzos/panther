@@ -282,25 +282,6 @@ communicating with your Coldcard over USB")
     (description "Mock data generation factories.")
     (license license:expat)))
 
-(define-public python-litestar-htmx
-  (package
-    (name "python-litestar-htmx")
-    (version "0.4.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "litestar_htmx" version))
-       (sha256
-        (base32 "026ajqb24jxfkvbndh5iif0wf909535wxrdyr2ziik5qiq03f9ds"))))
-    (build-system pyproject-build-system)
-    (arguments
-      (list #:tests? #f))
-    (native-inputs (list python-hatchling))
-    (home-page #f)
-    (synopsis "HTMX Integration for Litesstar")
-    (description "HTMX Integration for Litesstar.")
-    (license license:expat)))
-
 (define-public fw-fanctrl
   (package
     (name "fw-fanctrl")
