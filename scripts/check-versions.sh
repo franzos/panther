@@ -463,7 +463,6 @@ gh_release "any1/neatvnc" "neatvnc"
 gh_release "crmne/spotifast" "spotifast"
 gh_release "mitmproxy/mitmproxy" "mitmproxy"
 gh_release "franzos/vitrine" "vitrine"
-gh_release "microsoft/onnxruntime" "onnxruntime"
 gh_release "GrapheneOS/hardened_malloc" "hardened-malloc"
 # strongswan-ikev1 inherits this version.
 gh_release "strongswan/strongswan" "strongswan"
