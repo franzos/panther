@@ -14,9 +14,10 @@
 ;; Secrets never go into the world-readable store. Each service reads its
 ;; DSN, system/cookie/cipher secrets, the audit bearer token, and any SMTP
 ;; password from an operator-supplied environment-file under
-;; `secrets-directory` (default /etc/forseti, root-owned 0600). The shepherd
-;; start wrapper sources that file before exec. Non-secret env (URLs, log
-;; level) is passed directly via #:environment-variables.
+;; `secrets-directory` (default /etc/forseti, root-owned 0600). Shepherd reads
+;; that file as root before it drops privileges, and refuses to start the
+;; daemon when it's missing. Non-secret env (URLs, log level) comes from the
+;; `environment-variables` field.
 ;;
 ;; The Kratos identity schema is embedded in the generated kratos.yml as a
 ;; base64 data: URL so no separate schema file has to be deployed.
@@ -87,7 +88,6 @@
             forseti-stack-configuration-manage-postgres?
             forseti-stack-configuration-postgres-host
             forseti-stack-configuration-secrets-directory
-            forseti-stack-configuration-smtp-connection-uri
             forseti-stack-configuration-enable-dynamic-client-registration?
             forseti-stack-configuration-audit-webhook?
             forseti-stack-configuration-dev?
@@ -107,31 +107,48 @@
 (define %forseti-public 3000)
 (define %forseti-internal 8081)             ;NEVER expose
 
-;;
-;; A small shepherd start wrapper: source the env-file (if present) so
-;; secrets stay out of the store, optionally cd into a state directory, then
-;; exec the daemon. Returns a file-like.
-;;
+;; Values are literal, so a password can hold any character but a newline.
+(define (environment-file-entries file)
+  "Return a gexp for the list of KEY=VALUE lines in FILE, which may be #f."
+  (if file
+      #~(let ((lines (call-with-input-file #$file
+                       (@ (ice-9 textual-ports) get-string-all))))
+          (let loop ((lines (string-split lines #\newline))
+                     (number 1)
+                     (entries '()))
+            (cond
+             ((null? lines) (reverse entries))
+             ((or (string-null? (string-trim-both (car lines)))
+                  (string-prefix? "#" (string-trim (car lines))))
+              (loop (cdr lines) (+ number 1) entries))
+             (((@ (ice-9 regex) string-match) "^[A-Za-z_][A-Za-z0-9_]*="
+               (car lines))
+              (loop (cdr lines) (+ number 1) (cons (car lines) entries)))
+             (else
+              (error (format #f "~a:~a: not a KEY=VALUE line"
+                             #$file number))))))
+      #~'()))
 
-(define* (env-exec-wrapper name env-file command #:key (workdir #f))
-  (program-file
-   name
-   #~(begin
-       (let* ((args (cdr (command-line)))
-              (env-file #$env-file)
-              (sh "/run/current-system/profile/bin/bash"))
-         #$@(if workdir
-                (list #~(begin (chdir #$workdir)))
-                '())
-         ;; `set -a` exports everything the env-file defines; secrets stay in
-         ;; the root-owned 0600 file, never in the store.
-         (if (and env-file (file-exists? env-file))
-             (apply execl sh sh "-c"
-                    (string-append "set -a; . " env-file
-                                   "; set +a; exec \"$@\"")
-                    "--" #$@command args)
-             (apply execl #$(car command) #$(car command)
-                    (append (list #$@(cdr command)) args)))))))
+(define* (daemon-constructor command #:key user group log-file
+                             environment-file (environment-variables '())
+                             (directory "/"))
+  "Return a gexp for a Shepherd 'start' procedure that runs COMMAND with
+ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
+  #~(lambda args
+      (apply (make-forkexec-constructor
+              (list #$@command)
+              #:user #$user
+              #:group #$group
+              #:directory #$directory
+              #:log-file #$log-file
+              #:environment-variables
+              (append #$(environment-file-entries environment-file)
+                      (list #$@(map (lambda (pair)
+                                      #~(string-append #$(car pair) "="
+                                                       #$(cdr pair)))
+                                    environment-variables))
+                      (default-environment-variables)))
+             args)))
 
 ;;
 ;; ORY KRATOS
@@ -278,28 +295,24 @@
   (match-record config <ory-kratos-configuration>
     (package config-file environment-variables environment-file
      user group log-file state-directory requirement auto-migrate? dev?)
-    (let ((kratos (file-append package "/bin/kratos"))
-          (non-secret-env
-           #~(list #$@(map (lambda (pair)
-                             (string-append (car pair) "=" (cdr pair)))
-                           environment-variables)))
-          (migrate-prov '(kratos-migrate)))
+    (let* ((kratos (file-append package "/bin/kratos"))
+           (migrate-prov '(kratos-migrate))
+           (constructor (lambda (command)
+                          (daemon-constructor
+                           command
+                           #:user user
+                           #:group group
+                           #:log-file log-file
+                           #:environment-file environment-file
+                           #:environment-variables environment-variables))))
       (list
        (shepherd-service
         (documentation "Run the Ory Kratos database migration (one-shot).")
         (provision migrate-prov)
         (requirement (append requirement '(user-processes)))
         (one-shot? #t)
-        (start #~(make-forkexec-constructor
-                  (list #$(env-exec-wrapper
-                           "kratos-migrate-wrapper" environment-file
-                           (list kratos "migrate" "sql" "-e" "--yes"
-                                 "-c" config-file)))
-                  #:user #$user
-                  #:group #$group
-                  #:log-file #$log-file
-                  #:environment-variables
-                  (append #$non-secret-env (default-environment-variables))))
+        (start (constructor (list kratos "migrate" "sql" "-e" "--yes"
+                                  "-c" config-file)))
         (stop #~(make-kill-destructor)))
        (shepherd-service
         (documentation "Run the Ory Kratos identity server.")
@@ -307,16 +320,11 @@
         (requirement (append requirement
                              (if auto-migrate? migrate-prov '())
                              '(user-processes)))
-        (start #~(make-forkexec-constructor
-                  (list #$(env-exec-wrapper
-                           "kratos-serve-wrapper" environment-file
-                           (append (list kratos "serve" "-c" config-file)
-                                   (if dev? '("--dev") '()))))
-                  #:user #$user
-                  #:group #$group
-                  #:log-file #$log-file
-                  #:environment-variables
-                  (append #$non-secret-env (default-environment-variables))))
+        ;; Mail stays in the queue without --watch-courier.
+        (start (constructor
+                (append (list kratos "serve" "--watch-courier"
+                              "-c" config-file)
+                        (if dev? '("--dev") '()))))
         (stop #~(make-kill-destructor #:grace-period 10)))))))
 
 (define (ory-kratos-accounts config)
@@ -353,28 +361,24 @@
   (match-record config <ory-hydra-configuration>
     (package config-file environment-variables environment-file
      user group log-file state-directory requirement auto-migrate? dev?)
-    (let ((hydra (file-append package "/bin/hydra"))
-          (non-secret-env
-           #~(list #$@(map (lambda (pair)
-                             (string-append (car pair) "=" (cdr pair)))
-                           environment-variables)))
-          (migrate-prov '(hydra-migrate)))
+    (let* ((hydra (file-append package "/bin/hydra"))
+           (migrate-prov '(hydra-migrate))
+           (constructor (lambda (command)
+                          (daemon-constructor
+                           command
+                           #:user user
+                           #:group group
+                           #:log-file log-file
+                           #:environment-file environment-file
+                           #:environment-variables environment-variables))))
       (list
        (shepherd-service
         (documentation "Run the Ory Hydra database migration (one-shot).")
         (provision migrate-prov)
         (requirement (append requirement '(user-processes)))
         (one-shot? #t)
-        (start #~(make-forkexec-constructor
-                  (list #$(env-exec-wrapper
-                           "hydra-migrate-wrapper" environment-file
-                           (list hydra "migrate" "sql" "-e" "--yes"
-                                 "-c" config-file)))
-                  #:user #$user
-                  #:group #$group
-                  #:log-file #$log-file
-                  #:environment-variables
-                  (append #$non-secret-env (default-environment-variables))))
+        (start (constructor (list hydra "migrate" "sql" "-e" "--yes"
+                                  "-c" config-file)))
         (stop #~(make-kill-destructor)))
        (shepherd-service
         (documentation "Run the Ory Hydra OAuth2/OIDC server.")
@@ -382,16 +386,9 @@
         (requirement (append requirement
                              (if auto-migrate? migrate-prov '())
                              '(user-processes)))
-        (start #~(make-forkexec-constructor
-                  (list #$(env-exec-wrapper
-                           "hydra-serve-wrapper" environment-file
-                           (append (list hydra "serve" "all" "-c" config-file)
-                                   (if dev? '("--dev") '()))))
-                  #:user #$user
-                  #:group #$group
-                  #:log-file #$log-file
-                  #:environment-variables
-                  (append #$non-secret-env (default-environment-variables))))
+        (start (constructor
+                (append (list hydra "serve" "all" "-c" config-file)
+                        (if dev? '("--dev") '()))))
         (stop #~(make-kill-destructor #:grace-period 10)))))))
 
 (define (ory-hydra-accounts config)
@@ -424,7 +421,7 @@
 ;; Forseti. The binary discovers its config via FORSETI_CONFIG_PATH (the env
 ;; var baked into the v0.1.x binary) and writes state
 ;; (the default sqlite db, the webhook signing key under data/) relative to
-;; the working directory, so the wrapper cd's into the state directory. The
+;; the working directory, so it starts in the state directory. The
 ;; static/ assets are embedded in the binary (served at /static/* regardless
 ;; of cwd), so no asset directory has to be present at runtime.
 ;;
@@ -433,29 +430,22 @@
   (match-record config <forseti-configuration>
     (package config-file environment-variables environment-file
      user group log-file state-directory requirement)
-    (let ((forseti (file-append package "/bin/forseti"))
-          (non-secret-env
-           #~(list #$@(map (lambda (pair)
-                             (string-append (car pair) "=" (cdr pair)))
-                           environment-variables))))
-      (list
-       (shepherd-service
-        (documentation "Run the Forseti identity portal.")
-        (provision '(forseti))
-        (requirement (append requirement '(user-processes)))
-        (start #~(make-forkexec-constructor
-                  (list #$(env-exec-wrapper
-                           "forseti-serve-wrapper" environment-file
-                           (list forseti)
-                           #:workdir state-directory))
-                  #:user #$user
-                  #:group #$group
-                  #:log-file #$log-file
-                  #:environment-variables
-                  (cons* (string-append "FORSETI_CONFIG_PATH=" #$config-file)
-                         (append #$non-secret-env
-                                 (default-environment-variables)))))
-        (stop #~(make-kill-destructor #:grace-period 10)))))))
+    (list
+     (shepherd-service
+      (documentation "Run the Forseti identity portal.")
+      (provision '(forseti))
+      (requirement (append requirement '(user-processes)))
+      (start (daemon-constructor
+              (list (file-append package "/bin/forseti"))
+              #:user user
+              #:group group
+              #:log-file log-file
+              #:environment-file environment-file
+              #:environment-variables
+              `(("FORSETI_CONFIG_PATH" . ,config-file)
+                ,@environment-variables)
+              #:directory state-directory))
+      (stop #~(make-kill-destructor #:grace-period 10))))))
 
 (define (forseti-accounts config)
   (match-record config <forseti-configuration> (user group state-directory)
@@ -514,9 +504,6 @@
   (secrets-directory
    forseti-stack-configuration-secrets-directory
    (default "/etc/forseti"))
-  (smtp-connection-uri
-   forseti-stack-configuration-smtp-connection-uri
-   (default #f))
   (enable-dynamic-client-registration?
    forseti-stack-configuration-enable-dynamic-client-registration?
    (default #f))
@@ -543,15 +530,18 @@
 (define %kratos-identity-schema
   "{\"$id\":\"https://schemas.ory.sh/presets/kratos/identity.email.schema.json\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Person\",\"type\":\"object\",\"properties\":{\"traits\":{\"type\":\"object\",\"properties\":{\"email\":{\"type\":\"string\",\"format\":\"email\",\"title\":\"E-Mail\",\"ory.sh/kratos\":{\"credentials\":{\"password\":{\"identifier\":true},\"webauthn\":{\"identifier\":true},\"passkey\":{\"display_name\":true},\"code\":{\"identifier\":true,\"via\":\"email\"}},\"recovery\":{\"via\":\"email\"},\"verification\":{\"via\":\"email\"}}}},\"required\":[\"email\"],\"additionalProperties\":false}}}")
 
-(define (kratos-config base-url smtp-uri audit?)
+(define (kratos-config base-url audit?)
   ;; Production-shaped Kratos config. DSN and `secrets.*` come from env
-  ;; (DSN / SECRETS_COOKIE / SECRETS_CIPHER) so they stay out of the store.
+  ;; (DSN / SECRETS_COOKIE / SECRETS_CIPHER / COURIER_SMTP_CONNECTION_URI) so
+  ;; they stay out of the store.
   ;; Public/admin base URLs are loopback; the proxy fronts base-url.
   (plain-file
    "kratos.yml"
    (string-append
     "serve:\n"
     "  public:\n"
+    "    host: 127.0.0.1\n"
+    "    port: " (number->string %kratos-public) "\n"
     ;; Shape 1: Kratos public mounts under /kratos; the proxy strips the prefix.
     "    base_url: " base-url "/kratos\n"
     "    cors:\n"
@@ -562,6 +552,8 @@
     "      allowed_headers: [Authorization, Cookie, Content-Type]\n"
     "      exposed_headers: [Content-Type, Set-Cookie]\n"
     "  admin:\n"
+    "    host: 127.0.0.1\n"
+    "    port: " (number->string %kratos-admin) "\n"
     "    base_url: http://127.0.0.1:" (number->string %kratos-admin) "/\n"
     "session:\n"
     "  whoami:\n"
@@ -644,13 +636,7 @@
     "  schemas:\n"
     "    - id: default\n"
     "      url: base64://"
-    (base64-encode %kratos-identity-schema) "\n"
-    (if smtp-uri
-        (string-append
-         "courier:\n"
-         "  smtp:\n"
-         "    connection_uri: " smtp-uri "\n")
-        ""))))
+    (base64-encode %kratos-identity-schema) "\n")))
 
 (define (hydra-config base-url dcr?)
   ;; Issuer + login/consent/logout/device URLs all point at the public origin.
@@ -717,7 +703,7 @@
     "  access_token: 5m\n"
     "  device_user_code: 10m\n")))
 
-(define (forseti-config base-url smtp-uri audit?)
+(define (forseti-config base-url)
   ;; Forseti TOML. Secrets (audit token, cookie secret, db DSN, SMTP password)
   ;; come from FORSETI_* env overrides supplied by the env-file, not here.
   (plain-file
@@ -731,6 +717,7 @@
     "admin_url  = \"http://127.0.0.1:" (number->string %hydra-admin) "\"\n"
     "[self]\n"
     "url = \"" base-url "\"\n"
+    "bind = \"127.0.0.1:" (number->string %forseti-public) "\"\n"
     "[brand]\n"
     "name          = \"Forseti\"\n"
     "support_email = \"support@example.com\"\n"
@@ -741,26 +728,19 @@
     "hydra_issuer = \"" base-url "/hydra\"\n"
     ;; [audit].webhook_token and [security].cookie_secret come from the
     ;; env-file (FORSETI_AUDIT__WEBHOOK_TOKEN / FORSETI_SECURITY__COOKIE_SECRET).
-    (if smtp-uri
-        (string-append
-         "[smtp]\n"
-         "enabled = true\n")
-        ""))))
+    )))
 
 (define (forseti-stack-services config)
   (match-record config <forseti-stack-configuration>
     (base-url kratos hydra forseti manage-postgres? postgres-host
-     secrets-directory smtp-connection-uri enable-dynamic-client-registration?
-     audit-webhook? dev? kratos-log-file hydra-log-file forseti-log-file)
+     secrets-directory enable-dynamic-client-registration? audit-webhook?
+     dev? kratos-log-file hydra-log-file forseti-log-file)
     (let* ((kratos-file (or kratos
-                            (kratos-config base-url smtp-connection-uri
-                                           audit-webhook?)))
+                            (kratos-config base-url audit-webhook?)))
            (hydra-file (or hydra (hydra-config
                                   base-url
                                   enable-dynamic-client-registration?)))
-           (forseti-file (or forseti
-                             (forseti-config base-url smtp-connection-uri
-                                             audit-webhook?)))
+           (forseti-file (or forseti (forseti-config base-url)))
            (envf (lambda (name)
                    (string-append secrets-directory "/" name)))
            ;; Unix-socket peer auth: the daemon runs as the OS user whose name

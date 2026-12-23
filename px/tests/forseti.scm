@@ -22,6 +22,8 @@
   #:use-module (gnu services)
   #:use-module (gnu services base)
   #:use-module (gnu services networking)
+  #:use-module (gnu packages linux)
+  #:use-module (gnu packages networking)
   #:use-module (guix gexp)
   #:export (%test-forseti-stack))
 
@@ -33,21 +35,37 @@
   (plain-file "kratos.env"
               (string-append
                "SECRETS_COOKIE=test-cookie-secret-0123456789\n"
-               "SECRETS_CIPHER=0123456789abcdef0123456789abcdef\n")))
+               "SECRETS_CIPHER=0123456789abcdef0123456789abcdef\n"
+               "COURIER_SMTP_CONNECTION_URI="
+               "smtp://user:pa$$@127.0.0.1:1025/?disable_starttls=true\n")))
 
 (define %hydra-env
   (plain-file "hydra.env"
               "SECRETS_SYSTEM=test-system-secret-0123456789\n"))
 
 (define %forseti-env
-  ;; Cookie secret needs >= 32 bytes for the HMAC key. The audit webhook token
-  ;; is required (figment nests with a double underscore).
+  ;; Both need >= 32 bytes, and Forseti refuses the cookie secret of its example
+  ;; config. The token is required (figment nests with a double underscore).
   (plain-file "forseti.env"
               (string-append
-               "FORSETI_AUDIT__WEBHOOK_TOKEN=test-audit-token-0123456789\n"
+               "FORSETI_AUDIT__WEBHOOK_TOKEN=test-audit-token-0123456789abcdef\n"
                ;; Decoded to >= 32 bytes: 64 hex chars = 32 bytes.
                "FORSETI_SECURITY__COOKIE_SECRET="
-               "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n")))
+               "7c1f3ab09de25846b1c7f0e93a5d2864f8e1b6073c9da25e4b7160fd8a93c52e\n")))
+
+;; As the README sets them up: a root-only directory with root-only files.
+(define %install-env-files
+  (with-imported-modules '((guix build utils))
+    #~(begin
+        (use-modules (guix build utils))
+        (mkdir-p "/etc/forseti")
+        (chmod "/etc/forseti" #o700)
+        (for-each (lambda (name file)
+                    (let ((target (string-append "/etc/forseti/" name)))
+                      (copy-file file target)
+                      (chmod target #o600)))
+                  '("kratos.env" "hydra.env" "forseti.env")
+                  (list #$%kratos-env #$%hydra-env #$%forseti-env)))))
 
 (define %forseti-stack-os
   ;; forseti-stack-services returns a LIST, so splice it into the service list
@@ -58,10 +76,8 @@
     (services
      (append
       (list (service dhcpcd-service-type)
-            ;; Operator-supplied env-files; the start wrappers source these.
-            (extra-special-file "/etc/forseti/kratos.env" %kratos-env)
-            (extra-special-file "/etc/forseti/hydra.env" %hydra-env)
-            (extra-special-file "/etc/forseti/forseti.env" %forseti-env))
+            (simple-service 'forseti-env-files activation-service-type
+                            %install-env-files))
       (forseti-stack-services
        (forseti-stack-configuration
         (base-url %base-url)
@@ -93,7 +109,8 @@
                        (ice-9 textual-ports))
 
           (define marionette
-            (make-marionette (list #$vm)))
+            ;; QEMU's default CPU model lacks instructions forseti uses.
+            (make-marionette (list #$vm "-cpu" "max")))
 
           ;; Run a shell command in the guest, return (exit . stdout) with
           ;; stderr merged in.
@@ -276,6 +293,51 @@
           (test-assert "herd reports kratos running" (herd-running? 'kratos))
           (test-assert "herd reports forseti running" (herd-running? 'forseti))
 
+          (test-equal "no port of the stack listens beyond loopback"
+            '()
+            (marionette-eval
+             '(begin
+                (use-modules (ice-9 popen) (ice-9 textual-ports)
+                             (srfi srfi-1) (srfi srfi-13))
+                (let* ((pipe (open-pipe* OPEN_READ
+                                         #$(file-append iproute "/sbin/ss")
+                                         "-H" "-l" "-t" "-n"))
+                       (lines (string-split (get-string-all pipe) #\newline)))
+                  (close-pipe pipe)
+                  (filter (lambda (address)
+                            (and (any (lambda (port)
+                                        (string-suffix? port address))
+                                      '(":3000" ":4433" ":4434"
+                                        ":4444" ":4445" ":8081"))
+                                 (not (string-prefix? "127.0.0.1:" address))))
+                          (filter-map (lambda (line)
+                                        (let ((fields (string-tokenize line)))
+                                          (and (> (length fields) 3)
+                                               (fourth fields))))
+                                      lines))))
+             marionette))
+
+          (define (environment-of program)
+            (string-split
+             (cdr (guest (string-append
+                          "cat /proc/$("
+                          #$(file-append procps "/bin/pgrep")
+                          " -o -x " program ")/environ | tr '\\0' '\\n'")))
+             #\newline))
+
+          (test-assert "kratos gets its secrets, taken literally"
+            (let ((environment (environment-of "kratos")))
+              (and (member "SECRETS_COOKIE=test-cookie-secret-0123456789"
+                           environment)
+                   (member (string-append
+                            "COURIER_SMTP_CONNECTION_URI=smtp://user:pa$$"
+                            "@127.0.0.1:1025/?disable_starttls=true")
+                           environment))))
+
+          (test-assert "hydra gets its secrets"
+            (member "SECRETS_SYSTEM=test-system-secret-0123456789"
+                    (environment-of "hydra")))
+
           ;; --- (3) hydra discovery issuer == base-url -------------------------
           (test-assert "wait for hydra discovery"
             (wait-for-http
@@ -359,6 +421,84 @@
                        (string-contains headers " 303"))
                    (string-contains headers (string-append #$%base-url
                                                            "/oauth/login")))))
+
+          ;; --- (7) kratos sends mail to the relay from its env-file -----------
+          (define (json-field body field)
+            (let* ((needle (string-append "\"" field "\":\""))
+                   (i (string-contains body needle)))
+              (and i
+                   (let ((start (+ i (string-length needle))))
+                     (substring body start (string-index body #\" start))))))
+
+          (test-assert "recovery mail reaches the SMTP relay"
+            (begin
+              (guest (string-append
+                      #$(file-append socat "/bin/socat")
+                      " -u TCP-LISTEN:1025,bind=127.0.0.1 CREATE:/tmp/smtp-hit"
+                      " >/dev/null 2>&1 &"))
+              (pk 'identity
+                  (guest (string-append
+                          curl " -s -X POST "
+                          "http://127.0.0.1:4434/admin/identities "
+                          "-H 'Content-Type: application/json' "
+                          "-d '{\"schema_id\":\"default\","
+                          "\"traits\":{\"email\":\"a@example.com\"}}'")))
+              (let ((flow (json-field
+                           (cdr (guest (string-append
+                                        curl " -s http://127.0.0.1:4433"
+                                        "/self-service/recovery/api")))
+                           "id")))
+                (pk 'recovery
+                    (guest (string-append
+                            curl " -s -X POST 'http://127.0.0.1:4433"
+                            "/self-service/recovery?flow=" (or flow "none") "' "
+                            "-H 'Content-Type: application/json' "
+                            "-d '{\"method\":\"code\","
+                            "\"email\":\"a@example.com\"}'"))))
+              (let ((hit? (let loop ((i 30))
+                            (or (eqv? 0 (car (guest "test -e /tmp/smtp-hit")))
+                                (and (> i 0)
+                                     (begin (sleep 1) (loop (- i 1))))))))
+                (dump-log 'kratos-log-mail "/var/log/kratos.log")
+                hit?)))
+
+          ;; --- (8) no secrets, no daemon ---------------------------------------
+          (test-assert "kratos doesn't start without its env-file"
+            (begin
+              (marionette-eval
+               '(begin
+                  (use-modules (gnu services herd))
+                  (rename-file "/etc/forseti/kratos.env" "/root/kratos.env")
+                  (stop-service 'kratos)
+                  (false-if-exception (start-service 'kratos)))
+               marionette)
+              (sleep 3)
+              (not (herd-running? 'kratos))))
+
+          (test-assert "kratos starts again once it's back"
+            (begin
+              (marionette-eval
+               '(begin
+                  (use-modules (gnu services herd))
+                  (rename-file "/root/kratos.env" "/etc/forseti/kratos.env")
+                  (start-service 'kratos))
+               marionette)
+              (sleep 3)
+              (herd-running? 'kratos)))
+
+          (test-assert "kratos runs without an SMTP relay"
+            (begin
+              (guest "sed -i /^COURIER_/d /etc/forseti/kratos.env")
+              (marionette-eval
+               '(begin
+                  (use-modules (gnu services herd))
+                  (restart-service 'kratos))
+               marionette)
+              (sleep 3)
+              (string-contains
+               (cdr (guest (string-append
+                            curl " -s http://localhost:4433/health/ready")))
+               "\"status\":\"ok\"")))
 
           (test-end))))
 

@@ -42,7 +42,7 @@ Already configured if using `%os-base-services` or `%os-desktop-services`.
 
 [Bichon](https://github.com/rustmailer/bichon) is a self-hosted email archiver: it syncs IMAP accounts, indexes messages for full-text search, and serves a REST API and web interface. It is not an email client — it can't send, compose, or reply. This runs it as a user daemon, with data under `$XDG_DATA_HOME/bichon` and the log under `$XDG_LOG_HOME`.
 
-It reuses the shared `bichon-configuration` record from `(px services mail)` — see the [system service](#bichon-1) for the full field list. The encryption password is read from a file you manage, never baked into the store. Differences from the system service:
+It reuses the shared `bichon-configuration` record from `(px services mail)` — see the [system service](#bichon-1) for the full field list. The encryption password is read from a file you manage. Differences from the system service:
 
 - **No system user/group** — runs as your user; `user`/`group` are ignored.
 - **Data under XDG** — `root-dir` defaults to `$XDG_DATA_HOME/bichon` (`~/.local/share/bichon`) instead of `/var/lib/bichon`, unless you set it explicitly. The full-text index and blob store nest under it (`bichon-indices/`, `bichon-storage/`), and the daemon log goes to `$XDG_LOG_HOME/bichon.log` (`~/.local/var/log/bichon.log`). The service creates the data and log directories on activation.
@@ -480,7 +480,7 @@ Postgres uses unix-socket peer authentication: each daemon runs as a system user
     %base-services)))
 ```
 
-**Secrets:** real secrets stay in operator-supplied env-files under `secrets-directory` (default `/etc/forseti`, root-owned 0600), sourced by each daemon's start wrapper, never baked into the store. The database DSN is *not* a secret (peer auth) and is set for you. Create the env-files before first start:
+**Secrets:** real secrets stay in operator-supplied env-files under `secrets-directory` (default `/etc/forseti`, root-owned 0600). Shepherd reads them as root before it starts each daemon as its own user, and a daemon whose file is missing doesn't start. The database DSN is *not* a secret (peer auth) and is set for you. Create the env-files before first start:
 
 ```bash
 sudo install -d -m 700 /etc/forseti
@@ -507,6 +507,19 @@ sudo chmod 600 /etc/forseti/*.env
 ```
 
 `openssl rand -hex 16` produces 32 hex characters (32 bytes), which satisfies the Kratos cipher length. When `audit-webhook?` is `#f`, the `FORSETI_AUDIT_TOKEN` line is unnecessary.
+
+The files hold one `KEY=value` per line, plus blank lines and `#` comments. Values are taken literally: no quotes, no `export`, no `$` expansion. Restart the daemon after a change.
+
+**Mail:** Kratos sends verification and recovery mail through the relay in `kratos.env`. Without it, the mails stay in the queue:
+
+```bash
+sudo tee -a /etc/forseti/kratos.env >/dev/null <<'EOF'
+COURIER_SMTP_CONNECTION_URI=smtps://user:password@smtp.example.com:465/
+COURIER_SMTP_FROM_ADDRESS=accounts@example.com
+EOF
+```
+
+Percent-encode special characters in the user name and password, since it's a URI.
 
 **Reverse proxy (HAProxy, single host):** the three daemons share one public origin (`base-url`), split by path. Forseti is at the root; Hydra mounts under `/hydra` and Kratos under `/kratos`, and the proxy strips those prefixes before the upstream (Hydra and Kratos do not honour subpath mounting). The generated configs follow this layout: Hydra's `issuer`/`public` is `base-url/hydra`, Kratos's `base_url` is `base-url/kratos`, and Forseti's login/consent pages plus the DCR endpoint stay at the root. This matches the "Shape 1" topology in Forseti's own [`docs/operator-guide-proxy.md`](https://github.com/franzos/forseti/blob/master/docs/operator-guide-proxy.md), which is the authoritative reference (it also covers subdomain and CORS/cookie details).
 
@@ -561,7 +574,6 @@ backend be_kratos     # Kratos public; admin :4434 stays on loopback, never prox
 | `base-url` | (required) | Public https origin; the issuer and all UI/redirect URLs derive from it |
 | `manage-postgres?` | `#t` | Provision Postgres plus the kratos/hydra/forseti roles and databases |
 | `secrets-directory` | `"/etc/forseti"` | Directory holding the per-service env-files |
-| `smtp-connection-uri` | unset | Kratos courier SMTP URI for verification/recovery mail |
 | `enable-dynamic-client-registration?` | `#f` | Enable Hydra DCR (`/oauth2/register`) for MCP-style clients |
 | `audit-webhook?` | `#t` | Emit the Kratos audit web_hook to Forseti's internal listener |
 | `dev?` | `#f` | Run the Ory daemons with `--dev` (no proxy needed); never in production |
@@ -575,7 +587,7 @@ backend be_kratos     # Kratos public; admin :4434 stays on loopback, never prox
 |-------|---------|-------------|
 | `config-file` | (required) | The kratos.yml / hydra.yml |
 | `environment-variables` | `'()` | Non-secret env (e.g. `DSN`) as a `(string . string)` alist |
-| `environment-file` | `/etc/forseti/{kratos,hydra}.env` | Operator-supplied secrets file, sourced at start |
+| `environment-file` | `/etc/forseti/{kratos,hydra}.env` | Operator-supplied secrets file, read as root at start; `#f` for none |
 | `auto-migrate?` | `#t` | Run `migrate sql` as a one-shot before serve |
 | `dev?` | `#f` | Append `--dev` to the serve command |
 | `user` / `group` | `"ory"` | System user/group (the stack overrides these to the per-role names) |
@@ -593,7 +605,7 @@ herd status forseti          # one daemon
 sudo herd start postgres-roles   # one-shot: create roles + databases
 
 # Verify the stack is wired
-curl -s http://localhost:4444/.well-known/openid-configuration   # issuer == base-url
+curl -s http://localhost:4444/.well-known/openid-configuration   # issuer == base-url/hydra
 curl -s http://localhost:3000/healthz                            # forseti -> ok
 ```
 
