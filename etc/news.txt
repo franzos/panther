@@ -9,6 +9,70 @@
 (channel-news
  (version 0)
 
+ (entry (commit "0b41b8586768cd9ff251d1937887e1bbe6cbde7a")
+        (title
+         (en "Changed behavior in several services"))
+        (body
+         (en "Check these before you reconfigure, if you use one of them:
+
+@itemize
+@item
+@code{unattended-upgrade-service-type} crashed on every run since March.  It
+works now, so if you've set it up, upgrades will start to happen.  Its pause
+and status files moved from @file{/var/run} to
+@file{/var/lib/unattended-upgrade}, where they survive a reboot.
+@item
+@code{chrony-service-type} conflicts with ntpd, because both adjusted the
+clock.  If you get @samp{service 'ntpd' provided more than once}, delete
+@code{ntp-service-type} from your services.
+@item
+@code{bichon-service-type} listens on @code{127.0.0.1}.  Set @code{bind-ip}
+to @code{\"0.0.0.0\"} to reach it from other machines.
+@item
+@code{rsyslog-service-type} no longer accepts messages over the network by
+default.  If it collects logs from other machines, pass your own
+@code{config-file}.
+@item
+@code{aide-service-type} watches @file{/etc/guix/acl} and
+@file{/etc/guix/channels.scm}, so the next check lists them as new; review
+that, then run @command{aide-accept}.  A missing or modified baseline is an
+error now.
+@item
+@code{usbguard-service-type} allows the devices plugged in on its first
+start, if there are no rules yet.  Existing rules stay as they are.
+@item
+@code{home-foot-server-service-type} waits for your compositor.
+@end itemize")))
+
+ (entry (commit "7e865838ac5caa891c8a3066d120d2268c36bb9d")
+        (title
+         (en "26 packages removed - use Guix or nonguix upstream"))
+        (body
+         (en "Guix or nonguix ship these in the same or a newer version, so the
+copies here are gone.  Most have the same name upstream; these don't:
+
+@itemize
+@item
+@code{noctalia-5} @result{} @code{noctalia-shell}
+@item
+@code{chilie-login-theme} @result{} @code{chili-sddm-theme}; the SDDM theme is
+called @code{chili} there, not @code{sddm-chili-0.1.5}
+@item
+@code{sof-bin} @result{} @code{sof-firmware}
+@item
+@code{qr-code-generator} @result{} @code{qrcodegen-cpp}; the header is
+@file{qrcodegencpp/qrcodegen.hpp}
+@item
+@code{gst-plugins-bad-with-webrtc} @result{} @code{gst-plugins-bad}, which
+includes WebRTC now
+@item
+@code{gst-plugins-ugly-full} @result{} @code{gst-plugins-ugly}
+@end itemize
+
+If your configuration uses one of the 26 as a variable, such as
+@code{darkman} from @code{(px packages desktop-tools)}, import the Guix module
+instead.  @command{guix show darkman} prints where it is.")))
+
  (entry (commit "325ff4e5caaeafdfb374adcf823a815aa70679d2")
         (title
          (en "OpenSnitch application firewall packages and service"))
