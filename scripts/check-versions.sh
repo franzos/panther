@@ -475,7 +475,6 @@ gh_release "microsoft/onnxruntime" "onnxruntime"
 gh_release "GrapheneOS/hardened_malloc" "hardened-malloc"
 # strongswan-ikev1 inherits this version.
 gh_release "strongswan/strongswan" "strongswan"
-gh_release "hfg-gmuend/openmoji" "font-openmoji"
 gh_release "danielrobbins/keychain" "keychain"
 gh_release "inotify-tools/inotify-tools" "inotify-tools"
 gh_release "LadybirdBrowser/ladybird" "ladybird"
