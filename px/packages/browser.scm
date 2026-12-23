@@ -15,6 +15,7 @@
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system qt)
   #:use-module (nonguix build-system chromium-binary)
+  #:use-module (nonguix licenses)
   #:use-module (gnu packages assembly)
   #:use-module (gnu packages build-tools)
   #:use-module (gnu packages c)
@@ -158,7 +159,11 @@
     (description "Thorium is a Chromium fork optimized for performance with compiler
 optimizations (thinLTO, PGO, AVX2), all codecs enabled (including HEVC), Widevine
 DRM support, and VA-API hardware video acceleration patches.")
-    (license license:bsd-3)))
+    (license (list license:bsd-3
+                   (undistributable
+                    (string-append
+                     "https://github.com/chromium/chromium/blob/" version
+                     "/third_party/widevine/LICENSE"))))))
 
 (define ladybird-commit "1f642808437bbb82640466cda88e9be609b08755")
 
