@@ -292,7 +292,7 @@ communicating with your Coldcard over USB")
      (list
       #:tests? #f))
     (native-inputs (list python-setuptools python-wheel))
-    (propagated-inputs (list python-jsonschema ectool))
+    (propagated-inputs (list python-jsonschema fw-ectool))
     (home-page "https://github.com/TamtamHero/fw-fanctrl")
     (synopsis "A service to better control Framework Laptop's fan(s)")
     (description

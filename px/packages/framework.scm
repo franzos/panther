@@ -13,11 +13,12 @@
   #:use-module (gnu packages libusb)
   #:use-module (gnu packages libftdi))
 
-(define-public ectool
+;; The command is still called ectool; Guix has coreboot's tool under that name.
+(define-public fw-ectool
   (let ((commit "38f92b1f2773c30c0d911453051619c0a07773d3")
         (revision "1"))
   (package
-    (name "ectool")
+    (name "fw-ectool")
     (version (git-version "1.0.0" revision commit))
     (source
      (origin

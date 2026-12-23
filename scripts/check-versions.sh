@@ -535,7 +535,7 @@ gh_commit "franzos/opensnitch" "opensnitch-daemon"
 gh_commit "woelper/oculante" "oculante-next" "sha=oculante-next"
 gh_commit "FrameworkComputer/linux-docs" "easyeffects-presets-framework" "path=easy-effects"
 check_commit "libmks-next" forge_head "https://gitlab.gnome.org/api/v4/projects/GNOME%2Flibmks/repository/commits?per_page=1"
-check_commit "ectool" forge_head "https://git.howett.net/api/v1/repos/DHowett/ectool/commits?limit=1"
+check_commit "fw-ectool" forge_head "https://git.howett.net/api/v1/repos/DHowett/ectool/commits?limit=1"
 
 # --- Manual Check Required ---
 # These packages don't have a clean API for version lookup
