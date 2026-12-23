@@ -69,6 +69,9 @@ includes WebRTC now
 @code{gst-plugins-ugly-full} @result{} @code{gst-plugins-ugly}
 @end itemize
 
+@code{onnxruntime} 1.32 is gone as well, because nothing here uses it any more;
+Guix has 1.22.
+
 If your configuration uses one of the 26 as a variable, such as
 @code{darkman} from @code{(px packages desktop-tools)}, import the Guix module
 instead.  @command{guix show darkman} prints where it is.")))
