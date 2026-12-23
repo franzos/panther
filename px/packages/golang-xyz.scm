@@ -63,29 +63,6 @@
        (delete "go-golang-org-x-exp")
        (append go-golang-org-x-sync)))))
 
-(define-public go-github-com-rxwycdh-rxhash
-  (package
-    (name "go-github-com-rxwycdh-rxhash")
-    (version "0.0.0-20230131062142-10b7a38b400d")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/rxwycdh/rxhash")
-             (commit (go-version->git-ref version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0qw4kn5r0xjfy9mycv57f7lmlpksybzr2qcdr4713svrxakwmgyz"))))
-    (build-system go-build-system)
-    (arguments
-     (list #:import-path "github.com/rxwycdh/rxhash"))
-    (home-page "https://github.com/rxwycdh/rxhash")
-    (synopsis "Create unique hash values for Go structs")
-    (description
-     "rxhash is a Go library for creating a unique hash value for struct in Go
-with data consistency.")
-    (license license:expat)))
-
 (define-public go-golang-zx2c4-com-wireguard-wgctrl
   (package
     (name "go-golang-zx2c4-com-wireguard-wgctrl")
