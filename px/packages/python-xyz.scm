@@ -225,7 +225,7 @@ use in your code.")
     (synopsis "A system for controlling process state under UNIX")
     (description
      "This package provides a system for controlling process state under UNIX")
-    (license #f)))
+    (license (license:non-copyleft "file://LICENSES.txt"))))
 
 (define-public python-takethetime
   (package
