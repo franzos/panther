@@ -125,24 +125,6 @@
     (description "Handling event-based streams.")
     (license license:expat)))
 
-(define-public python-types-requests
-  (package
-    (name "python-types-requests")
-    (version "2.25.6")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "types-requests" version))
-       (sha256
-        (base32 "1vh203dppi6457lwv7z46dc8rpanjlahk4v3394nq1jwyp0425g2"))))
-    (build-system python-build-system)
-    (arguments (list #:tests? #f))
-    (native-inputs (list python-setuptools))
-    (home-page "https://github.com/python/typeshed")
-    (synopsis "Typing stubs for requests")
-    (description "Typing stubs for requests")
-    (license #f)))
-
 (define-public python-mail-parser
   (package
     (name "python-mail-parser")
