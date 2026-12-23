@@ -26,7 +26,7 @@ Its @code{ebpf-modules} field takes the eBPF process monitor objects:
 match the running kernel; otherwise the daemon falls back to the
 @file{/proc} monitor.  See \"OpenSnitch\" in the README.")))
 
- (entry (commit "82c5f74")
+ (entry (commit "82c5f74a9835cbf98a311528bc359ef064e1db06")
         (title
          (en "Sandboxed package variants"))
         (body
@@ -38,7 +38,7 @@ the original.  No action is required.
 See \"Sandboxed Packages\" in the README for what each variant can access,
 and for sandboxing other packages with @code{(px sandbox)}.")))
 
- (entry (commit "feb3720")
+ (entry (commit "feb3720a5f23599f0cd348e54aeb0f44b5ae146b")
         (title
          (en "Bichon updated to 2.0.0 - manual data migration required"))
         (body
@@ -51,7 +51,7 @@ Before starting the service again, run @code{bichon-admin} with the same
 \"v1.x (Fjall) → v2.x (bichon-blob)\" migration.  Then re-enable and start
 the @code{bichon} service.")))
 
- (entry (commit "e2077ab")
+ (entry (commit "e2077ab2bf44df7c14d1b6a3c13a1c1c0e4b1094")
         (title
          (en "Substitute servers: official nonguix restored, guix.moe mirror dropped"))
         (body
@@ -106,7 +106,7 @@ deprecated aliases.  Update your configuration:
 
 Import @code{(px system os)} instead of @code{(px system panther)}.")))
 
- (entry (commit "4f51b01")
+ (entry (commit "4f51b01931b42ac31c2ccb7c9e84e380d501fc30")
         (title
          (en "Darkman home service removed - use Guix upstream"))
         (body
