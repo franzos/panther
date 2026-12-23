@@ -421,6 +421,9 @@ each program running BASE's under bubblewrap as POLICY allows."
               (lambda (port)
                 (write '#$(sandbox-metadata base base-output policy) port)
                 (newline port)))))))
+    ;; Grafts are looked up through inputs only, not through the gexps above.
+    (inputs (list `(,base ,base-output) `(,alsa-plugins "pulseaudio")
+                  bubblewrap xdg-dbus-proxy))
     (properties `((sandbox . ,(sandbox-metadata base base-output policy))))
     (supported-systems (package-supported-systems base))
     (home-page (package-home-page base))
