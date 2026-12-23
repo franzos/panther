@@ -97,29 +97,21 @@
 
 ;; Newer wifi package required by IVPN (Guix has 0.3.0 which lacks required APIs)
 (define-public go-github-com-mdlayher-wifi-next
-  (package
-    (name "go-github-com-mdlayher-wifi")
-    (version "0.5.1-0.20250704183335-1b2199ae492f")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/mdlayher/wifi")
-             (commit "1b2199ae492f")))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0gj6iiyg73fmvzfcld8q6vzyvcdzb12k8y63r3v7fhxnrvz1fa7x"))))
-    (build-system go-build-system)
-    (arguments
-     (list #:import-path "github.com/mdlayher/wifi"
-           #:tests? #f))  ; Tests require network/root
-    (propagated-inputs
-     (list go-github-com-mdlayher-genetlink
-           go-github-com-mdlayher-netlink
-           go-golang-org-x-sys))
-    (home-page "https://github.com/mdlayher/wifi")
-    (synopsis "Wi-Fi interface operations for Go")
-    (description
-     "Package wifi provides access to IEEE 802.11 WiFi device operations.")
-    (license license:expat)))
+  (let ((base (@ (gnu packages golang-web) go-github-com-mdlayher-wifi)))
+    (package
+      (inherit base)
+      (version "0.5.1-0.20250704183335-1b2199ae492f")
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/mdlayher/wifi")
+               (commit "1b2199ae492f8ae3a41d46e53f351b7462d99616")))
+         (file-name (git-file-name "go-github-com-mdlayher-wifi" version))
+         (sha256
+          (base32 "0gj6iiyg73fmvzfcld8q6vzyvcdzb12k8y63r3v7fhxnrvz1fa7x"))))
+      (arguments
+       (substitute-keyword-arguments (package-arguments base)
+         ;; Tests require network and root.
+         ((#:tests? _ #t) #f))))))
 
