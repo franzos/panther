@@ -33,12 +33,6 @@ $ModLoad imuxsock # provides support for local system logging (e.g. via logger c
 $ModLoad imklog   # provides kernel logging support (previously done by rklogd)
 $ModLoad immark  # provides --MARK-- message capability
 
-$ModLoad imudp
-$UDPServerRun 514
-
-$ModLoad imtcp
-$InputTCPServerRun 514
-
 $WorkDirectory /var/lib/rsyslog
 $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
 
