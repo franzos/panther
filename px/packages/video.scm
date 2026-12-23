@@ -101,7 +101,7 @@
                                             "/lib/gstreamer-1.0"))
                            '("gstreamer" "gst-plugins-base"
                              "gst-plugins-good" "gst-plugins-bad"
-                             "gst-plugins-ugly-full"))
+                             "gst-plugins-ugly"))
                       ":")))
                 (wrap-program (string-append out "/bin/kooha")
                   `("GST_PLUGIN_PATH" ":" prefix (,gst-plugin-path))))))))))
@@ -120,7 +120,7 @@
                    gst-plugins-base
                    gst-plugins-good
                    gst-plugins-bad
-                   gst-plugins-ugly-full
+                   gst-plugins-ugly
                    gtk
                    libadwaita
                    pipewire
