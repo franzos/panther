@@ -1329,11 +1329,11 @@ This channel provides pre-configured building blocks for Guix system definitions
 
 | Variable | Description |
 |----------|-------------|
-| `%os-base` | Minimal OS with `%os-base-services` and `%os-base-packages` |
+| `%os-base` | Minimal OS with `%os-base-services` and `%os-base-packages`. No user account besides root, so add your own |
 
 ### When to Use What
 
-- **Headless server**: Use `%os-base` directly or inherit from it
+- **Headless server**: Inherit `%os-base` and add a user account
 - **Desktop with GDM/SDDM**: Inherit `%os-base`, use `%os-desktop-services`, and set `%os-desktop-packages`
 - **Desktop with custom greeter** (greetd, etc.): Use `%os-desktop-services-minimal` to avoid conflicts
 
@@ -1346,11 +1346,23 @@ Inherit from an OS definition and customize:
   (inherit %os-base)
   (host-name "my-workstation")
   (timezone "Europe/Berlin")
-  ;; Add your file-systems, users, etc.
+  ;; Add your bootloader, file-systems, etc.
+  (users (cons (user-account
+                (name "alice")
+                (group "users")
+                (supplementary-groups '("wheel")))
+               %base-user-accounts))
   (services
-   (cons* (service openssh-service-type)
+   (cons* (service dhcpcd-service-type)
+          (service openssh-service-type
+                   (openssh-configuration
+                    (password-authentication? #f)
+                    (authorized-keys
+                     `(("alice" ,(local-file "alice.pub"))))))
           %os-base-services)))
 ```
+
+New accounts have no password, and root's is empty until you set one. Log in as root on the console after the first boot and run `passwd` and `passwd alice`; `sudo` needs the second one.
 
 Or use just the services/packages in your own OS:
 

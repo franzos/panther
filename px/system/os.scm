@@ -111,13 +111,5 @@
                         (type "ext4"))
                         %base-file-systems))
 
-    (users (cons (user-account
-                  (name "panther")
-                  (comment "Default account")
-                  (group "users")
-                  (password (crypt "pantherx" "$6$abc"))
-                  (supplementary-groups '("wheel" "audio" "video")))
-                 %base-user-accounts))
-
     (services %os-base-services)
     (packages %os-base-packages)))
