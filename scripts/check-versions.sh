@@ -436,12 +436,8 @@ gh_release "marhkb/pods" "pods"
 gh_release "ankitpokhrel/jira-cli" "jira-cli"
 gh_release "Qalculate/libqalculate" "libqalculate"
 gh_release "Qalculate/qalculate-gtk" "qalculate-gtk"
-# noctalia-4 (Quickshell-based) and noctalia-5 (from-scratch rewrite) are
-# both tagged in the same upstream repo (renamed from noctalia-shell to
-# noctalia), so /releases/latest always resolves to the newest v5 tag.
-# Filter by major-version line instead of trusting "latest".
+# The same repo tags the v5 rewrite, which /releases/latest resolves to.
 gh_release_semver "noctalia-dev/noctalia" "noctalia-4" "4"
-gh_release_semver "noctalia-dev/noctalia" "noctalia-5" "5"
 gh_release_semver "franzos/mouse-debounce" "mouse-debounce"
 gh_release "vladest/googlemaps" "qt-location-plugin-googlemap"
 gh_release_semver "tastytea/mastodonpp" "mastodonpp"
