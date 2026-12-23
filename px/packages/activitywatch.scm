@@ -7,7 +7,6 @@
   #:use-module (guix download)
   #:use-module (guix packages)
   #:use-module (guix utils)
-  #:use-module (ice-9 match)
   #:use-module (nonguix build-system binary)
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
@@ -36,14 +35,7 @@
           asset
           "-v"
           version
-          "-"
-          (match (or (%current-system)
-                     (%current-target-system))
-            ("x86_64-linux" "linux-x86_64")
-            ("i686-linux" "linux-ia32")
-            ("aarch64-linux" "linux-arm64")
-            ("armhf-linux" "linux-armv7l"))
-          ".zip"))
+          "-linux-x86_64.zip"))
     (sha256 (base32 hash))))
 
 (define-public activitywatch
@@ -185,6 +177,7 @@
               ("xkeyboard-config" ,xkeyboard-config)
               ("zlib" ,zlib)
               ("bash-minimal" ,bash-minimal)))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://activitywatch.net/")
     (synopsis
      "ActivityWatch is an automatic time-tracking software which helps you keep track of what you do.")
