@@ -134,7 +134,7 @@
   (define arguments
     (if expression
         #~(list "-e" (object->string '#$expression))
-        #~(append #$(append-map (lambda (p) (list "-L" p)) load-paths)
+        #~(append '#$(append-map (lambda (p) (list "-L" p)) load-paths)
                   (list #$config-file))))
 
   (define code
