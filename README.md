@@ -1290,6 +1290,7 @@ The same data (original package, its output and the policy) is on the package as
 
 - The kernel has to allow unprivileged user namespaces.
 - The whole store is readable, not just the program's closure, and there's no seccomp filter.
+- `anytype-sandboxed`, `appflowy-sandboxed`, `bitwarden-desktop-sandboxed`, `bruno-sandboxed`, `dbeaver-sandboxed`, `fractal-sandboxed`, `fragments-sandboxed`, `gajim-sandboxed`, `github-desktop-sandboxed`, `gitkraken-sandboxed`, `google-chrome-stable-sandboxed`, `komikku-sandboxed`, `nheko-sandboxed`, `slack-desktop-sandboxed`, `spotifast-sandboxed`, `tuba-sandboxed`, `ungoogled-chromium-sandboxed`: keep their logins in the keyring (`org.freedesktop.secrets`). The keyring doesn't tell programs apart, so each of these can read every unlocked entry in it, not only its own.
 - On an X11 session the sandbox still covers files and network, but not the display: any X11 client can read the keyboard, the screen and the clipboard of every other one, and send them input. Wayland sessions don't have this problem.
 - An AppArmor profile that attaches to the original program by store path also confines it in the sandbox, and needs `flags=(attach_disconnected)` there; without it, the program can't reach its sockets.
 - `zoom-sandboxed`, `vlc-sandboxed`, `kodi-sandboxed`, `blender-sandboxed`, `bitwig-studio-sandboxed`, `autofirma-sandboxed`, `hexchat-sandboxed`, `pidgin-sandboxed`: X11 only, because these builds have no working Wayland backend. A Wayland session needs Xwayland for them, and the X11 limit above applies.
