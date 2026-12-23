@@ -78,9 +78,9 @@
   (post-upgrade-hook    unattended-upgrade-configuration-post-upgrade-hook
                         (default '()))
   (pause-file           unattended-upgrade-configuration-pause-file
-                        (default "/var/run/unattended-upgrade-paused"))
+                        (default "/var/lib/unattended-upgrade/paused"))
   (status-file          unattended-upgrade-configuration-status-file
-                        (default "/var/run/unattended-upgrade-status"))
+                        (default "/var/lib/unattended-upgrade/status"))
   (log-file             unattended-upgrade-configuration-log-file
                         (default %unattended-upgrade-log-file)))
 
@@ -300,12 +300,22 @@
          (stop #~(make-timer-destructor))
          (actions (list shepherd-trigger-action)))))
 
+(define (unattended-upgrade-activation config)
+  (match-record config <unattended-upgrade-configuration>
+    (pause-file status-file)
+    #~(begin
+        (use-modules (guix build utils))
+        (mkdir-p (dirname #$pause-file))
+        (mkdir-p (dirname #$status-file)))))
+
 (define unattended-upgrade-service-type
   (service-type
    (name 'unattended-upgrade)
    (extensions
     (list (service-extension shepherd-root-service-type
-                             unattended-upgrade-shepherd-services)))
+                             unattended-upgrade-shepherd-services)
+          (service-extension activation-service-type
+                             unattended-upgrade-activation)))
    (description
     "Periodically upgrade the system from the current configuration.
 Extends the upstream service with @code{skip-on-battery?} support.")

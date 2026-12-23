@@ -376,6 +376,8 @@ Drop-in replacement for `(gnu services admin)` `unattended-upgrade-service-type`
 |-------|---------|-------------|
 | `skip-on-battery?` | `#f` | Skip upgrade when on battery power |
 | `system-load-paths` | `'()` | Extra `-L` load paths for `guix system reconfigure` |
+| `pause-file` | `"/var/lib/unattended-upgrade/paused"` | Upgrades are skipped while this file exists |
+| `status-file` | `"/var/lib/unattended-upgrade/status"` | Time, result and duration of the last run |
 
 All other fields (`operating-system-file`, `schedule`, `channels`, `reboot?`, `services-to-restart`, `system-expiration`, `maximum-duration`, `log-file`) match the upstream `(gnu services admin)` defaults.
 
