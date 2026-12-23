@@ -11,7 +11,6 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (guix build-system cargo)
-  #:use-module (guix build-system cmake)
   #:use-module (guix build-system meson)
   #:use-module (guix build-system qt)
   #:use-module (gnu packages aspell)
@@ -29,7 +28,6 @@
   #:use-module (gnu packages elf)
   #:use-module (gnu packages pdf)
   #:use-module (gnu packages pkg-config)
-  #:use-module (gnu packages qt)
   #:use-module (gnu packages rust)
   #:use-module (gnu packages xml)
   #:use-module (gnu packages base)
@@ -41,26 +39,17 @@
 
 (define-public featherpad
   (package
-    (name "featherpad")
+    (inherit (@ (gnu packages text-editors) featherpad))
     (version "1.6.4")
     (source
      (origin
-       (method url-fetch)
-       (uri (string-append "https://github.com/tsujan/FeatherPad/archive/V"
-                           version ".tar.gz"))
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/tsujan/FeatherPad")
+             (commit (string-append "V" version))))
+       (file-name (git-file-name "featherpad" version))
        (sha256
-        (base32 "0kk5w5iv1iy2w2i2ayar0zkb9qmh8v26jban49lf43fvxx5g2hhl"))))
-    (build-system cmake-build-system)
-    (arguments
-     `(#:tests? #f))
-    (native-inputs `(("pkg-config" ,pkg-config)
-                     ("hunspell" ,hunspell)
-                     ("qtsvg" ,qtsvg)
-                     ("qtbase" ,qtbase)))
-    (home-page "https://github.com/tsujan/FeatherPad")
-    (synopsis "FeatherPad is a lightweight Qt6 plain-text editor for Linux")
-    (description "FeatherPad is a lightweight Qt6 plain-text editor for Linux")
-    (license license:expat)))
+        (base32 "138930wx4ah1w2va7cbhywwwi46yp8kd0zhgl4arym5icdb69xh4"))))))
 
 (define-public papers
   (package
