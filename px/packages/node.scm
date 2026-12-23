@@ -87,7 +87,13 @@ store all files from all module directories on a disk")
                              ("x86_64-linux" "x64")
                              ("aarch64-linux" "arm64"))))
        (sha256
-        (base32 "1h3zl7zmjfnkvxc6s7sr6xf4vrzjhpzpysg514yq5g6sri0jm3q3"))))
+        (base32
+         (match (or (%current-system)
+                    (%current-target-system))
+           ("x86_64-linux"
+            "1h3zl7zmjfnkvxc6s7sr6xf4vrzjhpzpysg514yq5g6sri0jm3q3")
+           ("aarch64-linux"
+            "16axvb57haj7cvcrsr9fys3nqn38d7iv45n0sia3mfbjnkdnk01g"))))))
     (build-system trivial-build-system)
     (arguments
      `(#:modules ((guix build utils))
@@ -99,6 +105,7 @@ store all files from all module directories on a disk")
                      (mkdir-p bin)
                      (copy-file source exe)
                      (chmod exe #o755)))))
+    (supported-systems '("x86_64-linux" "aarch64-linux"))
     (home-page "https://pnpm.io")
     (synopsis "Fast, disk space efficient package manager for nodejs")
     (description "PNPM uses a content-addressable filesystem to
