@@ -10,7 +10,6 @@
   #:use-module ((guix licenses)
                 :prefix license:)
   #:use-module (guix build-system cargo)
-  #:use-module (guix build-system cmake)
   #:use-module (guix build-system go)
   #:use-module (guix build-system linux-module)
   #:use-module (guix build-system pyproject)
@@ -25,7 +24,6 @@
   #:use-module (gnu packages golang-crypto)
   #:use-module (gnu packages golang-web)
   #:use-module (gnu packages golang-xyz)
-  #:use-module (gnu packages shells)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages admin)
   #:use-module (gnu packages base)
@@ -267,59 +265,6 @@ privacy. See our website for more information.")
 own computer network. It secures your network connections and thus protects your
 privacy. See our website for more information.")
     (license license:mpl2.0)))
-
-(define-public nng-1.5
-  (package
-    (name "nng")
-    (version "1.5.2")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/nanomsg/nng")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1sap0iny3z9lhmaiassv8jc399md1307y32xxx3mrr74jcpcrf59"))))
-    (build-system cmake-build-system)
-    (arguments
-     `(#:configure-flags (list "-DNNG_ENABLE_COVERAGE=ON"
-                               "-DNNG_ENABLE_TLS=ON" "-DBUILD_SHARED_LIBS=ON")
-       #:phases (modify-phases %standard-phases
-                  (add-after 'unpack 'disable-failing-tests
-                    (lambda _
-                      ;; These tests require network access.
-                      (substitute* "tests/CMakeLists.txt"
-                        (("add_nng_test1\\(httpclient 60 NNG_SUPP_HTTP\\)")
-                         "")
-                        (("add_nng_test\\(multistress 60\\)")
-                         "")
-                        (("add_nng_test\\(tls 60\\)")
-                         ""))
-                      (substitute* "src/supplemental/websocket/CMakeLists.txt"
-                        (("nng_test\\(wssfile_test\\)")
-                         ""))
-                      (substitute* "src/sp/transport/ws/CMakeLists.txt"
-                        (("nng_test_if\\(WS_ON ws_test\\)")
-                         ""))
-                      (substitute* "src/sp/transport/tcp/CMakeLists.txt"
-                        (("nng_test\\(tcp_test\\)")
-                         ""))
-                      (substitute* "src/platform/CMakeLists.txt"
-                        (("nng_test\\(resolver_test\\)")
-                         ""))
-                      #t)))))
-    (native-inputs `(("ksh" ,oksh)))
-    (inputs `(("mbedtls" ,mbedtls)))
-    (synopsis "Lightweight messaging library")
-    (description
-     "NNG project is a rewrite of the scalability protocols library
-known as libnanomsg, and adds significant new capabilities, while retaining
-compatibility with the original.  It is a lightweight, broker-less library,
-offering a simple API to solve common recurring messaging problems, such as
-publish/subscribe, RPC-style request/reply, or service discovery.")
-    (home-page "https://nng.nanomsg.org/")
-    (license license:expat)))
 
 ;;
 ;; Tailscale
