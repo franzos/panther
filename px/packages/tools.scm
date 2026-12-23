@@ -303,12 +303,7 @@ navigate large directory structures.")
        (method url-fetch)
        (uri (string-append
              "https://github.com/wakatime/wakatime-cli/releases/download/v"
-             version "/wakatime-cli-linux-"
-             (match (or (%current-system) (%current-target-system))
-               ("x86_64-linux" "amd64")
-               ("aarch64-linux" "arm64")
-               ("i686-linux" "386")
-               ("armhf-linux" "arm")) ".zip"))
+             version "/wakatime-cli-linux-amd64.zip"))
        (sha256
         (base32 "0qbfk5kc5xycfczrziicfjggmzc5b0r8fv36hy6aqmfr151b2z2z"))))
     (build-system binary-build-system)
@@ -321,19 +316,12 @@ navigate large directory structures.")
           (replace 'unpack
             (lambda* (#:key inputs #:allow-other-keys)
               (invoke "unzip" (assoc-ref inputs "source"))
-              (rename-file
-               #$(string-append "wakatime-cli-linux-"
-                                (match (or (%current-system) (%current-target-system))
-                                  ("x86_64-linux" "amd64")
-                                  ("aarch64-linux" "arm64")
-                                  ("i686-linux" "386")
-                                  ("armhf-linux" "arm")))
-               "wakatime-cli")
+              (rename-file "wakatime-cli-linux-amd64" "wakatime-cli")
               (chmod "wakatime-cli" #o755)))
           (delete 'patchelf)
           (delete 'validate-runpath))))
     (native-inputs (list unzip))
-    (supported-systems '("x86_64-linux" "aarch64-linux" "i686-linux" "armhf-linux"))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://wakatime.com/")
     (synopsis "Command line interface to WakaTime")
     (description
