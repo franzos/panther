@@ -39,12 +39,8 @@
 (define* (make-vscode-release-asset version asset hash)
   (origin
     (method url-fetch)
-    (uri (string-append "https://update.code.visualstudio.com/" version "/"
-                        (match (or (%current-system)
-                                   (%current-target-system))
-                          ("x86_64-linux" "linux-x64")
-                          ("aarch64-linux" "linux-arm64")
-                          ("armhf-linux" "linux-armhf")) "/stable"))
+    (uri (string-append "https://update.code.visualstudio.com/" version
+                        "/linux-x64/stable"))
     (sha256 (base32 hash))))
 
 (define-public vscode
@@ -237,6 +233,7 @@
               ("fontconfig" ,fontconfig)
               ("zlib" ,zlib)
               ("bash-minimal" ,bash-minimal)))
+    (supported-systems '("x86_64-linux"))
     (home-page "https://code.visualstudio.com/")
     (synopsis
      "Code editor written in TypeScript and Electron")
