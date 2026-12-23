@@ -242,8 +242,10 @@ with git and your code.")
 same time.  It allows you to quickly organize file changes into separate
 branches while still having them applied to your working directory.  Features
 include virtual branches, easy commit management, and GitHub integration.")
-    (license (nonfree "https://github.com/gitbutlerapp/gitbutler/blob/master/LICENSE.md"
-                      "FSL-1.1-Apache-2.0; converts to Apache 2.0 after 2 years."))))
+    (license (nonfree (string-append
+                       "https://github.com/gitbutlerapp/gitbutler/blob/release/"
+                       version "/LICENSE.md")
+                      "FSL-1.1-MIT; converts to MIT after 2 years."))))
 
 (define-public git-cola
   (package
