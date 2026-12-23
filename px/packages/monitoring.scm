@@ -5,13 +5,10 @@
 (define-module (px packages monitoring)
   #:use-module ((guix licenses)
                 #:prefix license:)
-  #:use-module (guix download)
   #:use-module (guix git-download)
   #:use-module (guix packages)
-  #:use-module (guix build-system gnu)
   #:use-module (guix build-system cmake)
   #:use-module (guix utils)
-  #:use-module (gnu packages autotools)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages curl)
@@ -19,34 +16,19 @@
 
 (define-public monit
   (package
-    (name "monit")
+    (inherit (@ (gnu packages monitoring) monit))
     (version "6.1.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (string-append "https://mmonit.com/monit/dist/monit-" version
-                           ".tar.gz"))
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://bitbucket.org/tildeslash/monit.git")
+             (commit (string-append "release-"
+                                    (string-join (string-split version #\.)
+                                                 "-")))))
+       (file-name (git-file-name "monit" version))
        (sha256
-        (base32 "09mjxb8nan4s60ifsvkvdvwx7pcfxfgwjgpcjl05cr1fjbf0d162"))))
-    (build-system gnu-build-system)
-    (arguments
-     `(#:configure-flags '("--without-pam" "--without-ssl")
-       #:phases (modify-phases %standard-phases
-                  (add-after 'unpack 'fix-source
-                    (lambda _
-                      (invoke "ls" "-la"))))))
-    (inputs `(("zlib" ,zlib)))
-
-    (native-inputs `(("autoconf" ,autoconf)
-                     ("automake" ,automake)
-                     ("libtool" ,libtool)
-                     ("pkg-config" ,pkg-config)
-                     ("libxcrypt" ,libxcrypt)))
-    (home-page "https://mmonit.com")
-    (synopsis "Pro-active Monitoring")
-    (description
-     "M/Monit can monitor and manage distributed computer systems, conduct automatic maintenance and repair and execute meaningful causal actions in error situations.")
-    (license license:expat)))
+        (base32 "1y90bz5nyvq8djkccvwrjjm9zb862vz7crv4v6wpzkvzb4p8ghsx"))))))
 
 (define-public sentry-native-0.6
   (package
