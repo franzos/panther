@@ -6,16 +6,15 @@
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (guix download)
+  #:use-module (guix git-download)
   #:use-module (guix packages)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system python)
-  #:use-module (guix build-system pyproject)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages haskell-xyz)
   #:use-module (gnu packages libffi)
   #:use-module (gnu packages python)
-  #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-check)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages serialization)
@@ -39,39 +38,17 @@
 
 (define-public python-pycapnp
   (package
-    (name "python-pycapnp")
+    (inherit (@ (gnu packages python-xyz) python-pycapnp))
     (version "2.3.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (string-append "https://github.com/capnproto/pycapnp/archive/v"
-                           version ".tar.gz"))
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/capnproto/pycapnp")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name "python-pycapnp" version))
        (sha256
-        (base32 "0hys7h9r2j448zqhzh6b0qn0y3b9yaqkk8kg7dq0ff48l6lqpkjd"))))
-    (build-system pyproject-build-system)
-    (arguments
-     `(#:tests? #f
-       #:configure-flags '(("force-system-libcapnp" . #t))
-       #:phases (modify-phases %standard-phases
-                  (add-after 'unpack 'force-system-library
-                    (lambda _
-                      (substitute* "setup.py"
-                        (("need_build = True")
-                         "need_build = False"))))
-                  (delete 'sanity-check))))
-    (native-inputs (list python-cython
-                         python-pkgconfig
-                         python-setuptools
-                         python-wheel
-                         capnproto-shared))
-    (propagated-inputs (list python-jinja2))
-    (home-page "https://github.com/capnproto/pycapnp")
-    (synopsis "Cython wrapping of the C++ Cap'n Proto library")
-    (description
-     "This package provides a Cython wrapping of the C++ Cap'n Proto library,
-enabling Python applications to use the Cap'n Proto serialization and RPC
-system.")
-    (license license:bsd-2)))
+        (base32 "19kw3n6szcd3a0mxj1dz4m07fvy2rgbbgf0fqhca8hz22cnzifhy"))))))
 
 (define-public cpr
   (package
