@@ -24,7 +24,6 @@
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages check)
   #:use-module (gnu packages python-build)
-  #:use-module (gnu packages python-check)
   #:use-module (gnu packages python-crypto)
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
@@ -261,26 +260,6 @@ communicating with your Coldcard over USB")
     (synopsis "Massages the state of your system.")
     (description "Basically ansible, minus a lot of the features, plus speed.")
     (license license:bsd-3)))
-
-(define-public python-polyfactory
-  (package
-    (name "python-polyfactory")
-    (version "2.21.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "polyfactory" version))
-       (sha256
-        (base32 "0ykkn7jmj5w0z1l9llbjrdy3yqrmi3j5njq1ri2df5953flxpn56"))))
-    (build-system pyproject-build-system)
-    (arguments
-      (list #:tests? #f))
-    (propagated-inputs (list python-faker python-typing-extensions))
-    (native-inputs (list python-hatchling))
-    (home-page #f)
-    (synopsis "Mock data generation factories")
-    (description "Mock data generation factories.")
-    (license license:expat)))
 
 (define-public fw-fanctrl
   (package
