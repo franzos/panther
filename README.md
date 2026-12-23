@@ -969,7 +969,7 @@ opensnitch-ui                 # Listens on unix:///tmp/osui.sock; the daemon con
 
 Runs an [AIDE](https://aide.github.io/) file integrity check on a schedule. The baseline database lives in a git repository under `/var/lib/aide`, so every accepted baseline stays on record, and each run appends its result to `/var/log/aide.log`. The baseline is never updated by the timer: review the diff, then run `aide-accept`, which the service puts on PATH.
 
-The default rules watch `/etc`, `/boot` and every user's `~/.ssh` and `~/.gnupg`, and skip the store symlinks under `/etc` that change on every reconfigure. They are tuned for Guix System: AIDE 0.19 rejects rules that don't start with `/`, and a negative rule beats any overlapping positive one, so the exceptions live inside the negative as a lookahead.
+The default rules watch `/etc`, `/boot` and every user's `~/.ssh` and `~/.gnupg`, and skip the store symlinks under `/etc` that change on every reconfigure, except those worth an alert, such as `/etc/guix/acl` and `/etc/guix/channels.scm`. They are tuned for Guix System: AIDE 0.19 rejects rules that don't start with `/`, and a negative rule beats any overlapping positive one, so the exceptions live inside the negative as a lookahead.
 
 **Usage:**
 

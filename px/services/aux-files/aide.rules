@@ -46,9 +46,10 @@ NORMAL = p+u+g+ftype+sha512+l
 # ---------------------------------------------------------------------------
 /etc($|/) NORMAL
 # Auth stack, identity resolution, login-time code execution, authorization
-# rules, trust stores, root code-execution paths. $-anchored: only the
-# top-level entry, so /etc/ssl/certs below stays excluded.
-!/etc/(?!(pam\.d|security|nsswitch\.conf|profile|bashrc|bashrc\.d|environment|login\.defs|shells|polkit-1|dbus-1|ssl|containers|modprobe\.d|udev)$).* l
+# rules, trust stores (including substitute keys and channels), root
+# code-execution paths. $-anchored: only the entry itself, so /etc/ssl/certs
+# below stays excluded.
+!/etc/(?!(pam\.d|security|nsswitch\.conf|profile|bashrc|bashrc\.d|environment|login\.defs|shells|polkit-1|dbus-1|ssl|containers|modprobe\.d|udev|guix/acl|guix/channels\.scm)$).* l
 !/etc/resolv\.conf$
 !/etc/mtab$
 !/etc/blkid\.tab.*
