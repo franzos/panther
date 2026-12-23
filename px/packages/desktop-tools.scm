@@ -137,7 +137,10 @@
      "Albert is a desktop agnostic, plugin-based keyboard launcher.  Its goals
 are usability and beauty, performance and extensibility.  It is written in C++
 and based on the Qt6 framework.")
-    (license license:gpl3+)))
+    (license (nonfree:undistributable
+              (string-append "https://github.com/albertlauncher/albert/blob/v"
+                             version "/LICENSE.md")
+              "Modified versions, such as this one, may not be redistributed."))))
 
 (define-public qlipper
   (package
