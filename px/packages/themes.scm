@@ -13,8 +13,6 @@
   #:use-module (guix build-system font)
   #:use-module (guix build-system meson)
   #:use-module (guix build-system trivial)
-  #:use-module (gnu packages base)
-  #:use-module (gnu packages compression)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages kde-frameworks)
@@ -151,40 +149,6 @@
     (description
      "SDDM theme from Darkine KDE collection, a pure QtQuick2 based SDDM login theme")
     (license license:gpl3+)))
-
-(define-public chilie-login-theme
-  (package
-    (name "chilie-login-theme")
-    (version "0.1.5")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://github.com/MarianArlt/sddm-chili/archive/"
-             version ".tar.gz"))
-       (sha256
-        (base32 "03wswhqp9980blsrhk60jj49gbqmpkij85i71bzqyi0gyxxn1h53"))))
-    (build-system trivial-build-system)
-    (arguments
-     `(#:modules ((guix build utils))
-       #:builder (begin
-                   (use-modules (guix build utils)
-                                (srfi srfi-26))
-                   (let* ((source (assoc-ref %build-inputs "source"))
-                          (tar (assoc-ref %build-inputs "tar"))
-                          (gzip (assoc-ref %build-inputs "gzip"))
-                          (theme-dir (string-append %output
-                                                    "/share/sddm/themes")))
-                     (mkdir-p theme-dir)
-                     (setenv "PATH"
-                             (string-append gzip "/bin"))
-                     (invoke (string-append tar "/bin/tar") "xvf" source "-C"
-                             theme-dir)))))
-    (native-inputs `(("tar" ,tar)
-                     ("gzip" ,gzip)))
-    (home-page "https://github.com/MarianArlt/sddm-chili")
-    (synopsis "Chili login theme for SDDM")
-    (description "Chili login theme for SDDM.")
-    (license license:gpl3)))
 
 (define-public paper-icon-theme
   (package
