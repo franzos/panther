@@ -422,6 +422,7 @@ each program running BASE's under bubblewrap as POLICY allows."
                 (write '#$(sandbox-metadata base base-output policy) port)
                 (newline port)))))))
     (properties `((sandbox . ,(sandbox-metadata base base-output policy))))
+    (supported-systems (package-supported-systems base))
     (home-page (package-home-page base))
     (synopsis (string-append (package-synopsis base) " (sandboxed)"))
     (description
