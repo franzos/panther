@@ -337,26 +337,6 @@ communicating with your Coldcard over USB")
      "Litestar - A production-ready, highly performant, extensible ASGI API Framework.")
     (license license:expat)))
 
-(define-public python-sentry-sdk-2
-  (package
-    (name "python-sentry-sdk")
-    (version "2.26.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "sentry_sdk" version))
-       (sha256
-        (base32 "1iq2kk56wbpfvbd266bnah8azd0zv7vcxrlmk98j26jm86f037km"))))
-    (build-system pyproject-build-system)
-    (arguments
-      (list #:tests? #f))
-    (propagated-inputs (list python-certifi python-urllib3))
-    (native-inputs (list python-litestar python-setuptools python-wheel))
-    (home-page "https://github.com/getsentry/sentry-python")
-    (synopsis "Python client for Sentry (https://sentry.io)")
-    (description "Python client for Sentry (https://sentry.io).")
-    (license license:expat)))
-
 (define-public fw-fanctrl
   (package
     (name "fw-fanctrl")
