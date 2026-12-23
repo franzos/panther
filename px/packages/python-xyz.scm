@@ -85,7 +85,7 @@
      "A pure Python implementation of systemd's service notification protocol (sd_notify)")
     (description
      "A pure Python implementation of systemd's service notification protocol (sd_notify)")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-survey
   (package
