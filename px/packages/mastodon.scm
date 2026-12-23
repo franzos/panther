@@ -41,4 +41,4 @@
     (description
      "Mastodonpp is a C++ wrapper for the Mastodon API.
 You submit an API call and get the raw JSON that you can then transform into easy to use abstractions.")
-    (license license:expat)))
+    (license license:agpl3)))
