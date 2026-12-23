@@ -19,23 +19,6 @@
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xorg))
 
-;; wayvnc 0.10 and neatvnc 1.0 link against the aml1 pkg-config module, which
-;; only exists from aml 1.0 onward.
-(define-public aml-1
-  (package
-    (inherit aml)
-    (name "aml")
-    (version "1.0.0")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/any1/aml")
-                    (commit (string-append "v" version))))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "0cp0hmlfrsvmdrdhcr2b4msvhv80zx43bxqq995vlrk1ibljcj6p"))))))
-
 (define-public neatvnc-1
   (package
     (inherit neatvnc)
@@ -56,7 +39,7 @@
     ;; its search path.  nettle, hogweed and gmp provide the RSA-AES security
     ;; types.
     (propagated-inputs
-     (list aml-1
+     (list aml
            gmp
            gnutls
            libdrm
@@ -84,7 +67,7 @@
     ;; without PAM support if detection ever broke.
     (arguments
      (list #:configure-flags #~(list "-Dpam=enabled")))
-    (inputs (list aml-1
+    (inputs (list aml
                   jansson
                   libdrm
                   libxkbcommon
