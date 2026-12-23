@@ -227,25 +227,6 @@ use in your code.")
      "This package provides a system for controlling process state under UNIX")
     (license (license:non-copyleft "file://LICENSES.txt"))))
 
-(define-public python-takethetime
-  (package
-    (name "python-takethetime")
-    (version "0.3.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "TakeTheTime" version))
-       (sha256
-        (base32 "1y9gzqb9l1f2smx8783ccjzjvby5mphshgrfks7s75mml59h9qyv"))))
-    (build-system python-build-system)
-    (arguments
-     `(#:tests? #f))
-    (native-inputs (list python-setuptools))
-    (home-page "https://github.com/ErikBjare/TakeTheTime")
-    (synopsis "Take The Time, a time-taking library for Python")
-    (description "Take The Time, a time-taking library for Python.")
-    (license license:expat)))
-
 (define-public python-ckcc-protocol
   (package
     (name "python-ckcc-protocol")
