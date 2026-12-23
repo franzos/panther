@@ -86,32 +86,6 @@
 with data consistency.")
     (license license:expat)))
 
-(define-public go-github-com-sj14-astral
-  (package
-    (name "go-github-com-sj14-astral")
-    (version "0.2.1")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/sj14/astral")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1m4qirl3mrdpm1dw9lgfj6p7jsyy60kyhhzfkikxbf471wk5apba"))))
-    (build-system go-build-system)
-    (arguments
-     (list #:import-path "github.com/sj14/astral/pkg/astral"
-           #:unpack-path "github.com/sj14/astral"))
-    (propagated-inputs
-     (list go-github-com-stretchr-testify
-           go-github-com-logrusorgru-aurora-v3))
-    (home-page "https://github.com/sj14/astral")
-    (synopsis "Astronomical calculations for sun and moon positions")
-    (description
-     "This package provides calculations for the position of the sun and moon.")
-    (license license:asl2.0)))
-
 (define-public go-golang-zx2c4-com-wireguard-wgctrl
   (package
     (name "go-golang-zx2c4-com-wireguard-wgctrl")
