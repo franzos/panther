@@ -155,7 +155,16 @@ is flexible, efficient and uses a modular implementation.")
     (synopsis "Binary firmware for Broadcom/Cypress 802.11 wireless cards")
     (description "This package contains the binary firmware for wireless
 network cards supported by the brcmsmac or brcmfmac driver.")
-    (license license:expat)))
+    (license
+     (list
+      (nonfree
+       (string-append
+        "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
+        "/linux-firmware.git/plain/LICENCE.broadcom_bcm43xx?h=20210818"))
+      (nonfree
+       (string-append
+        "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
+        "/linux-firmware.git/plain/LICENCE.cypress?h=20210818"))))))
 
 ;; https://issues.guix.gnu.org/49649
 (define-public wireless-regdb-signed
