@@ -12,6 +12,7 @@
   #:use-module (guix build-system cmake)
   #:use-module ((guix build-system python) #:hide (pypi-uri))
   #:use-module (guix build-system pyproject)
+  #:use-module (nonguix licenses)
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages python-web)
@@ -267,7 +268,10 @@ use in your code.")
     (synopsis "Python library for Coldcard")
     (description "Python library and command line tool for
 communicating with your Coldcard over USB")
-    (license license:expat)))
+    (license (nonfree
+              (string-append "https://github.com/Coldcard/ckcc-protocol/blob/v"
+                             version "/COPYING-CC")
+              "MIT with the Commons Clause, which forbids selling."))))
 
 (define-public px-python-shared
   (package
