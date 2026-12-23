@@ -56,7 +56,7 @@
    (default 15630))
   (bind-ip
    bichon-configuration-bind-ip
-   (default #f))
+   (default "127.0.0.1"))
   (public-url
    bichon-configuration-public-url
    (default #f))

@@ -320,7 +320,7 @@ sudo chmod 600 /etc/bichon/encrypt-password
 | `root-dir` | `"/var/lib/bichon"` | Data directory (`BICHON_ROOT_DIR`) |
 | `encrypt-password-file` | (required) | Path to a file holding the credential-encryption password (`BICHON_ENCRYPT_PASSWORD_FILE`) |
 | `http-port` | `15630` | HTTP / web interface port (`BICHON_HTTP_PORT`) |
-| `bind-ip` | unset → `0.0.0.0` | Listen address; bichon binds all interfaces when unset (`BICHON_BIND_IP`) |
+| `bind-ip` | `"127.0.0.1"` | Listen address (`BICHON_BIND_IP`); `"0.0.0.0"` exposes it on your network, so change the default login first |
 | `public-url` | unset | Public URL used in generated links (`BICHON_PUBLIC_URL`) |
 | `base-url` | unset | Base path when behind a reverse proxy (`BICHON_BASE_URL`) |
 | `log-level` | `"info"` | `trace` / `debug` / `info` / `warn` / `error` (`BICHON_LOG_LEVEL`) |
