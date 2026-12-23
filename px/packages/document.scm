@@ -39,27 +39,6 @@
   #:use-module (gnu packages textutils)
   #:use-module (px packages rust-crates))
 
-(define-public poppler-next
-  (package
-    (inherit poppler)
-    (name "poppler")
-    (version "25.07.0")
-    (source (origin
-              (method url-fetch)
-              (uri (string-append "https://poppler.freedesktop.org/poppler-"
-                                  version ".tar.xz"))
-              (sha256
-               (base32
-                "1bhpv133vh69wrscms71qjbfwwfr3xjfqg6mg8vvxzmxdl3aj165"))))
-    (arguments
-     (substitute-keyword-arguments (package-arguments poppler)
-       ((#:configure-flags flags)
-        #~(cons* "-DENABLE_GPGME=OFF"
-                 "-DENABLE_QT5=OFF"
-                 "-DENABLE_QT6=OFF"
-                 "-DENABLE_LIBCURL=OFF"
-                 #$flags))))))
-
 (define-public featherpad
   (package
     (name "featherpad")
