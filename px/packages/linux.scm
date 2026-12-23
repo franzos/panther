@@ -150,11 +150,11 @@ network cards supported by the brcmsmac or brcmfmac driver.")
 cfg80211 subsystem, including the upstream cryptographic signature required
 by modern kernels (4.15+) to load the regulatory database.")))
 
-(define-public bluez-firmware
+(define-public bluez-firmware-rpi
   (let ((commit "31ad68831357d2019624004f1f0846475671088f")
         (revision "1"))
     (package
-      (name "bluez-firmware")
+      (name "bluez-firmware-rpi")
       (version (git-version "0.0.0" revision commit))
       (source
        (origin
@@ -170,8 +170,10 @@ by modern kernels (4.15+) to load the regulatory database.")))
        '(#:install-plan '(("broadcom/BCM4345C0.hcd"
                            "lib/firmware/brcm/BCM4345C0.hcd"))))
       (home-page "https://github.com/RPi-Distro/bluez-firmware")
-      (synopsis "Bluetooth firmware")
-      (description "BlueZ - Bluetooth protocol stack for Linux")
+      (synopsis "Bluetooth firmware for the Raspberry Pi")
+      (description
+       "This package provides the Bluetooth firmware for the Cypress CYW43455
+chip in the Raspberry Pi 3B+, 4 and similar boards.")
       (license
        (nonfree
         (string-append
