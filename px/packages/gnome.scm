@@ -23,6 +23,7 @@
   (hidden-package
    (package
      (inherit gnome-session-shepherd)
+     (name "gnome-session-shepherd-greeter-mode")
      (source
       (origin
         (inherit (package-source gnome-session-shepherd))
@@ -46,11 +47,14 @@
                      "/share${XDG_DATA_DIRS:+:}$XDG_DATA_DIRS\"\n"
                      all))))))))))))
 
+;; Its own name, because GNOME's package set puts the stock gdm in the same profile.
 (define gdm/greeter-mode
   (hidden-package
-   ((package-input-rewriting
-     `((,gnome-session-shepherd . ,gnome-session-shepherd/greeter-mode)))
-    gdm)))
+   (package
+     (inherit ((package-input-rewriting
+                `((,gnome-session-shepherd . ,gnome-session-shepherd/greeter-mode)))
+               gdm))
+     (name "gdm-greeter-mode"))))
 
 (define-public libmks
   (package
