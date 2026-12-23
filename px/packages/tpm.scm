@@ -54,31 +54,21 @@
   #:use-module (gnu packages xml))
 
 (define-public tpm2-tss-3-openssl-1.1
-  (package
-    (name "tpm2-tss")
-    (version "3.0.3")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://github.com/tpm2-software/tpm2-tss"
-                           "/releases/download/"
-                           version
-                           "/tpm2-tss-"
-                           version
-                           ".tar.gz"))
-       (sha256
-        (base32 "05xynpwq851fp8f5fy7ac0blvz8mr5m5cbqj3gslgbwv63kjnfbq"))))
-    (build-system gnu-build-system)
-    (native-inputs (list pkg-config))
-    (inputs (list curl json-c openssl-1.1))
-    (home-page "https://tpm2-software.github.io/")
-    (synopsis "OSS Implementation of the TCG TPM2 Software Stack (TSS2)")
-    (description
-     "This package provides the @acronym{TCG, Trusted Computing Group}
-@acronym{TSS2, TPM2 Software Stack}.  The stack contains libtss2-fapi,
-libtss2-esys, libtss2-sys, libtss2-mu, libtss2-tcti-device, libtss2-tcti-swtpm
-and libtss2-tcti-mssim.")
-    (license license:bsd-2)))
+  (let ((base (@ (gnu packages hardware) tpm2-tss)))
+    (package
+      (inherit base)
+      (version "3.0.3")
+      (source
+       (origin
+         (method url-fetch)
+         (uri (string-append "https://github.com/tpm2-software/tpm2-tss"
+                             "/releases/download/" version "/tpm2-tss-" version
+                             ".tar.gz"))
+         (sha256
+          (base32 "05xynpwq851fp8f5fy7ac0blvz8mr5m5cbqj3gslgbwv63kjnfbq"))))
+      (inputs
+       (modify-inputs (package-inputs base)
+         (replace "openssl" openssl-1.1))))))
 
 (define-public tpm2-tss
   (package
