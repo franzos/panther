@@ -186,26 +186,6 @@ use in your code.")
     (description "todo.")
     (license license:expat)))
 
-(define-public python-persist-queue
-  (package
-    (name "python-persist-queue")
-    (version "0.4.2")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "persist-queue" version))
-       (sha256
-        (base32 "0xhvj26jkc4fk0yjzn47is6wh8figyp5cralj8d56r4bidn78wp2"))))
-    (build-system python-build-system)
-    (arguments
-     `(#:tests? #f))
-    (native-inputs (list python-setuptools))
-    (home-page "https://github.com/peter-wangxu/persist-queue")
-    (synopsis "A thread-safe disk based persistent queue in Python.")
-    (description
-     "persist-queue implements a file-based queue and a serial of sqlite3-based queues")
-    (license license:bsd-2)))
-
 (define-public python-supervisor
   (package
     (name "python-supervisor")
