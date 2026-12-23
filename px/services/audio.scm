@@ -8,7 +8,7 @@
   #:use-module (gnu services shepherd)
   #:use-module (gnu system shadow)
   #:use-module (gnu packages admin)
-  #:use-module (px packages audio)  ; for rtkit package
+  #:use-module ((gnu packages freedesktop) #:select (rtkit))
   #:export (rtkit-daemon-service-type))
 
 ;;;
