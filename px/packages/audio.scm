@@ -53,7 +53,7 @@
     (description
      "Audio presets for EasyEffects optimized for Framework 13 and Framework 16
 laptops.  These presets improve speaker output quality on Framework hardware.")
-    (license license:bsd-3)))
+    (license license:gpl2)))
 
 (define-public deepfilternet-ladspa
   (package
