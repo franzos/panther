@@ -210,7 +210,7 @@
     (synopsis "Paper icon theme")
     (home-page "https://snwh.org")
     (description "Paper is an open source FreeDesktop icon project")
-    (license license:expat)))
+    (license (list license:cc-by-sa4.0 license:lgpl3))))
 
 
 (define-public font-openmoji
