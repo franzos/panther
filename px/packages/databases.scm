@@ -7,41 +7,30 @@
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages gtk)
-  #:use-module (gnu packages pkg-config)
-  #:use-module (gnu packages sqlite)
   #:use-module (gnu packages xorg)
   #:use-module (guix download)
+  #:use-module (guix git-download)
   #:use-module (guix gexp)
   #:use-module (guix packages)
-  #:use-module (guix build-system cmake)
   #:use-module (ice-9 match)
   #:use-module (nonguix build-system binary)
   #:use-module ((guix licenses)
                 #:prefix license:))
 
 (define-public sqlitecpp
-  (package
-    (name "sqlitecpp")
-    (version "3.4.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://github.com/SRombauts/SQLiteCpp/archive/"
-                           version ".tar.gz"))
-       (sha256
-        (base32 "01fwsrz0fldlaq1700xqy843322pnjq7rynrsrmqa8d8q25ss44r"))))
-    (build-system cmake-build-system)
-    (arguments
-     `(#:tests? #f))
-    (native-inputs `(("pkg-config" ,pkg-config)
-                     ("sqlite" ,sqlite)))
-    (home-page "https://github.com/SRombauts/SQLiteCpp")
-    (synopsis
-     "SQLiteC++ (SQLiteCpp) is a smart and easy to use C++ SQLite3 wrapper.")
-    (description
-     "SQLiteC++ offers an encapsulation around the native C APIs of
-     SQLite, with a few intuitive and well documented C++ classes.")
-    (license license:expat)))
+  (let ((base (@ (gnu packages databases) sqlitecpp)))
+    (package
+      (inherit base)
+      (version "3.4.0")
+      (source
+       (origin
+         (inherit (package-source base))
+         (uri (git-reference
+               (url "https://github.com/SRombauts/SQLiteCpp")
+               (commit version)))
+         (file-name (git-file-name "sqlitecpp" version))
+         (sha256
+          (base32 "0hk9hapcsb6dmg59a2qv1h2n035qh65iwv5aa75h5sgydj3yyrcn")))))))
 
 (define-public dbeaver
   (package
