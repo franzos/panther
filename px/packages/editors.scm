@@ -441,7 +441,7 @@ building and debugging modern web and cloud applications.")
 developer productivity through artificial intelligence integration.  It
 features an AI agent capable of converting ideas into functional code,
 predictive code completion, and integrations with development workflows.")
-    (license license:expat)))
+    (license (undistributable "https://cursor.com/terms-of-service"))))
 
 ;; Known issues: https://wiki.nixos.org/wiki/Zed
 (define-public zed
