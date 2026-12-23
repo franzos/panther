@@ -23,7 +23,7 @@
        (sha256
         (base32 "0gl750kpsq4ch0a246hcbdvawzwb0ln7d9lify29laldsw3ykf8s"))))
     (build-system trivial-build-system)
-    (supported-systems '("x86_64-linux" "i686-linux")) ;; As long as we download binaries
+    (supported-systems '("x86_64-linux")) ;; As long as we download binaries
     (arguments
      `(#:modules ((guix build utils))
        #:builder (begin
