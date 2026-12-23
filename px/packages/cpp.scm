@@ -20,11 +20,10 @@
   #:use-module (gnu packages compression) ;; xz
   #:use-module (gnu packages web) ;; rapidjson, websocketpp, gumbo-parser
   #:use-module (gnu packages tls) ;; openssl
-  #:use-module (px packages networking) ;; libnice-0.1.23
   #:use-module (gnu packages curl)
   #:use-module (gnu packages gtk) ;; gtkmm, cairo, pango
   #:use-module (gnu packages gnome) ;; libadwaita
-  #:use-module (px packages gstreamer) ;; gst-plugins-good-qmlgl, gst-plugins-bad-with-webrtc
+  #:use-module (px packages gstreamer) ;; gst-plugins-good-qmlgl
   #:use-module (gnu packages check) ;; googletest
   #:use-module (guix git-download)
   #:use-module (px packages monitoring) ;; sentry
@@ -55,9 +54,9 @@
                   gstreamer
                   gst-plugins-base
                   gst-plugins-good
-                  gst-plugins-bad-with-webrtc
+                  gst-plugins-bad
                   gst-plugins-good-qt
-                  libnice-0.1.23
+                  libnice
                   cli11
                   xz))
     (native-inputs (list pkg-config))
@@ -84,9 +83,9 @@
                   gstreamer
                   gst-plugins-base
                   gst-plugins-good
-                  gst-plugins-bad-with-webrtc
+                  gst-plugins-bad
                   gst-plugins-good-qmlgl
-                  libnice-0.1.23
+                  libnice
                   cli11
                   xz))))
 
@@ -162,16 +161,16 @@ install(TARGETS webrtc-cpp-demo
                   qtshadertools
                   qtwebsockets
                   qtsvg
-                  libnice-0.1.23
+                  libnice
                   cli11
                   sentry-native
                   xz))
     ;; gst-plugins-rs:net provides rtpgccbwe for congestion control.
-    (propagated-inputs (list libnice-0.1.23
+    (propagated-inputs (list libnice
                              gstreamer
                              gst-plugins-base
                              gst-plugins-good
-                             gst-plugins-bad-with-webrtc
+                             gst-plugins-bad
                              gst-plugins-good-qt
                              `(,gst-plugins-rs "net")))
     (native-inputs (list pkg-config))
@@ -195,15 +194,15 @@ install(TARGETS webrtc-cpp-demo
                   qtmultimedia-5
                   qtwebsockets-5
                   qtsvg-5
-                  libnice-0.1.23
+                  libnice
                   cli11
                   sentry-native
                   xz))
-    (propagated-inputs (list libnice-0.1.23
+    (propagated-inputs (list libnice
                              gstreamer
                              gst-plugins-base
                              gst-plugins-good
-                             gst-plugins-bad-with-webrtc
+                             gst-plugins-bad
                              gst-plugins-good-qmlgl
                              `(,gst-plugins-rs "net")))))
 
