@@ -147,8 +147,7 @@
          (system? #t))))
 
 (define (usbguard-activation config)
-  (let ((rule-file (usbguard-configuration-rule-file config))
-        (rule-folder (usbguard-configuration-rule-folder config))
+  (let ((rule-folder (usbguard-configuration-rule-folder config))
         (audit-file (usbguard-configuration-audit-file-path config)))
     #~(begin
         (use-modules (guix build utils))
@@ -162,20 +161,26 @@
         (chmod #$rule-folder #o700)
         (mkdir-p "/etc/usbguard/IPCAccessControl.d")
         (chmod "/etc/usbguard/IPCAccessControl.d" #o700)
-        ;; Seed an empty rules file if none exists.  With ImplicitPolicyTarget
-        ;; set to 'block (the default), an empty file means "block everything
-        ;; that isn't explicitly allowed" — the safe starting state.
-        (unless (file-exists? #$rule-file)
-          (call-with-output-file #$rule-file
-            (lambda (port)
-              (display "# USBGuard rules.  Managed by usbguard-daemon.\n"
-                       port)))
-          (chmod #$rule-file #o600))
         ;; Audit log directory.
         (mkdir-p (dirname #$audit-file)))))
 
+(define (usbguard-generate-rules config)
+  "Return a program that writes rules allowing the devices plugged in now."
+  (let ((pkg (usbguard-configuration-package config))
+        (rule-file (usbguard-configuration-rule-file config)))
+    (program-file "usbguard-generate-rules"
+      #~(let ((new (string-append #$rule-file ".new")))
+          (umask #o077)
+          (unless (zero? (with-output-to-file new
+                           (lambda ()
+                             (system* #$(file-append pkg "/bin/usbguard")
+                                      "generate-policy"))))
+            (exit 1))
+          (rename-file new #$rule-file)))))
+
 (define (usbguard-shepherd-service config)
   (let ((pkg (usbguard-configuration-package config))
+        (rule-file (usbguard-configuration-rule-file config))
         (conf (usbguard-config-file config))
         (log-file (usbguard-configuration-log-file config))
         (auto-start? (usbguard-configuration-auto-start? config)))
@@ -198,13 +203,22 @@
       ;; glibc and kills the daemon with SIGSYS during IPC socket setup,
       ;; leaving clients with "Connection refused".  -C (capability drop)
       ;; still applies, which is the more important hardening.
-      (start #~(make-forkexec-constructor
-                (list #$(file-append pkg "/sbin/usbguard-daemon")
-                      "-k"          ;log to console (captured by shepherd)
-                      "-C"          ;drop capabilities after startup
-                      "-P"          ;skip perm check (store file is 0444)
-                      "-c" #$conf)
-                #:log-file #$log-file))
+      (start #~(let ((daemon
+                      (make-forkexec-constructor
+                       (list #$(file-append pkg "/sbin/usbguard-daemon")
+                             "-k"   ;log to console (captured by shepherd)
+                             "-C"   ;drop capabilities after startup
+                             "-P"   ;skip perm check (store file is 0444)
+                             "-c" #$conf)
+                       #:log-file #$log-file)))
+                 (lambda args
+                   ;; Without rules, the block policy would cut off the
+                   ;; keyboard on the first start.
+                   (and (or (file-exists? #$rule-file)
+                            (zero? (spawn-command
+                                    (list #$(usbguard-generate-rules config))
+                                    #:log-file #$log-file)))
+                        (apply daemon args)))))
       (stop #~(make-kill-destructor))
       (actions (list (shepherd-configuration-action conf)))))))
 

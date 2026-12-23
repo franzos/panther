@@ -873,16 +873,16 @@ Runs `usbguard-daemon` to enforce a USB device authorization policy — a whitel
 
 Add yourself to the `usbguard` group (created by the service) to use the CLI without sudo.
 
-**Before first start:**
+**First start:**
 
-With `implicit-policy-target` set to `'block` (the default), the daemon will block everything that isn't explicitly allowed — including devices already plugged in when it starts. Generate an initial policy from your currently-connected devices so you don't lock yourself out of your own keyboard:
+If there's no `/etc/usbguard/rules.conf` yet, the service generates one that allows the devices plugged in at that moment, so the default block policy doesn't lock you out of your own keyboard. Have only devices you trust plugged in, then review the file and trim anything you don't want whitelisted. An existing file is never changed.
+
+To generate it again:
 
 ```bash
 sudo sh -c 'usbguard generate-policy > /etc/usbguard/rules.conf'
 sudo herd restart usbguard
 ```
-
-Run this once, with only the devices you trust plugged in. Review `/etc/usbguard/rules.conf` afterwards and trim anything you don't want whitelisted.
 
 **Managing rules without reconfiguring:**
 
