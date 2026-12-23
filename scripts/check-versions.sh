@@ -512,7 +512,6 @@ pypi_release "ckcc-protocol" "python-ckcc-protocol"
 gitlab_release "250833" "gitlab-runner"
 gitlab_release "20101" "papers" "gitlab.gnome.org"
 gitlab_release "25974" "libmks" "gitlab.gnome.org"
-gitlab_release "23104371" "darkman"
 gitlab_release "4484878" "apparmor"
 gitlab_release "pipewire%2Frtkit" "rtkit" "gitlab.freedesktop.org"
 check "google-cloud-cli" gcloud_latest
