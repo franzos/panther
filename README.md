@@ -1285,7 +1285,7 @@ Everything is off by default, so `(sandboxed curl)` has no network and sees no f
 | `camera?` | `#f` | Bind the `/dev/video*` devices present at launch, and the `/sys` entries that describe them |
 | `user-namespaces?` | `#f` | Let the program create user namespaces. Chromium and Electron need this for their own renderer sandbox |
 | `ssh-agent?` | `#f` | Bind the `$SSH_AUTH_SOCK` socket, if there is one. The program can use the agent's keys, not read them |
-| `file-arguments?` | `#f` | Bind files named on the command line (paths or `file://` URIs) read-only |
+| `file-arguments?` | `#f` | Bind files named on the command line (paths or `file://` URIs) read-only. Directories are skipped |
 | `working-directory?` | `#f` | Bind the directory the program was started in, writable, and start there. Skipped, with a warning, when that is `$HOME` or a directory above it |
 | `dbus-rules` | `'()` | `xdg-dbus-proxy` filter options. `%portal-settings-dbus-rules` allows the portal's settings interface and nothing else; `%portal-open-dbus-rules` opens files the program can read in your default app, or shows them in the file manager; `%portal-screencast-dbus-rules` allows screen and window capture, which the portal confirms with the user |
 
@@ -1303,7 +1303,8 @@ The same data (original package, its output and the policy) is on the package as
 - The kernel has to allow unprivileged user namespaces.
 - The whole store is readable, not just the program's closure, and there's no seccomp filter.
 - `anytype-sandboxed`, `appflowy-sandboxed`, `bitwarden-desktop-sandboxed`, `bruno-sandboxed`, `dbeaver-sandboxed`, `fractal-sandboxed`, `fragments-sandboxed`, `gajim-sandboxed`, `github-desktop-sandboxed`, `gitkraken-sandboxed`, `google-chrome-stable-sandboxed`, `komikku-sandboxed`, `nheko-sandboxed`, `slack-desktop-sandboxed`, `spotifast-sandboxed`, `tuba-sandboxed`, `ungoogled-chromium-sandboxed`: keep their logins in the keyring (`org.freedesktop.secrets`). The keyring doesn't tell programs apart, so each of these can read every unlocked entry in it, not only its own.
-- On an X11 session the sandbox still covers files and network, but not the display: any X11 client can read the keyboard, the screen and the clipboard of every other one, and send them input. Wayland sessions don't have this problem.
+- On an X11 session the sandbox still covers files and network, but not the display: any X11 client can read the keyboard, the screen and the clipboard of every other one, and send them input.
+- On a Wayland session it depends on the compositor. niri offers screen capture, clipboard access, and a virtual keyboard and pointer to every client that connects, sandboxed or not, so a program with `wayland?` can use them.
 - An AppArmor profile that attaches to the original program by store path also confines it in the sandbox, and needs `flags=(attach_disconnected)` there; without it, the program can't reach its sockets.
 - `zoom-sandboxed`, `vlc-sandboxed`, `kodi-sandboxed`, `blender-sandboxed`, `bitwig-studio-sandboxed`, `autofirma-sandboxed`, `hexchat-sandboxed`, `pidgin-sandboxed`: X11 only, because these builds have no working Wayland backend. A Wayland session needs Xwayland for them, and the X11 limit above applies.
 - `zoom-sandboxed`, `kdenlive-sandboxed`: `~/.config/zoomus.conf` and `~/.config/kdenliverc` are bound read-only, so settings changed in the sandbox are gone when the program exits. Change them with the original.

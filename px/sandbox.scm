@@ -174,12 +174,26 @@ ctl.!default { type pulse }~%"
                      (let ((file (if (string-prefix? "file://" argument)
                                      (uri-decode (string-drop argument 7))
                                      argument)))
-                       (if (file-exists? file)
+                       ;; A directory would expose everything below it, $HOME
+                       ;; included.
+                       (if (and=> (stat file #f)
+                                  (lambda (st)
+                                    (eq? 'regular (stat:type st))))
                            (let ((path (string-append
                                         (canonicalize-path (dirname file))
                                         "/" (basename file))))
                              (list "--ro-bind" path path))
                            '()))))
+                  ;; Nothing lands in a file the program could have replaced
+                  ;; with a symlink.
+                  (bind-data
+                   (lambda (data path)
+                     (let ((data-pipe (pipe)))
+                       (display data (cdr data-pipe))
+                       (close-port (cdr data-pipe))
+                       (list "--ro-bind-data"
+                             (number->string (port->fdes (car data-pipe)))
+                             path))))
                   (session-bus
                    (lambda (rules)
                      (let ((socket (format #f "~a/sandbox-bus-~a"
@@ -234,38 +248,35 @@ the home directory~%" directory)
              (for-each (compose mkdir-p absolute) '#$writable-paths)
              (mkdir-p app-runtime)
              (chmod app-runtime #o700)
-             ;; Only the user's own entries; some programs find $HOME with
-             ;; getpwuid.
-             (let ((user (getpwuid (getuid)))
-                   (group (getgrgid (getgid))))
-               (call-with-output-file (string-append app-runtime "/passwd")
-                 (lambda (port)
-                   (format port "~a:x:~a:~a::~a:/bin/sh~%"
-                           (passwd:name user) (getuid) (getgid) home)))
-               (call-with-output-file (string-append app-runtime "/group")
-                 (lambda (port)
-                   (format port "~a:x:~a:~%" (group:name group) (getgid)))))
-             (apply execl #$(file-append bubblewrap "/bin/bwrap") "bwrap"
+             ;; bwrap stays around as PID 1 of the sandbox, where the program
+             ;; can read its environment.
+             (apply execle #$(file-append bubblewrap "/bin/bwrap") '() "bwrap"
                     (append
                      '#$(if user-namespaces?
                             '()
                             '("--disable-userns"))
                      (if new-session? '("--new-session") '())
-                     '("--unshare-all" "--unshare-user" "--clearenv"
+                     '("--unshare-all" "--unshare-user"
                        "--ro-bind" "/gnu/store" "/gnu/store"
                        "--proc" "/proc" "--dev" "/dev" "--tmpfs" "/tmp"
                        "--ro-bind-try" "/etc/localtime" "/etc/localtime")
                      (list "--dir" home
                            "--perms" "0700" "--dir" runtime
                            "--bind" app-runtime app-runtime
-                           "--ro-bind" (string-append app-runtime "/passwd")
-                           "/etc/passwd"
-                           "--ro-bind" (string-append app-runtime "/group")
-                           "/etc/group"
                            "--setenv" "TMPDIR" app-runtime
                            ;; dconf is out of reach; failed writes crash some
                            ;; programs.
                            "--setenv" "GSETTINGS_BACKEND" "memory")
+                     ;; Only the user's own entries; some programs find $HOME
+                     ;; with getpwuid.
+                     (bind-data (format #f "~a:x:~a:~a::~a:/bin/sh~%"
+                                        (passwd:name (getpwuid (getuid)))
+                                        (getuid) (getgid) home)
+                                "/etc/passwd")
+                     (bind-data (format #f "~a:x:~a:~%"
+                                        (group:name (getgrgid (getgid)))
+                                        (getgid))
+                                "/etc/group")
                      (append-map (lambda (variable)
                                    (let ((value (getenv variable)))
                                      (if value
