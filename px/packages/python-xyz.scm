@@ -33,7 +33,6 @@
   #:use-module (gnu packages check)
   #:use-module (gnu packages web)
   #:use-module (gnu packages security-token)
-  #:use-module (gnu packages serialization)
   #:use-module (gnu packages swig)
   #:use-module (gnu packages file-systems)
   #:use-module (gnu packages fontutils)
@@ -300,41 +299,6 @@ communicating with your Coldcard over USB")
     (home-page #f)
     (synopsis "HTMX Integration for Litesstar")
     (description "HTMX Integration for Litesstar.")
-    (license license:expat)))
-
-(define-public python-litestar
-  (package
-    (name "python-litestar")
-    (version "2.15.2")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "litestar" version))
-       (sha256
-        (base32 "0dssvxyqrnnphh2as393fx9ilpr90jzkqw5i43s0kgqjwkkj0cyy"))))
-    (build-system pyproject-build-system)
-    (arguments
-      (list #:tests? #f))
-    (propagated-inputs (list python-anyio
-                             python-click
-                             python-httpx
-                             python-importlib-metadata
-                             python-importlib-resources
-                             python-litestar-htmx
-                             python-msgspec
-                             python-multidict
-                             python-multipart
-                             python-polyfactory
-                             python-pyyaml
-                             python-rich
-                             python-rich-click
-                             python-typing-extensions))
-    (native-inputs (list python-hatchling))
-    (home-page #f)
-    (synopsis
-     "Litestar - A production-ready, highly performant, extensible ASGI API Framework")
-    (description
-     "Litestar - A production-ready, highly performant, extensible ASGI API Framework.")
     (license license:expat)))
 
 (define-public fw-fanctrl
