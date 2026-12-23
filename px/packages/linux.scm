@@ -237,7 +237,11 @@ by modern kernels (4.15+) to load the regulatory database.")))
       (home-page "https://github.com/RPi-Distro/bluez-firmware")
       (synopsis "Bluetooth firmware")
       (description "BlueZ - Bluetooth protocol stack for Linux")
-      (license license:expat))))
+      (license
+       (nonfree
+        (string-append
+         "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
+         "/linux-firmware.git/plain/LICENCE.cypress?h=20220509"))))))
 
 (define (config->string options)
   (string-join (map (match-lambda
