@@ -202,7 +202,7 @@ group.  When unset the socket is world-accessible.")
    "The directory where mullvad-daemon will write cache data.")
   (datadir
    (string "/var/lib/mullvad-vpn")
-   "The directory where mullvad-daemon will write state.")
+   "Created for compatibility; mullvad-daemon has no setting for it.")
   (logdir
    (string "/var/log/mullvad-vpn")
    "The directory where mullvad-daemon will write logs."))
@@ -278,10 +278,17 @@ group.  When unset the socket is world-accessible.")
          (command (file-append package "/bin/mullvad-daemon"))
          (socket-group (mullvad-daemon-socket-group config))
          (environment
-          (if socket-group
-              (list (string-append "MULLVAD_MANAGEMENT_SOCKET_GROUP="
-                                   socket-group))
-              '())))
+          (append
+           (list (string-append "MULLVAD_SETTINGS_DIR="
+                                (mullvad-daemon-configuration-configdir config))
+                 (string-append "MULLVAD_CACHE_DIR="
+                                (mullvad-daemon-configuration-cachedir config))
+                 (string-append "MULLVAD_LOG_DIR="
+                                (mullvad-daemon-configuration-logdir config)))
+           (if socket-group
+               (list (string-append "MULLVAD_MANAGEMENT_SOCKET_GROUP="
+                                    socket-group))
+               '()))))
     (list
      (shepherd-service (provision '(mullvad-early-boot-blocking))
                        (respawn? #f)
