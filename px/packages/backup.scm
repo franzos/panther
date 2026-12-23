@@ -8,6 +8,7 @@
   #:use-module (guix packages)
   #:use-module (guix build-system gnu)
   #:use-module (guix utils)
+  #:use-module (nonguix licenses)
   #:use-module (gnu packages)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages tls)
@@ -48,5 +49,7 @@
      "Tarsnap is a secure, efficient online backup service: \"Online backups for
  the truly paranoid\".")
     (description #f)
-    ;; See COPYING
-    (license #f)))
+    (license (undistributable
+              (string-append "https://github.com/Tarsnap/tarsnap/blob/"
+                             version "/COPYING")
+              "Modified versions, such as this one, may not be redistributed."))))
