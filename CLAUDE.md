@@ -5,7 +5,7 @@
 Build packages in this repo:
 
 ```bash
-guix build -L . -L ../guix binsider
+guix build -L . binsider
 ```
 
 ---
@@ -741,7 +741,6 @@ guix import pypi PACKAGE > file.scm
 
 # Build package
 guix build -L . PACKAGE
-guix build -L . -L ../guix PACKAGE
 
 # Install locally
 guix package -L . -i PACKAGE
