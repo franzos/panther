@@ -732,7 +732,7 @@ follow management, and backfeeding of replies from Fediverse users to your
 static site.")
     (license license:agpl3+)))
 
-(define %mullvad-vpn-desktop-version "2026.5")
+(define %mullvad-vpn-desktop-version "2026.6")
 
 (define (mullvad-vpn-desktop-origin-url system)
   (string-append "https://github.com/mullvad/mullvadvpn-app/releases/"
@@ -749,8 +749,8 @@ static site.")
 (define-public mullvad-vpn-desktop
   (define-values (url hash)
     (mullvad-vpn-desktop-origin-values
-     #:amd64-hash "1az751s2wmalff8axc019xf2k70yp4mz18lc1vsrg1aqa82d0sxa"
-     #:aarch64-hash "0h4r6zrfc2sw2cka85678yawjp8gnkk5i0dz8mz07lgc0gr7ha76"))
+     #:amd64-hash "0k8p12zpx36f5iwnkisml7q6d5mlkm8ql2wdr41yr17jr2vlrm1g"
+     #:aarch64-hash "0x1cy3gcgc75fz0v0kv6gcid4asjmx4v51cg1brkd2d0f9i6k8g6"))
   (package
     (name "mullvad-vpn-desktop")
     (version %mullvad-vpn-desktop-version)
