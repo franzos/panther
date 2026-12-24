@@ -107,20 +107,22 @@ software that targets AMD FPGAs and NPUs.")
 ;; XRT userspace libraries (Apache-2.0).  Builds the open-source runtime
 ;; components: libxrt_coreutil.so, libxrt_core.so, libxrt++.so, xclbinutil,
 ;; etc.  The proprietary NPU driver (libxrt_driver_xdna.so) is NOT included.
+;; Keep the version in step with xrt-plugin-amdxdna: the plugin uses XRT
+;; internals and only loads into the XRT its release pins as a submodule.
 (define-public xrt
   (package
     (name "xrt")
-    (version "2.23.244")
+    (version "2.21.75")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/Xilinx/XRT")
-             (commit (string-append "202610." version))
+             (commit version)
              (recursive? #t)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1bk5ks557akj5s3fc0q4kddbps3xfh2s6w5aqd5lmnssz72fv4y4"))))
+        (base32 "0wfq936gb3n2vy2nyzygkyd402kwh8kyzc27pmhyj8bf2r4y5s5j"))))
     (build-system cmake-build-system)
     (arguments
      (list

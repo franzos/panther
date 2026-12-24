@@ -426,6 +426,7 @@ gh_release "franzos/vatic" "vatic"
 gh_release "franzos/vpnmux" "vpnmux"
 gh_release "FastFlowLM/FastFlowLM" "fastflowlm"
 gh_release "importantimport/hatsu" "hatsu"
+# xrt has to be the release this one pins as a submodule.
 gh_release_semver "amd/xdna-driver" "xrt-plugin-amdxdna"
 gh_release "Jmgr/actiona" "actiona"
 gh_release "Huluti/Curtail" "curtail"
@@ -540,7 +541,6 @@ check_commit "fw-ectool" forge_head "https://git.howett.net/api/v1/repos/DHowett
 # --- Manual Check Required ---
 # These packages don't have a clean API for version lookup
 section "Manual Check Required:"
-manual "xrt"             "https://github.com/Xilinx/XRT/releases"
 manual "metasploit-framework" "https://github.com/rapid7/metasploit-framework/tags (commit-pinned)"
 manual "libguix-polkit"  "https://github.com/franzos/guix-rs/commits/master/polkit (own version number)"
 
