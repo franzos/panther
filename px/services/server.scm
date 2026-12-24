@@ -27,7 +27,11 @@
   (args px-server-launcher-configuration-args
         (default '()))
   (cwd px-server-launcher-configuration-cwd
-       (default #f)))
+       (default #f))
+  ;; #t suits launchers that exit, like 'pm2 start'.  Set it to #f for programs
+  ;; that stay in the foreground, so they get restarted.
+  (one-shot? px-server-launcher-configuration-one-shot?
+             (default #t)))
 
 (define (px-server-launcher->script config)
   (match config
@@ -36,7 +40,8 @@
         group
         executable
         args
-        cwd)
+        cwd
+        one-shot?)
      (plain-file "px-server-launcher"
                  (string-append "#!/bin/sh\n\n"
                                 "export PATH=$HOME/.local/bin:$PATH\n" ;add user installed binaries to PATH
@@ -55,7 +60,8 @@
         group
         executable
         args
-        cwd)
+        cwd
+        one-shot?)
      (let* ((home-dir (if (string=? user "root") "/root"
                           (string-append "/home/" user)))
             (script (px-server-launcher->script config)))
@@ -63,7 +69,7 @@
                                (documentation
                                 "PantherX Server Application Launcher Service")
                                (requirement '(networking user-processes))
-                               (one-shot? #t)
+                               (one-shot? one-shot?)
                                (start #~(make-forkexec-constructor (list (string-append #$bash
                                                                           "/bin/bash")
                                                                          #$script)
