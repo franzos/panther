@@ -239,7 +239,7 @@ privacy. See our website for more information.")
 (define-public xray-core
   (package
     (name "xray-core")
-    (version "26.11.9")
+    (version "26.12.22")
     (source
      (origin
        (method url-fetch)
@@ -248,7 +248,7 @@ privacy. See our website for more information.")
              "/Xray-linux-64.zip"))
        (file-name (string-append "Xray-linux-64-" version ".zip"))
        (sha256
-        (base32 "10jzv6gc3g68pfbcwp86scj1hxvj5jszh6zfn70y4vlnv7hzfldn"))))
+        (base32 "0knksywhqyxkli3p8z11sjzx6r8ymqcf23m0q4bv2l49xvmcbnbh"))))
     (build-system binary-build-system)
     (arguments
      `(#:install-plan '(("xray" "/bin/")
