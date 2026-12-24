@@ -341,7 +341,7 @@ SQLite).")
 (define-public forseti
   (package
     (name "forseti")
-    (version "0.2.45")
+    (version "0.2.50")
     (source
      (origin
        (method url-fetch)
@@ -357,9 +357,9 @@ SQLite).")
         (base32
          (match (or (%current-system) (%current-target-system))
            ("aarch64-linux"
-            "1h9pqjrkva71da1yzxr8h40zsxlg4nw3f4g5z2scmg9wnx8rkg4f")
+            "0xii5kmy2qfd3012gpib5cq0614fkh830p0qr70kk6nwpswvagw7")
            (_
-            "1c66j8zy8833533gl30sqck9k6d5rra6rw37f0yvik1cyhpfaprz"))))))
+            "1f4k5n705ib6x5ldbkly07494pibbh00xh78rjx001xwvvqdyib5"))))))
     (build-system binary-build-system)
     (arguments
      ;; Prebuilt glibc binary: dynamically links libssl/libcrypto (OpenSSL),
