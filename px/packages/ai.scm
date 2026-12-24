@@ -604,7 +604,7 @@ doesn't include the CUDA libraries.")
 (define-public tku
   (package
     (name "tku")
-    (version "0.2.0")
+    (version "0.2.1")
     (source
      (origin
        (method git-fetch)
@@ -613,7 +613,7 @@ doesn't include the CUDA libraries.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "144kwyp6yxzvsibnhnhdsgz6nppwwl8vhl21jzbnly4pmbbfzy81"))))
+        (base32 "1811dq7rv051njdh2ss9g7n4jm3zy1r64dgbjkri15r3l3abcshd"))))
     (build-system cargo-build-system)
     (arguments
      (list
