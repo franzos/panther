@@ -508,7 +508,7 @@ sudo chmod 600 /etc/forseti/*.env
 
 `openssl rand -hex 16` produces 32 hex characters (32 bytes), which satisfies the Kratos cipher length. When `audit-webhook?` is `#f`, the `FORSETI_AUDIT_TOKEN` line is unnecessary.
 
-The files hold one `KEY=value` per line, plus blank lines and `#` comments. Values are taken literally: no quotes, no `export`, no `$` expansion. Restart the daemon after a change.
+The files hold one `KEY=value` per line, plus blank lines and `#` comments. Values are taken literally: no quotes, no `export`, no `$` expansion. They have to be ASCII. Restart the daemon after a change.
 
 **Mail:** Kratos sends verification and recovery mail through the relay in `kratos.env`. Without it, the mails stay in the queue:
 
@@ -573,6 +573,7 @@ backend be_kratos     # Kratos public; admin :4434 stays on loopback, never prox
 |-------|---------|-------------|
 | `base-url` | (required) | Public https origin; the issuer and all UI/redirect URLs derive from it |
 | `manage-postgres?` | `#t` | Provision Postgres plus the kratos/hydra/forseti roles and databases |
+| `postgres-requirement` | `'(postgres)` | Shepherd services the daemons wait for when `manage-postgres?` is `#f`. Use `'()` for a database on another host, and set `DSN` in `kratos.env` and `hydra.env` |
 | `secrets-directory` | `"/etc/forseti"` | Directory holding the per-service env-files |
 | `enable-dynamic-client-registration?` | `#f` | Enable Hydra DCR (`/oauth2/register`) for MCP-style clients |
 | `audit-webhook?` | `#t` | Emit the Kratos audit web_hook to Forseti's internal listener |

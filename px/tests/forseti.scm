@@ -231,12 +231,11 @@
                ((> i 0) (sleep 1) (loop (- i 1)))
                (else #f))))
 
-          ;; Concrete proof that the peer-auth migration path writes to the
-          ;; per-daemon Postgres database: hydra-migrate (no --dev) populated
-          ;; the hydra DB over the unix socket as the `hydra' role. (The
-          ;; kratos-migrate one-shot success + kratos health are asserted
-          ;; separately; under kratos v26 + --dev its Postgres database is not
-          ;; left populated the way hydra's is.)
+          ;; The migrations reach their own database over the unix socket, as the
+          ;; role of the same name.
+          (test-assert "kratos schema present in kratos db"
+            (table-exists? "kratos" "identities"))
+
           (test-assert "hydra schema present in hydra db"
             (table-exists? "hydra" "hydra_client"))
 

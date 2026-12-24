@@ -86,6 +86,7 @@
             forseti-stack-configuration-hydra
             forseti-stack-configuration-forseti
             forseti-stack-configuration-manage-postgres?
+            forseti-stack-configuration-postgres-requirement
             forseti-stack-configuration-postgres-host
             forseti-stack-configuration-secrets-directory
             forseti-stack-configuration-enable-dynamic-client-registration?
@@ -107,12 +108,14 @@
 (define %forseti-public 3000)
 (define %forseti-internal 8081)             ;NEVER expose
 
-;; Values are literal, so a password can hold any character but a newline.
+;; Values are literal.  Shepherd runs without a locale and would garble
+;; anything but ASCII.
 (define (environment-file-entries file)
   "Return a gexp for the list of KEY=VALUE lines in FILE, which may be #f."
   (if file
       #~(let ((lines (call-with-input-file #$file
-                       (@ (ice-9 textual-ports) get-string-all))))
+                       (@ (ice-9 textual-ports) get-string-all)
+                       #:encoding "ISO-8859-1")))
           (let loop ((lines (string-split lines #\newline))
                      (number 1)
                      (entries '()))
@@ -121,6 +124,8 @@
              ((or (string-null? (string-trim-both (car lines)))
                   (string-prefix? "#" (string-trim (car lines))))
               (loop (cdr lines) (+ number 1) entries))
+             ((string-any (lambda (c) (char>? c #\delete)) (car lines))
+              (error (format #f "~a:~a: not ASCII" #$file number)))
              (((@ (ice-9 regex) string-match) "^[A-Za-z_][A-Za-z0-9_]*="
                (car lines))
               (loop (cdr lines) (+ number 1) (cons (car lines) entries)))
@@ -131,24 +136,28 @@
 
 (define* (daemon-constructor command #:key user group log-file
                              environment-file (environment-variables '())
-                             (directory "/"))
+                             (directory "/") (wait? #f))
   "Return a gexp for a Shepherd 'start' procedure that runs COMMAND with
-ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
-  #~(lambda args
-      (apply (make-forkexec-constructor
-              (list #$@command)
-              #:user #$user
-              #:group #$group
-              #:directory #$directory
-              #:log-file #$log-file
-              #:environment-variables
-              (append #$(environment-file-entries environment-file)
-                      (list #$@(map (lambda (pair)
-                                      #~(string-append #$(car pair) "="
-                                                       #$(cdr pair)))
-                                    environment-variables))
-                      (default-environment-variables)))
-             args)))
+ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE.  With
+WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
+  (let ((arguments
+         #~(list (list #$@command)
+                 #:user #$user
+                 #:group #$group
+                 #:directory #$directory
+                 #:log-file #$log-file
+                 #:environment-variables
+                 (append #$(environment-file-entries environment-file)
+                         (list #$@(map (lambda (pair)
+                                         #~(string-append #$(car pair) "="
+                                                          #$(cdr pair)))
+                                       environment-variables))
+                         (default-environment-variables)))))
+    (if wait?
+        #~(lambda _
+            (zero? (apply spawn-command #$arguments)))
+        #~(lambda args
+            (apply (apply make-forkexec-constructor #$arguments) args)))))
 
 ;;
 ;; ORY KRATOS
@@ -297,9 +306,10 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
      user group log-file state-directory requirement auto-migrate? dev?)
     (let* ((kratos (file-append package "/bin/kratos"))
            (migrate-prov '(kratos-migrate))
-           (constructor (lambda (command)
+           (constructor (lambda* (command #:key (wait? #f))
                           (daemon-constructor
                            command
+                           #:wait? wait?
                            #:user user
                            #:group group
                            #:log-file log-file
@@ -312,8 +322,8 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
         (requirement (append requirement '(user-processes)))
         (one-shot? #t)
         (start (constructor (list kratos "migrate" "sql" "-e" "--yes"
-                                  "-c" config-file)))
-        (stop #~(make-kill-destructor)))
+                                  "-c" config-file)
+                            #:wait? #t)))
        (shepherd-service
         (documentation "Run the Ory Kratos identity server.")
         (provision '(kratos))
@@ -363,9 +373,10 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
      user group log-file state-directory requirement auto-migrate? dev?)
     (let* ((hydra (file-append package "/bin/hydra"))
            (migrate-prov '(hydra-migrate))
-           (constructor (lambda (command)
+           (constructor (lambda* (command #:key (wait? #f))
                           (daemon-constructor
                            command
+                           #:wait? wait?
                            #:user user
                            #:group group
                            #:log-file log-file
@@ -378,8 +389,8 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
         (requirement (append requirement '(user-processes)))
         (one-shot? #t)
         (start (constructor (list hydra "migrate" "sql" "-e" "--yes"
-                                  "-c" config-file)))
-        (stop #~(make-kill-destructor)))
+                                  "-c" config-file)
+                            #:wait? #t)))
        (shepherd-service
         (documentation "Run the Ory Hydra OAuth2/OIDC server.")
         (provision '(hydra))
@@ -498,6 +509,10 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
   (manage-postgres?
    forseti-stack-configuration-manage-postgres?
    (default #t))
+  ;; What the daemons wait for when manage-postgres? is #f.
+  (postgres-requirement
+   forseti-stack-configuration-postgres-requirement
+   (default '(postgres)))
   (postgres-host
    forseti-stack-configuration-postgres-host
    (default "localhost"))
@@ -732,7 +747,8 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
 
 (define (forseti-stack-services config)
   (match-record config <forseti-stack-configuration>
-    (base-url kratos hydra forseti manage-postgres? postgres-host
+    (base-url kratos hydra forseti manage-postgres? postgres-requirement
+     postgres-host
      secrets-directory enable-dynamic-client-registration? audit-webhook?
      dev? kratos-log-file hydra-log-file forseti-log-file)
     (let* ((kratos-file (or kratos
@@ -741,6 +757,9 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
                                   base-url
                                   enable-dynamic-client-registration?)))
            (forseti-file (or forseti (forseti-config base-url)))
+           (postgres (if manage-postgres?
+                         '(postgres-roles)
+                         postgres-requirement))
            (envf (lambda (name)
                    (string-append secrets-directory "/" name)))
            ;; Unix-socket peer auth: the daemon runs as the OS user whose name
@@ -786,7 +805,7 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
                   (group "kratos")
                   (log-file kratos-log-file)
                   (dev? dev?)
-                  (requirement '(postgres-roles))))
+                  (requirement postgres)))
         (service ory-hydra-service-type
                  (ory-hydra-configuration
                   (config-file hydra-file)
@@ -796,7 +815,7 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
                   (group "hydra")
                   (log-file hydra-log-file)
                   (dev? dev?)
-                  (requirement '(postgres-roles))))
+                  (requirement postgres)))
         (service forseti-service-type
                  (forseti-configuration
                   (config-file forseti-file)
@@ -804,7 +823,7 @@ ENVIRONMENT-VARIABLES, an alist, and the entries of ENVIRONMENT-FILE."
                   (user "forseti")
                   (group "forseti")
                   (log-file forseti-log-file)
-                  (requirement '(hydra kratos postgres-roles)))))))))
+                  (requirement `(hydra kratos ,@postgres)))))))))
 
 ;; Tiny base64 encoder for embedding the identity schema as a data URL.
 (define (base64-encode str)
