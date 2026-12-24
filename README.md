@@ -1029,7 +1029,7 @@ The `rules` file holds rule groups and rules only. The service generates the `ai
 ```bash
 sudo herd trigger aide        # run a check now
 sudo tail -f /var/log/aide.log
-sudo aide-accept              # adopt the current state as the new baseline
+sudo aide-accept              # show the changes, then ask to make them the new baseline
 sudo git -C /var/lib/aide log # every baseline ever accepted
 ```
 

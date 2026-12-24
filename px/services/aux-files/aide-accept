@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# aide-accept - accept the current filesystem state as the new AIDE baseline.
+# aide-accept - show what changed since the AIDE baseline, then accept the
+# current filesystem state as the new one.
 # Run as root.
 
 set -euo pipefail
@@ -35,9 +36,13 @@ echo "Building new AIDE baseline (this can take a minute)..."
 # from the baseline, which is the whole point of accepting, so it must not
 # trip set -e. Only 8 and above is an error.
 mode=--update
-[[ -f "$DB" ]] || mode=--init
+if [[ ! -f "$DB" ]]; then
+    echo "No current baseline, so there are no changes to show."
+    mode=--init
+fi
+trap 'rm -f "$NEWDB"' EXIT
 set +e
-aide "$mode" --config="$CONF" < /dev/null > /dev/null 2>&1
+aide "$mode" --config="$CONF" < /dev/null 2>&1
 aide_rc=$?
 set -e
 if [[ $aide_rc -ge 8 ]]; then
@@ -47,6 +52,14 @@ fi
 
 if [[ ! -f "$NEWDB" ]]; then
     echo "ERROR: aide $mode did not produce $NEWDB" >&2
+    exit 1
+fi
+
+answer=
+read -r -p "Accept this state as the new baseline? [y/N] " answer || true
+if [[ "$answer" != [yY] ]]; then
+    echo "Not accepted, the baseline stays as it is."
+    log "accept: declined"
     exit 1
 fi
 
