@@ -11,97 +11,20 @@
 
  (entry (commit "27ac8f59abdc909f2dd0b52c4b572319477db6e6")
         (title
-         (en "Security fixes: default user, Forseti, sandboxed packages"))
+         (en "Read before you reconfigure: panther user, service defaults"))
         (body
          (en "@itemize
 @item
 @code{%os-base} no longer comes with the user @code{panther}, whose password
-was public.  If you log in with it, add it to your own @code{users} before you
-reconfigure, and change the password.
+was public.  If you log in with it, add it to your own @code{users}.
 @item
-@code{forseti-stack-services} only listens on @code{127.0.0.1}.
-@code{smtp-connection-uri} is gone; set @code{COURIER_SMTP_CONNECTION_URI} in
-@file{kratos.env} instead.
+Bichon, rsyslog and the Forseti stack don't accept connections from other
+machines by default any more.
 @item
-Sandboxed packages could overwrite your files and read your environment.
-Upgrade them if you use any.  They also don't see directories named on the
-command line any more.
-@end itemize
-
-@code{sunshine} and @code{xrt} went back a version, because the newer ones were
-broken.  @command{guix upgrade} doesn't downgrade, so run @command{guix install
-sunshine} or @command{guix install xrt} if you have them.")))
-
- (entry (commit "0b41b8586768cd9ff251d1937887e1bbe6cbde7a")
-        (title
-         (en "Changed behavior in several services"))
-        (body
-         (en "Check these before you reconfigure, if you use one of them:
-
-@itemize
-@item
-@code{unattended-upgrade-service-type} crashed on every run since March.  It
-works now, so if you've set it up, upgrades will start to happen.  Its pause
-and status files moved from @file{/var/run} to
-@file{/var/lib/unattended-upgrade}, where they survive a reboot.
-@item
-@code{chrony-service-type} conflicts with ntpd, because both adjusted the
-clock.  If you get @samp{service 'ntpd' provided more than once}, delete
-@code{ntp-service-type} from your services.
-@item
-@code{bichon-service-type} listens on @code{127.0.0.1}.  Set @code{bind-ip}
-to @code{\"0.0.0.0\"} to reach it from other machines.
-@item
-@code{rsyslog-service-type} no longer accepts messages over the network by
-default.  If it collects logs from other machines, pass your own
-@code{config-file}.
-@item
-@code{aide-service-type} watches @file{/etc/guix/acl} and
-@file{/etc/guix/channels.scm}, so the next check lists them as new; review
-that, then run @command{aide-accept}.  A missing or modified baseline is an
-error now.
-@item
-@code{usbguard-service-type} allows the devices plugged in on its first
-start, if there are no rules yet.  Existing rules stay as they are.
-@item
-@code{home-foot-server-service-type} waits for your compositor.
+If you've set @code{configdir} for @code{mullvad-daemon-service-type}, copy
+@file{/etc/mullvad-vpn} there.  It was ignored before, and without your old
+settings lockdown mode is off.
 @end itemize")))
-
- (entry (commit "7e865838ac5caa891c8a3066d120d2268c36bb9d")
-        (title
-         (en "26 packages removed - use Guix or nonguix upstream"))
-        (body
-         (en "Guix or nonguix ship these in the same or a newer version, so the
-copies here are gone.  Most have the same name upstream; these don't:
-
-@itemize
-@item
-@code{noctalia-5} @result{} @code{noctalia-shell}
-@item
-@code{chilie-login-theme} @result{} @code{chili-sddm-theme}; the SDDM theme is
-called @code{chili} there, not @code{sddm-chili-0.1.5}
-@item
-@code{sof-bin} @result{} @code{sof-firmware}
-@item
-@code{qr-code-generator} @result{} @code{qrcodegen-cpp}; the header is
-@file{qrcodegencpp/qrcodegen.hpp}
-@item
-@code{gst-plugins-bad-with-webrtc} @result{} @code{gst-plugins-bad}, which
-includes WebRTC now
-@item
-@code{gst-plugins-ugly-full} @result{} @code{gst-plugins-ugly}
-@end itemize
-
-@code{onnxruntime} 1.32 is gone as well, because nothing here uses it any more;
-Guix has 1.22.
-
-Two packages were renamed, because Guix and nonguix have different software
-under the old names: @code{ectool} is @code{fw-ectool} now (the command is still
-@command{ectool}), and @code{bluez-firmware} is @code{bluez-firmware-rpi}.
-
-If your configuration uses one of the 26 as a variable, such as
-@code{darkman} from @code{(px packages desktop-tools)}, import the Guix module
-instead.  @command{guix show darkman} prints where it is.")))
 
  (entry (commit "325ff4e5caaeafdfb374adcf823a815aa70679d2")
         (title
