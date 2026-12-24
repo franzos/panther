@@ -246,12 +246,12 @@ building and debugging modern web and cloud applications.")
 (define-public cursor
   (package
     (name "cursor")
-    (version "3.35.11")
+    (version "3.36.4")
     (source
      (origin
        (method url-fetch)
-       (uri "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/linux/x64/deb/amd64/deb/cursor_3.35.11_amd64.deb")
-       (sha256 (base32 "0dhnaly1x5i6gnh5zkvwlrjp93id7rrcks7yl18qhg5x979pk6ls"))))
+       (uri "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/deb/amd64/deb/cursor_3.36.4_amd64.deb")
+       (sha256 (base32 "1cv3ir3yig6x2r48nzl3l394x23xlq3xs41rdcxcf3kvid12p86j"))))
     (build-system binary-build-system)
     (arguments
      `(#:substitutable? #f
@@ -284,7 +284,7 @@ building and debugging modern web and cloud applications.")
                            "gcc:lib"
                            "libsecret"))
                          ("usr/share/cursor/chrome_crashpad_handler"
-                          ("gcc:lib")))
+                          ("gcc:lib" "glib")))
        #:phases (modify-phases %standard-phases
                   (replace 'unpack
                     (lambda* (#:key inputs outputs #:allow-other-keys)
