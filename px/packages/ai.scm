@@ -223,7 +223,7 @@ Linux support is currently in beta.")
 (define-public chatgpt
   (package
     (name "chatgpt")
-    (version "26.1215.61830")
+    (version "26.1218.51550")
     (source
      (origin
        (method url-fetch)
@@ -237,8 +237,8 @@ Linux support is currently in beta.")
        (sha256
         (base32
          (match (or (%current-system) (%current-target-system))
-           ("x86_64-linux" "1z7sxkqmymqv5z2s58mpgjb7zj5h9mfxfb9z966irx48v98gipqf")
-           ("aarch64-linux" "0gnix6a9f1x4aps8481nypy9b9d1xhk0acbd4m665x6lf4b8s61w"))))))
+           ("x86_64-linux" "00a28h09m29nsgzl3jb97v9f3mdypvqwbwvva3sp2z2fz2cn68yb")
+           ("aarch64-linux" "09pcxcp5x2k8fybsnd0yimp14jhyvxbcg8g1fg2kps3aamxbgvmm"))))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -285,7 +285,6 @@ Linux support is currently in beta.")
                      (string-append "resources/plugins/openai-bundled/plugins/chrome/extension-host/linux/"
                                     arch "/extension-host")
                      "resources/cua_node/bin/node"
-                     "resources/cua_node/bin/node_repl"
                      (string-append "resources/cua_node/lib/node_modules/.bin/sky_linux_" arch)
                      (string-append "resources/cua_node/lib/node_modules/@oai/sky/bin/linux/sky_linux_"
                                     arch)
