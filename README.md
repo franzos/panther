@@ -669,10 +669,12 @@ RealtimeKit grants real-time scheduling to user processes on request. Required b
 **Usage:**
 
 ```scheme
-(use-modules (px services audio))
+(use-modules (gnu services dbus))
 
-(service rtkit-daemon-service-type)
+(service rtkit-service-type)
 ```
+
+`rtkit-daemon-service-type` from `(px services audio)` is the same service under its old name.
 
 ### Tailscale
 
