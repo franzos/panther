@@ -254,7 +254,8 @@ building and debugging modern web and cloud applications.")
        (sha256 (base32 "0dhnaly1x5i6gnh5zkvwlrjp93id7rrcks7yl18qhg5x979pk6ls"))))
     (build-system binary-build-system)
     (arguments
-     `(#:patchelf-plan `(("usr/share/cursor/cursor"
+     `(#:substitutable? #f
+       #:patchelf-plan `(("usr/share/cursor/cursor"
                           ("glib" "at-spi2-core"
                            "libx11"
                            "dbus"
