@@ -724,7 +724,7 @@ static site.")
                    (patch-shebang (string-append (getcwd) old-exe))
                    (substitute* (string-append usr/share "/applications/mullvad-vpn.desktop")
                     (("^Icon=mullvad-vpn") (string-append "Icon=" icon))
-                    (((string-append "^Exec=" old-exe)) (string-append "Exec=" exe))))))
+                    (((string-append "^Exec=\"" old-exe "\"")) (string-append "Exec=" exe))))))
             (add-before 'install-wrapper 'symlink-entrypoint
              (lambda _
                (let* ((bin (string-append #$output "/bin"))
