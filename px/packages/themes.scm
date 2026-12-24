@@ -88,36 +88,6 @@
      "Forked version of breeze style theme with additional color-schemes for PantherX.")
     (license license:gpl2+)))
 
-(define-public lxqt-arc-dark-theme
-  (package
-    (name "lxqt-arc-dark-theme")
-    (version "0.0.1")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://git.pantherx.org/franz/lxqt-arc-dark-theme")
-             (commit "928cddad613a4b28f5453e1c2414b6ce0438d9c8")))
-       (sha256
-        (base32 "0qi5vy2hjkkyydycmpilbig6rwf870n8yjy2knz9jm0y6a2bx07w"))
-       (file-name (git-file-name name version))))
-    (build-system trivial-build-system)
-    (arguments
-     `(#:modules ((guix build utils))
-       #:builder (begin
-                   (use-modules (guix build utils)
-                                (srfi srfi-26))
-                   (let* ((source (assoc-ref %build-inputs "source"))
-                          (theme-dir (string-append %output
-                                                    "/share/lxqt/themes/")))
-                     (mkdir-p (string-append theme-dir "arc-dark"))
-                     (copy-recursively (string-append source "/arc-dark")
-                                       (string-append theme-dir "arc-dark"))))))
-    (synopsis "LXQt Arc Dark Theme")
-    (home-page "https://git.pantherx.org/franz/lxqt-arc-dark-theme")
-    (description "LXQt Theme based on Arc by horst3180 and LXQt dark theme")
-    (license license:gpl3+)))
-
 (define-public sddm-darkine-theme
   (package
     (name "sddm-darkine-theme")
