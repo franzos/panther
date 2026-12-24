@@ -3,6 +3,7 @@
 
 (define-module (px system common)
   #:use-module (gnu packages package-management)
+  #:use-module (gnu services base)
   #:use-module (guix build-system)
   #:use-module (guix build-system channel)
   #:use-module (guix build-system trivial)
@@ -22,7 +23,8 @@
             %all-substitute-server-urls
             %all-substitute-server-keys
             %pantherx-default-channels
-            pantherx-guix))
+            pantherx-guix
+            pantherx-guix-configuration))
 
 (define %gofranz-substitute-server-url
   "https://substitutes.guix.gofranz.com")
@@ -114,3 +116,17 @@
          (inherit from-channels)
          (build-system (profile-build-system profile))))
       (_ from-channels))))
+
+(define (pantherx-guix-configuration config)
+  "Return CONFIG, a <guix-configuration>, set up for the PantherX channels and
+substitute servers."
+  (guix-configuration
+    (inherit config)
+    (guix (pantherx-guix))
+    (authorized-keys
+     (append %all-substitute-server-keys
+             %default-authorized-guix-keys))
+    (substitute-urls
+     (append %all-substitute-server-urls
+             %default-substitute-urls))
+    (channels %pantherx-default-channels)))

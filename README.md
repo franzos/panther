@@ -1345,7 +1345,7 @@ This channel provides pre-configured building blocks for Guix system definitions
 
 | Variable | Description |
 |----------|-------------|
-| `%os-base` | Minimal OS with `%os-base-services` and `%os-base-packages`. No user account besides root, so add your own |
+| `%os-base` | Minimal OS with `%os-base-services` and `%os-base-packages`, the nonguix kernel, firmware and CPU microcode. No user account besides root, so add your own |
 
 ### When to Use What
 

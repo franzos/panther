@@ -11,14 +11,13 @@
   #:use-module (gnu services sound)                  ;; pulseaudio-service-type alsa-service-type
   #:use-module (gnu services xorg)                   ;; gdm-service-type
   #:use-module (gnu services sddm)                   ;; sddm-service-type
-  #:use-module (gnu packages package-management)
   #:use-module (gnu packages admin)                  ;; wpa-supplicant
   #:use-module (gnu packages libusb)                 ;; libimobiledevice
   #:use-module (gnu packages vim)                    ;; neovim
   #:use-module (guix gexp)
-  #:use-module (guix channels)
   #:use-module (srfi srfi-1)                         ;; remove
   #:use-module (nongnu packages linux)
+  #:use-module (nongnu system linux-initrd)          ;; microcode-initrd
   #:use-module (px system common)
   #:use-module (px packages gnome)                  ;; gdm/greeter-mode
   #:use-module (px packages libguix)                ;; libguix-polkit
@@ -35,16 +34,7 @@
 (define %os-base-services
   (modify-services %base-services
     (guix-service-type config =>
-      (guix-configuration
-        (inherit config)
-        (guix (pantherx-guix))
-        (authorized-keys
-        (append %all-substitute-server-keys
-                %default-authorized-guix-keys))
-        (substitute-urls
-        (append %all-substitute-server-urls
-                %default-substitute-urls))
-        (channels %pantherx-default-channels)))))
+      (pantherx-guix-configuration config))))
 
 (define %os-desktop-services
   (cons (simple-service 'libguix-polkit
@@ -52,16 +42,7 @@
                         (list libguix-polkit))
         (modify-services %desktop-services
           (guix-service-type config =>
-            (guix-configuration
-              (inherit config)
-              (guix (pantherx-guix))
-              (authorized-keys
-              (append %all-substitute-server-keys
-                      %default-authorized-guix-keys))
-              (substitute-urls
-              (append %all-substitute-server-urls
-                      %default-substitute-urls))
-              (channels %pantherx-default-channels)))
+            (pantherx-guix-configuration config))
           ;; See KNOWN_ISSUES.md.
           (gdm-service-type config =>
             (gdm-configuration
@@ -99,7 +80,8 @@
     (timezone "Europe/Berlin")
     (locale "en_US.UTF-8")
     (kernel linux)
-    (firmware (list linux-firmware))
+    (initrd microcode-initrd)
+    (firmware (cons linux-firmware %base-firmware))
 
     (bootloader (bootloader-configuration
                 (bootloader grub-bootloader)

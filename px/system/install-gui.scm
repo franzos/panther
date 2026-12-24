@@ -18,9 +18,6 @@
 (define-module (px system install-gui)
   #:use-module (gnu packages admin)
   #:use-module (gnu packages bash)
-  #:use-module (gnu packages package-management)
-  #:use-module (gnu packages vim)
-  #:use-module (gnu packages libusb)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages window-management)
   #:use-module (gnu packages gl)
@@ -30,13 +27,9 @@
   #:use-module (gnu services)
   #:use-module (gnu services base)
   #:use-module (gnu system)
-  #:use-module (gnu system install)
-  #:use-module (guix channels)
   #:use-module (guix gexp)
-  #:use-module (nongnu packages linux)
   #:use-module (px packages package-management)
-  #:use-module (px packages setup)
-  #:use-module (px system common)
+  #:use-module (px system install)
   #:export (px-installation-gui-os))
 
 (define %issue
@@ -113,42 +106,23 @@
 
 (define px-installation-gui-os
   (operating-system
-    (inherit installation-os)
-    (host-name "panther")
-    (kernel linux-lts)
-    (firmware (list linux-firmware))
+    (inherit px-installation-os)
 
     (issue %issue)
 
-    (packages (cons* guix-install                    ;; CLI installer
-                     guix-install-gui                ;; graphical (iced) installer
-                     wpa-supplicant                  ;; Wi-Fi connection via CLI
-                     libimobiledevice                ;; iPhone USB tethering
-                     neovim                          ;; Editing
+    (packages (cons* guix-install-gui                ;; graphical (iced) installer
                      cage                            ;; Wayland kiosk compositor
                      seatd                           ;; Seat management
                      mesa                            ;; cage/wlroots GLES2 renderer
                      wayland                         ;; libwayland-client/-cursor
                      libxkbcommon                    ;; keymap handling
                      foot                            ;; debug terminal under cage
-                     (operating-system-packages installation-os)))
+                     (operating-system-packages px-installation-os)))
     (services
-     (modify-services (operating-system-user-services installation-os)
-       ;; Replace the default installer launch on tty1 with our GUI/CLI chooser.
+     (modify-services (operating-system-user-services px-installation-os)
        (kmscon-service-type
         config => (kmscon-configuration
                    (inherit config)
-                   (login-program %px-install-chooser)))
-       (guix-service-type
-        config => (guix-configuration
-                   (inherit config)
-                   (guix (pantherx-guix))
-                   (authorized-keys
-                    (append %all-substitute-server-keys
-                            %default-authorized-guix-keys))
-                   (substitute-urls
-                    (append %all-substitute-server-urls
-                            %default-substitute-urls))
-                   (channels %pantherx-default-channels)))))))
+                   (login-program %px-install-chooser)))))))
 
 px-installation-gui-os
