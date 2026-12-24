@@ -134,12 +134,18 @@ are omitted; extra-env (an alist of (string . string)) is appended verbatim."
            (home-directory root-dir)
            (shell (file-append shadow "/sbin/nologin"))))))
 
+(define %password-copy "/run/bichon/encrypt-password")
+
 (define (bichon-activation config)
   (match-record config <bichon-configuration>
-    (user root-dir encrypt-password-file)
+    (user group root-dir encrypt-password-file)
     (with-imported-modules '((guix build utils))
       #~(begin
           (use-modules (guix build utils))
+          (let ((directory (dirname #$%password-copy)))
+            (mkdir-p directory)
+            (chown directory 0 (group:gid (getgrnam #$group)))
+            (chmod directory #o750))
           (let ((user (getpwnam #$user)))
             (mkdir-p #$root-dir)
             (chown #$root-dir (passwd:uid user) (passwd:gid user))
@@ -149,22 +155,37 @@ are omitted; extra-env (an alist of (string . string)) is appended verbatim."
                     #$encrypt-password-file))))))
 
 (define (bichon-shepherd-service config)
-  (match-record config <bichon-configuration> (package user group root-dir)
+  (match-record config <bichon-configuration>
+    (package user group root-dir encrypt-password-file)
     (list (shepherd-service
            (documentation "Run the Bichon email archiver daemon")
            (provision '(bichon))
            (requirement '(networking user-processes))
-           (start #~(make-forkexec-constructor
-                     (list #$(file-append package "/bin/bichon-server"))
-                     #:user #$user
-                     #:group #$group
-                     #:log-file "/var/log/bichon.log"
-                     #:environment-variables
-                     (append (list #$@(bichon-environment-variables config)
-                                   (string-append "HOME=" #$root-dir)
-                                   "SSL_CERT_DIR=/run/current-system/profile/etc/ssl/certs"
-                                   "SSL_CERT_FILE=/run/current-system/profile/etc/ssl/certs/ca-certificates.crt")
-                             (default-environment-variables))))
+           ;; The password file can stay root-only: Bichon gets a copy, in a
+           ;; directory it can't write to.
+           (start #~(lambda args
+                      (let ((copy #$%password-copy)
+                            (group (getgrnam #$group)))
+                        (copy-file #$encrypt-password-file copy)
+                        (chown copy 0 (group:gid group))
+                        (chmod copy #o440))
+                      (apply
+                       (make-forkexec-constructor
+                        (list #$(file-append package "/bin/bichon-server"))
+                        #:user #$user
+                        #:group #$group
+                        #:log-file "/var/log/bichon.log"
+                        #:environment-variables
+                        (append (list #$@(bichon-environment-variables
+                                          (bichon-configuration
+                                           (inherit config)
+                                           (encrypt-password-file
+                                            %password-copy)))
+                                      (string-append "HOME=" #$root-dir)
+                                      "SSL_CERT_DIR=/run/current-system/profile/etc/ssl/certs"
+                                      "SSL_CERT_FILE=/run/current-system/profile/etc/ssl/certs/ca-certificates.crt")
+                                (default-environment-variables)))
+                       args)))
            (stop #~(make-kill-destructor))))))
 
 (define (bichon-log-rotations config)

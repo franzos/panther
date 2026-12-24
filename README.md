@@ -291,7 +291,7 @@ openssl rand -base64 48 | tr -d '\n' | sudo tee /etc/bichon/encrypt-password >/d
 sudo chmod 600 /etc/bichon/encrypt-password
 ```
 
-`tr -d '\n'` strips the trailing newline so the file is exactly the secret. Back it up — this key encrypts your stored IMAP credentials, and it's write-once: regenerating it against an existing data directory makes the stored data undecryptable. Activation warns (without failing) if the file is missing.
+`tr -d '\n'` strips the trailing newline so the file is exactly the secret. Back it up — this key encrypts your stored IMAP credentials, and it's write-once: regenerating it against an existing data directory makes the stored data undecryptable. The service hands Bichon a copy at each start, so the file can stay root-only. Without the file, the service doesn't start.
 
 **Usage:**
 
