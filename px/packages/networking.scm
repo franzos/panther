@@ -27,6 +27,9 @@
   #:use-module (gnu packages tls)
   #:use-module (gnu packages admin)
   #:use-module (gnu packages base)
+  #:use-module (gnu packages gawk)
+  #:use-module (gnu packages dns)
+  #:use-module (gnu packages bash)
   #:use-module (gnu packages build-tools)
   #:use-module (gnu packages check)
   #:use-module (gnu packages compression)
@@ -353,6 +356,57 @@ the VPN connection."))))
       #:tests? #f  ; Tests require external binaries and network
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-paths
+            (lambda* (#:key inputs #:allow-other-keys)
+              (with-directory-excursion "src/github.com/ivpn/desktop-app/daemon"
+                (substitute* "service/platform/platform_linux_release.go"
+                  (("installDir := \"/opt/ivpn\"")
+                   (string-append "installDir := \"" #$output "/share/ivpn\""))
+                  (("path\\.Join\\(installDir, \"obfsproxy/obfs4proxy\"\\)")
+                   (format #f "~s" (search-input-file inputs "bin/lyrebird")))
+                  (("path\\.Join\\(installDir, \"wireguard-tools/(wg|wg-quick)\"\\)"
+                    _ program)
+                   (format #f "~s" (search-input-file
+                                    inputs (string-append "bin/" program))))
+                  (("path\\.Join\\(installDir, \"dnscrypt-proxy/dnscrypt-proxy\"\\)")
+                   (format #f "~s" (search-input-file inputs
+                                                      "bin/dnscrypt-proxy"))))
+                ;; Only packaged for x86_64; the daemon runs without it.
+                (when (assoc-ref inputs "v2ray")
+                  (substitute* "service/platform/platform_linux_release.go"
+                    (("path\\.Join\\(installDir, \"v2ray/v2ray\"\\)")
+                     (format #f "~s" (search-input-file inputs "bin/v2ray")))))
+                ;; OpenVPN runs these without PATH.
+                (substitute* '("References/Linux/etc/client.up"
+                               "References/Linux/etc/client.down")
+                  (("^( *)(mv|chmod|rm|cp) " _ indentation program)
+                   (string-append indentation
+                                  (search-input-file
+                                   inputs (string-append "bin/" program))
+                                  " ")))
+                (substitute* "service/platform/platform_linux.go"
+                  (("\"/usr/sbin/openvpn\"")
+                   (format #f "~s" (search-input-file inputs "sbin/openvpn")))
+                  (("/sbin/ip route")
+                   (string-append (search-input-file inputs "sbin/ip")
+                                  " route"))
+                  ;; The daemon only accepts its copy of the server list with
+                  ;; these permissions; the bundled one is 0444 here.
+                  (("srcStat, err := os\\.Stat") "_, err := os.Stat")
+                  (("srcStat\\.Mode\\(\\)") "0600"))
+                (substitute* "netinfo/netinfo_linux.go"
+                  (("\"/sbin/ip\"")
+                   (format #f "~s" (search-input-file inputs "sbin/ip"))))
+                ;; Files in the store are read-only and may belong to the
+                ;; build daemon's user, where this wants root and 0400.
+                (substitute* "service/platform/filerights/frigths_unix.go"
+                  (("// check is file exists")
+                   (string-append "if strings.HasPrefix(file, \""
+                                  (%store-directory) "/\") {
+    _, err := getFileStat(file)
+    return err
+  }
+  // check is file exists"))))))
           (replace 'build
             (lambda* (#:key import-path build-flags #:allow-other-keys)
               (let ((ldflags (string-append
@@ -372,18 +426,50 @@ the VPN connection."))))
                        "github.com/ivpn/desktop-app/cli"
                        build-flags))))
           (replace 'install
-            (lambda* (#:key outputs #:allow-other-keys)
+            (lambda* (#:key inputs outputs #:allow-other-keys)
               (let* ((out (assoc-ref outputs "out"))
                      (bin (string-append out "/bin"))
-                     (sbin (string-append out "/sbin")))
+                     (sbin (string-append out "/sbin"))
+                     (etc (string-append out "/share/ivpn/etc"))
+                     (references (string-append "src/github.com/ivpn/"
+                                                "desktop-app/daemon/References")))
                 (mkdir-p bin)
                 (mkdir-p sbin)
                 (install-file "bin/ivpn-service" sbin)
-                (install-file "bin/ivpn" bin)))))))
+                (install-file "bin/ivpn" bin)
+                (for-each (lambda (directory)
+                            (copy-recursively
+                             (string-append references "/" directory "/etc")
+                             etc))
+                          '("common" "Linux"))
+                (for-each (lambda (script)
+                            (chmod (string-append etc "/" script) #o555))
+                          '("client.up" "client.down" "firewall.sh"
+                            "splittun.sh"))
+                ;; For the scripts and for wg-quick.
+                (wrap-program (string-append sbin "/ivpn-service")
+                  `("PATH" ":" prefix
+                    ,(map (lambda (program)
+                            (dirname (search-input-file inputs program)))
+                          '("bin/bash" "bin/cat" "bin/awk" "bin/grep"
+                            "bin/sed" "bin/ps" "sbin/ip" "sbin/iptables"))))))))))
     (inputs
-     (list openvpn
-           wireguard-tools))
-    (propagated-inputs
+     (append (list bash-minimal
+                   coreutils
+                   dnscrypt-proxy
+                   gawk
+                   grep
+                   iproute
+                   iptables
+                   lyrebird
+                   openvpn
+                   procps
+                   sed
+                   wireguard-tools)
+             (if (target-x86-64?)
+                 (list v2ray)
+                 '())))
+    (native-inputs
      (list go-github-com-fsnotify-fsnotify
            go-github-com-google-uuid
            go-github-com-shirou-gopsutil-v4
@@ -406,7 +492,8 @@ the VPN connection."))))
      "IVPN is a privacy-focused VPN service.  This package provides the daemon
 service and command-line interface for connecting to IVPN servers using
 OpenVPN or WireGuard protocols.  Features include kill-switch, multi-hop
-connections, and custom DNS settings.")
+connections, and custom DNS settings.  The post-quantum key exchange for
+WireGuard isn't included.")
     (license license:gpl3+)))
 
 (define-public vpnmux
