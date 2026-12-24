@@ -500,14 +500,14 @@ Service, and it includes AI agent skills.")
 (define-public google-cloud-cli
   (package
     (name "google-cloud-cli")
-    (version "596.0.1")
+    (version "596.0.2")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://storage.googleapis.com/cloud-sdk-release/"
                            "google-cloud-cli-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "0qfy2ci1nd4w9931pydcbiclh4hdcdxghgykk851fy3hs9gqxabm"))))
+        (base32 "0jwpr9wch31z32jd9p3ad7axi12mjj6m6jxbx8hgvyn9qcb3p8mg"))))
     (build-system copy-build-system)
     (arguments
      (list
