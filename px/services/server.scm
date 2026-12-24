@@ -56,7 +56,7 @@
         executable
         args
         cwd)
-     (let* ((home-dir (if (eq? user "root") "/root"
+     (let* ((home-dir (if (string=? user "root") "/root"
                           (string-append "/home/" user)))
             (script (px-server-launcher->script config)))
        (list (shepherd-service (provision '(px-server-launcher))
