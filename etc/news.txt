@@ -9,6 +9,29 @@
 (channel-news
  (version 0)
 
+ (entry (commit "27ac8f59abdc909f2dd0b52c4b572319477db6e6")
+        (title
+         (en "Security fixes: default user, Forseti, sandboxed packages"))
+        (body
+         (en "@itemize
+@item
+@code{%os-base} no longer comes with the user @code{panther}, whose password
+was public.  If you log in with it, add it to your own @code{users} before you
+reconfigure, and change the password.
+@item
+@code{forseti-stack-services} only listens on @code{127.0.0.1}.
+@code{smtp-connection-uri} is gone; set @code{COURIER_SMTP_CONNECTION_URI} in
+@file{kratos.env} instead.
+@item
+Sandboxed packages could overwrite your files and read your environment.
+Upgrade them if you use any.  They also don't see directories named on the
+command line any more.
+@end itemize
+
+@code{sunshine} and @code{xrt} went back a version, because the newer ones were
+broken.  @command{guix upgrade} doesn't downgrade, so run @command{guix install
+sunshine} or @command{guix install xrt} if you have them.")))
+
  (entry (commit "0b41b8586768cd9ff251d1937887e1bbe6cbde7a")
         (title
          (en "Changed behavior in several services"))
