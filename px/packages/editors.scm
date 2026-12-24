@@ -51,7 +51,8 @@
      #f)
     (build-system binary-build-system)
     (arguments
-     `(#:patchelf-plan `(("opt/vscode/code"
+     `(#:substitutable? #f
+       #:patchelf-plan `(("opt/vscode/code"
                           ("glib" "at-spi2-core"
                             "libx11"
                             "dbus"
