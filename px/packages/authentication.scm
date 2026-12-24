@@ -123,7 +123,7 @@ on OpenJDK 21.  @command{kc.sh} keeps its configuration, providers and data in
 (define-public forseti-unix
   (package
     (name "forseti-unix")
-    (version "0.2.45")
+    (version "0.2.50")
     (source
      (origin
        (method git-fetch)
@@ -132,7 +132,7 @@ on OpenJDK 21.  @command{kc.sh} keeps its configuration, providers and data in
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "15jlsx3j268n4zmj4q7wbvlp6x06bxh4r9x967d9w7cil96bll7d"))))
+        (base32 "13brkjrw192m39jxrjram6smvyd961j8g2x2ry8bz3a2c97m5yr8"))))
     (build-system cargo-build-system)
     (arguments
      (list
