@@ -37,6 +37,11 @@
 
 (define* (go-fetch-vendored uri hash-algorithm hash-value name #:key system)
   (let* ((go (go-git-reference-go uri))
+         ;; The store finds these by name and hash; without the version in the
+         ;; name, a stale hash silently brings back the old source.
+         (name (or name
+                   (string-append (basename (go-git-reference-url uri)) "-"
+                                  (go-git-reference-commit uri))))
          (subdir (go-git-reference-subdir uri))
          (src
           (match uri
@@ -46,8 +51,8 @@
                (uri (git-reference
                      (url url)
                      (commit commit)))
-               (sha256 sha)))))
-         (name (or name "go-git-checkout")))
+               (file-name (string-append name "-checkout"))
+               (sha256 sha))))))
     (gexp->derivation
      (string-append name "-vendored.tar.gz")
      (with-imported-modules '((guix build utils))

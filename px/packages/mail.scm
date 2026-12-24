@@ -101,7 +101,9 @@ and OAUTHBEARER.")
 ;; hash-pinned) derivation; its dist/ is embedded by RustEmbed in the server.
 (define bichon-web-dist
   (computed-file
-   "bichon-web-dist"
+   ;; With the version, a stale hash fails instead of bringing back the old
+   ;; frontend.
+   (string-append "bichon-web-dist-" bichon-version)
    (with-imported-modules '((guix build utils))
      #~(begin
          (use-modules (guix build utils))
