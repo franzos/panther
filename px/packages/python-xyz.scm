@@ -43,9 +43,6 @@
   #:use-module (gnu packages compression)
   #:use-module (px packages framework))
 
-(define-public python2-pymongo
-  (package-with-python2 python-pymongo))
-
 (define-public python-pyro5
   (package
     (name "python-pyro5")
