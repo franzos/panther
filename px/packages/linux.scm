@@ -30,14 +30,14 @@
   (let ((base (@ (gnu packages linux) bluez)))
     (package
       (inherit base)
-      (version "5.85")
+      (version "5.88")
       (source
        (origin
          (method url-fetch)
          (uri (string-append "mirror://kernel.org/linux/bluetooth/bluez-"
                              version ".tar.xz"))
          (sha256
-          (base32 "0vsav450lfxv2npfhyypa2k2pl339j8fg3zh2cd5bi2b4m4qw0md"))))
+          (base32 "18rvcnhxjja81xjcm5yx2321ggh3zyyb62n55iqyxc7qnngc6lk9"))))
       (arguments
        (substitute-keyword-arguments (package-arguments base)
          ((#:configure-flags flags)
