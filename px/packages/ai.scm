@@ -24,6 +24,7 @@
   #:use-module (nonguix build-system chromium-binary)
   #:use-module (nonguix licenses)
   #:use-module (gnu packages rust)
+  #:use-module (gnu packages vulkan)
   #:use-module (px self))
 
 (define-public claude-code
@@ -550,25 +551,54 @@ This package repackages the official Debian build of the Tauri desktop app.")
       #:patchelf-plan
       #~'(("bin/ollama" ("glibc" "gcc")))
       #:install-plan
-      #~'(("bin/ollama" "bin/"))
+      #~'(("bin/ollama" "bin/")
+          ("lib/ollama" "lib/"))
       #:phases
       #~(modify-phases %standard-phases
           (replace 'unpack
             (lambda* (#:key inputs #:allow-other-keys)
+              ;; The CUDA libraries are 2.5 GB and need NVIDIA's driver.
               (invoke "tar" "--use-compress-program=zstd" "-xf"
-                      (assoc-ref inputs "source")))))))
+                      (assoc-ref inputs "source")
+                      "--exclude=*/cuda_*")))
+          ;; llama-server and the backends it loads, whose names differ by
+          ;; architecture.
+          (add-after 'patchelf 'patchelf-runners
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((interpreter
+                     (car (find-files (string-append (assoc-ref inputs "glibc")
+                                                     "/lib")
+                                      "^ld-linux.*\\.so")))
+                    (rpath
+                     (string-join
+                      (cons (string-append #$output "/lib/ollama")
+                            (map (lambda (input)
+                                   (string-append (assoc-ref inputs input)
+                                                  "/lib"))
+                                 '("glibc" "gcc" "vulkan-loader")))
+                      ":")))
+                (for-each
+                 (lambda (file)
+                   (make-file-writable file)
+                   (invoke "patchelf" "--set-rpath" rpath file)
+                   (unless (string-contains file ".so")
+                     (invoke "patchelf" "--set-interpreter" interpreter file)))
+                 (filter elf-file? (find-files "lib/ollama")))))))))
     (native-inputs
      (list zstd))
     (inputs
      (list glibc
-           `(,gcc "lib")))
+           `(,gcc "lib")
+           vulkan-loader))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (home-page "https://ollama.com")
     (synopsis "Run large language models locally")
     (description
      "Ollama allows you to run large language models locally.
 It provides a simple API for creating, running and managing models,
-as well as a library of pre-built models that can be easily used.")
+as well as a library of pre-built models that can be easily used.  This
+package runs models on the CPU or, on x86_64, on a GPU through Vulkan; it
+doesn't include the CUDA libraries.")
     (license license:expat)))
 
 (define-public tku
