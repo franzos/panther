@@ -60,7 +60,8 @@
      (origin
        (method url-fetch)
        (uri (string-append
-             "http://ftp.debian.org/debian/pool/non-free/f/firmware-nonfree/firmware-brcm80211_"
+             "https://snapshot.debian.org/archive/debian/20210825T030241Z"
+             "/pool/non-free/f/firmware-nonfree/firmware-brcm80211_"
              version "_all.deb"))
        (sha256
         (base32 "04wg9fqay6rpg80b7s4h4g2kwq8msbh81lb3nd0jj45nnxrdxy7p"))))
