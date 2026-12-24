@@ -48,7 +48,14 @@
                      (home (string-append out "/libexec/keycloak"))
                      (bin (string-append out "/bin"))
                      (java (search-input-file inputs "/bin/java"))
-                     (java-home (dirname (dirname java))))
+                     (java-home (dirname (dirname java)))
+                     (environment
+                      (format #f "#!~a
+export JAVA_HOME=\"~a\"
+export PATH=\"~a/bin:$PATH\"
+"
+                              (search-input-file inputs "/bin/bash")
+                              java-home java-home)))
                 ;; The launchers resolve their install dir via readlink -f
                 ;; on $0, so exec'ing them by absolute path keeps that intact.
                 (for-each delete-file
@@ -60,23 +67,57 @@
                          (wrapper (string-append bin "/" script)))
                      (call-with-output-file wrapper
                        (lambda (port)
-                         (format port "#!~a
-export JAVA_HOME=\"~a\"
-export PATH=\"~a/bin:$PATH\"
-exec \"~a\" \"$@\"
-"
-                                 (search-input-file inputs "/bin/bash")
-                                 java-home java-home target)))
+                         (format port "~aexec \"~a\" \"$@\"\n"
+                                 environment target)))
                      (chmod wrapper #o555)))
-                 '("kc.sh" "kcadm.sh" "kcreg.sh"))))))))
-    (inputs (list bash-minimal openjdk21))
+                 '("kcadm.sh" "kcreg.sh"))
+                ;; The server rebuilds lib/quarkus for the options it's
+                ;; started with, and keeps its data next to it.  It finds
+                ;; that directory through the real path of quarkus-run.jar.
+                (call-with-output-file (string-append bin "/kc.sh")
+                  (lambda (port)
+                    (display environment port)
+                    (format port "set -e
+store=\"~a\"
+cp=\"~a -r --no-preserve=mode,ownership\"
+"
+                            home (search-input-file inputs "/bin/cp"))
+                    (display "\
+state=\"${KEYCLOAK_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/keycloak}\"
+if [ \"$(cat \"$state/.store\" 2>/dev/null)\" != \"$store\" ]; then
+    if [ ! -e \"$state/.store\" ] &&
+           { [ -e \"$state/bin\" ] || [ -e \"$state/lib\" ]; }; then
+        echo \"kc.sh: $state isn't empty, set KEYCLOAK_HOME to a new directory\" >&2
+        exit 1
+    fi
+    mkdir -p \"$state\"
+    : > \"$state/.store\"
+    rm -rf \"$state/bin\" \"$state/lib\"
+    mkdir \"$state/lib\"
+    $cp \"$store/bin\" \"$store/version.txt\" \"$state/\"
+    chmod +x \"$state\"/bin/*.sh
+    $cp \"$store/lib/quarkus\" \"$store/lib/quarkus-run.jar\" \"$state/lib/\"
+    ln -s \"$store/lib/lib\" \"$store/lib/app\" \"$state/lib/\"
+    for directory in conf providers themes; do
+        [ -e \"$state/$directory\" ] && continue
+        rm -rf \"$state/.new\"
+        $cp \"$store/$directory\" \"$state/.new\"
+        mv \"$state/.new\" \"$state/$directory\"
+    done
+    echo \"$store\" > \"$state/.store\"
+fi
+exec \"$state/bin/kc.sh\" \"$@\"
+" port)))
+                (chmod (string-append bin "/kc.sh") #o555)))))))
+    (inputs (list bash-minimal coreutils-minimal openjdk21))
     (home-page "https://www.keycloak.org/")
     (synopsis "Identity and access management server")
     (description
      "Keycloak is an open source identity and access management solution
 providing single sign-on, user federation, identity brokering, and social
 login.  This package repackages the upstream prebuilt distribution and runs
-on OpenJDK 21.")
+on OpenJDK 21.  @command{kc.sh} keeps its configuration, providers and data in
+@file{~/.local/share/keycloak}, or in @env{KEYCLOAK_HOME} when that is set.")
     (license license:asl2.0)))
 
 (define-public forseti-unix
