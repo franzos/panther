@@ -42,7 +42,7 @@
   (baudrate btuart-configuration-baudrate
             (default "3000000"))
   (flow-control? btuart-configuration-flow-control?
-                 (default #t)))
+                 (default #f)))
 
 (define btuart-shepherd-service
   (match-lambda
@@ -56,18 +56,14 @@
                               "attach serial lines as Bluetooth HCI interfaces")
                              (provision '(btuart))
                              (requirement '(udev))
-                             (start #~(make-forkexec-constructor (list #$(file-append
-                                                                          package
-                                                                          "/bin/btattach")
-                                                                       "-B"
-                                                                       #$device
-                                                                       "-P"
-                                                                       #$protocol
-                                                                       "-S"
-                                                                       #$baudrate
-                                                                       (when #$flow-control?
-                                                                         "-N"))))
-                             (one-shot? #t))))))
+                             (start #~(make-forkexec-constructor
+                                       (list #$(file-append package
+                                                            "/bin/btattach")
+                                             "-B" #$device
+                                             "-P" #$protocol
+                                             "-S" #$baudrate
+                                             #$@(if flow-control? '() '("-N")))))
+                             (stop #~(make-kill-destructor)))))))
 
 (define btuart-service-type
   (service-type (name 'btuart)
