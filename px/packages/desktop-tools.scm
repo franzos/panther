@@ -95,6 +95,7 @@
     (arguments
      (list
       #:tests? #f
+      #:substitutable? #f
       #:configure-flags #~(list "-DBUILD_TESTS=OFF")
       #:phases
       #~(modify-phases %standard-phases
