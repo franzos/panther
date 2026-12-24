@@ -34,7 +34,8 @@
     ;; necessary to build the configure script with autoconf.
     (build-system gnu-build-system)
     (arguments
-     `(#:configure-flags
+     `(#:substitutable? #f
+       #:configure-flags
        (list (string-append "POSIX_SH=" (assoc-ref %build-inputs "bash") "/bin/sh"))))
     (inputs `(("openssl" ,openssl)
               ("zlib" ,zlib)
