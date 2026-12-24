@@ -3,6 +3,7 @@
 
 (define-module (px packages ai)
   #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (gnu packages admin)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
@@ -12,6 +13,7 @@
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages hardware)
   #:use-module (gnu packages libusb)
+  #:use-module (gnu packages linux)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages webkit)
   #:use-module (guix build-system cargo)
@@ -131,7 +133,7 @@ prebuilt binary and disables auto-updates.")
 (define-public claude-desktop
   (package
     (name "claude-desktop")
-    (version "4.23118.1")
+    (version "19.56994.1")
     (source
      (origin
        (method url-fetch)
@@ -140,7 +142,7 @@ prebuilt binary and disables auto-updates.")
              "main/c/claude-desktop/claude-desktop_" version "_amd64.deb"))
        (file-name (string-append name "-" version ".deb"))
        (sha256
-        (base32 "0yi8kpzx42al8rkv96z0n9g44z77f3dli1fl6yb6r49q5gbwv75h"))))
+        (base32 "1c47x07lkcnk5fgjavdjbrxg1n5qx0b6sb5zhlsxb7k6d6cdy8bf"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -156,6 +158,7 @@ prebuilt binary and disables auto-updates.")
                "libvk_swiftshader.so"
                "libvulkan.so.1"
                "resources/chrome-native-host"
+               "resources/disclaimer"
                "resources/virtiofsd"
                "resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node"
                "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/linux-x64/pty.node"))
@@ -196,6 +199,8 @@ prebuilt binary and disables auto-updates.")
               (substitute* (string-append #$output "/bin/claude-desktop")
                 (("claude-desktop/claude-desktop\" ")
                  "claude-desktop/claude-desktop\" --password-store=gnome-libsecret ")))))))
+    (inputs
+     (list libcap-ng libseccomp pipewire))
     (supported-systems '("x86_64-linux"))
     (home-page "https://claude.ai/download")
     (synopsis "Claude Desktop for Linux")
