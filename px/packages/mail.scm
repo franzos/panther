@@ -52,7 +52,7 @@ Maildir, mbox and pimdir stores.  IMAP and SMTP authentication includes XOAUTH2
 and OAUTHBEARER.")
     (license (list license:expat license:asl2.0))))
 
-(define bichon-version "2.4.9")
+(define bichon-version "2.4.10")
 
 (define bichon-source
   (origin
@@ -62,7 +62,7 @@ and OAUTHBEARER.")
           (commit bichon-version)))
     (file-name (git-file-name "bichon" bichon-version))
     (sha256
-     (base32 "15ppsxclv1pz155hainiqyr47qpdyk2hjxwxd298lsi9x1bmp2ps"))
+     (base32 "1c6rg9wk3qhbmybdylpfi98mp3nq33l9ygka89gfrbdknvcagx9r"))
     (snippet
         #~(begin
             (use-modules (guix build utils)
@@ -127,7 +127,7 @@ and OAUTHBEARER.")
            (invoke "node" "node_modules/vite/bin/vite.js" "build"))
          (copy-recursively "/tmp/web/dist" #$output)))
    #:options `(#:hash-algo sha256
-               #:hash ,(base32 "157xpd6xznw4p04k3zwg1j9x6ccqcx5sa4q1k1ahby45cfayxc0s")
+               #:hash ,(base32 "06sv32hkp8lmdh2rccb4fa50pmrg0lwfmv5aigvr0cb5rp545lqr")
                #:recursive? #t)))
 
 (define-public bichon
