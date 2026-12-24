@@ -36,14 +36,23 @@
        (uri (string-append "ftp://ftp.chkrootkit.org/pub/seg/pac/chkrootkit-"
                            version ".tar.gz"))
        (sha256
-        (base32 "0a6yqp2y3x04baxgw41hz0ydx9fnhmglx6k2ik99svcxz4kx4hxz"))))
+        (base32 "0p2ff6i2vjriank5smgfpirr22rgznqkbq398sbhws9g4pwjzcq7"))
+       ;; Upstream ships its helpers prebuilt for aarch64, and make then
+       ;; considers them up to date.
+       (snippet
+        #~(for-each delete-file
+                    '("chklastlog" "chkwtmp" "ifpromisc" "chkproc" "chkdirs"
+                      "check_wtmpx" "strings-static" "chkutmp")))))
     (build-system gnu-build-system)
     (arguments
      (list
       #:tests? #f
       #:make-flags
       #~(list (string-append "CC=" #$(cc-for-target))
-              (string-append "CFLAGS=-DHAVE_LASTLOG_H"))
+              (string-append "CFLAGS=-DHAVE_LASTLOG_H")
+              ;; As an input, the static libc would end up in the other
+              ;; helpers too, which then crash.
+              (string-append "STATIC=-static -L" #$glibc:static "/lib"))
       #:phases
       #~(modify-phases %standard-phases
           (delete 'configure)
