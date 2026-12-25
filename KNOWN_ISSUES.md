@@ -49,7 +49,7 @@ The machine boots to the tty1 login prompt and the keyboard does nothing, becaus
 
 ## GDM logs into GNOME on systems with another desktop
 
-- **Since:** Guix commit `c0438cc62f7` (2026-11-27), which adds GDM to the system profile
+- **Since:** Guix commits `c0438cc62f7` (2026-11-29), which adds GDM to the system profile, and `2ec0b0aceb2` (2026-12-13), which makes GDM propagate `gnome-session-shepherd`
 - **Affects:** any system that uses GDM with a desktop other than GNOME
 - **Upstream report:** none yet
 
