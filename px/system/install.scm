@@ -9,6 +9,7 @@
 
 (define-module (px system install)
   #:use-module (gnu packages admin)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages vim)
   #:use-module (gnu packages libusb)
@@ -37,12 +38,16 @@
   ;; tty1 login program: run the CLI installer, then drop to a shell.
   (program-file
    "px-install-login"
-   #~(let ((bash #$(file-append bash "/bin/bash")))
+   #~(let* ((bash #$(file-append bash "/bin/bash"))
+            (env #$(file-append coreutils "/bin/env"))
+            ;; Guile 3.0.9's system* leaves SIGINT ignored in the child.
+            (run (lambda args
+                   (apply system* env "--default-signal=INT,QUIT" bash args))))
        (let loop ()
-         (system* bash "-lc" "exec guix-install")
+         (run "-lc" "exec guix-install")
          (display "\n  Start the installer again with:  guix-install\n\n")
          (force-output)
-         (system* bash "-l")
+         (run "-l")
          (loop)))))
 
 (define %upstream-services

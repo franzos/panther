@@ -17,6 +17,7 @@
 
 (define-module (px system install-gui)
   #:use-module (gnu packages admin)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages window-management)
@@ -55,6 +56,7 @@
              (openvt #$(file-append kbd "/bin/openvt"))
              (chvt #$(file-append kbd "/bin/chvt"))
              (pkill #$(file-append procps "/bin/pkill"))
+             (env #$(file-append coreutils "/bin/env"))
              (bash #$(file-append bash "/bin/bash")))
          (define keymap-file "/run/guix-install-keymap")
          (define relaunch-file "/run/guix-install-relaunch")
@@ -100,7 +102,8 @@
                    (display "\n  Install from the command line with:  guix-install\n")
                    (display "  (Wi-Fi: wpa_supplicant / wpa_cli; editor: nvim)\n\n")
                    (force-output)
-                   (system* bash "-l"))
+                   ;; Guile 3.0.9's system* leaves SIGINT ignored in the child.
+                   (system* env "--default-signal=INT,QUIT" bash "-l"))
                  (launch-gui))
              (loop)))))))
 
