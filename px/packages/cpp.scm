@@ -32,13 +32,13 @@
 (define-public cpp-webrtc
   (package
     (name "cpp-webrtc")
-    (version "0.8.1")
+    (version "0.8.2")
     (source
     (origin
       (method url-fetch)
       (uri (string-append "https://source.pantherx.org/webrtc-cpp_v" version ".tgz"))
       (sha256
-       (base32 "084jixmii8lxzb65mnpcab6wbnqc0wsgfrzc3mpfl0axzllvnsl0"))))
+       (base32 "16flvqzh1bri3iwahgsr87awixjvmz354adc43sc6xnhpljlagpk"))))
     (build-system qt-build-system)
     (arguments
      (list
