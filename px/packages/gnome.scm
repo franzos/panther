@@ -34,6 +34,12 @@
       (substitute-keyword-arguments (package-arguments gnome-session-shepherd)
         ((#:phases phases)
          #~(modify-phases #$phases
+             ;; GDM is in the system profile and defaults to a session called
+             ;; "gnome" whenever there is one.
+             (add-after 'install 'delete-session-entry
+               (lambda _
+                 (delete-file (string-append
+                               #$output "/share/wayland-sessions/gnome.desktop"))))
              (add-after 'wrap-scripts 'wrap-schemas
                (lambda* (#:key inputs #:allow-other-keys)
                  (substitute* (map (lambda (script)

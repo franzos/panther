@@ -46,3 +46,15 @@ The machine boots to the tty1 login prompt and the keyboard does nothing, becaus
 **Workaround in this channel:** the patched `gnome-session-shepherd` behind `gdm/greeter-mode` (`px/packages/gnome.scm`) adds the schemas to its wrappers. On upstream `%desktop-services`, either use `gdm/greeter-mode` as shown above or add `gsettings-desktop-schemas` to the system packages.
 
 **Remove when:** upstream `gnome-session-shepherd` finds its schemas by itself. Delete the `wrap-schemas` phase and this entry.
+
+## GDM logs into GNOME on systems with another desktop
+
+- **Since:** Guix commit `c0438cc62f7` (2026-11-27), which adds GDM to the system profile
+- **Affects:** any system that uses GDM with a desktop other than GNOME
+- **Upstream report:** none yet
+
+Logging in without picking a session starts a bare GNOME Shell. GDM propagates `gnome-session-shepherd`, whose `gnome.desktop` ends up in the system profile, and GDM defaults to a session called `gnome` whenever there is one. Picking the right session from the menu on the password screen works.
+
+**Workaround in this channel:** the patched `gnome-session-shepherd` behind `gdm/greeter-mode` (`px/packages/gnome.scm`) ships no session entry. GNOME systems get theirs from the stock package.
+
+**Remove when:** a system without GNOME has no `gnome.desktop` in `/run/current-system/profile/share/wayland-sessions`. Delete the `delete-session-entry` phase and this entry.
