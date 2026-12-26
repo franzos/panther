@@ -364,6 +364,7 @@ gh_release "reviu-dev/reviu" "reviu"
 gh_release "MaplePrivacyLabs/Maple" "maple"
 gh_release "anomalyco/opencode" "opencode"
 gh_release "stablyai/orca" "orca-ide"
+gh_release "openchamber/openchamber" "openchamber"
 check "ghostty" ghostty_latest
 
 # --- Source Builds (GitHub) ---

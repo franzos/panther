@@ -466,6 +466,118 @@ This package repackages the official Debian build, patching the bundled
 Chromium runtime for the Guix store.")
     (license license:expat)))
 
+(define-public openchamber
+  (package
+    (name "openchamber")
+    (version "2.12.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://github.com/openchamber/openchamber/releases/download/v"
+             version "/OpenChamber-" version "-linux-amd64.deb"))
+       (file-name (string-append name "-" version ".deb"))
+       (sha256
+        (base32 "1a6gclha1l7vqsq3jksrwq63ngpm11p96cw1224cdj5r97cxp7zn"))))
+    (build-system chromium-binary-build-system)
+    (arguments
+     (list
+      ;; ~170MB deb, faster to fetch from GitHub than a substitute.
+      #:substitutable? #f
+      #:wrapper-plan
+      #~(append
+         (map (lambda (file)
+                (string-append "opt/OpenChamber/" file))
+              '("openchamber"
+                "chrome-sandbox"
+                "chrome_crashpad_handler"
+                "libffmpeg.so"
+                "libvk_swiftshader.so"
+                "libvulkan.so.1"
+                "resources/notifier/openchamber-notifier"
+                "resources/window-blur/openchamber-window-blur"
+                "resources/app.asar.unpacked/node_modules/node-pty/bin/linux-x64-150/node-pty.node"
+                "resources/app.asar.unpacked/node_modules/node-pty/build/Release/pty.node"
+                "resources/app.asar.unpacked/node_modules/node-pty/prebuilds/linux-x64/pty.node"
+                "resources/opencode-server/assets/@ff-labs/fff-bin-linux-x64-gnu/libfff_c.so"
+                "resources/opencode-server/assets/@lydell/node-pty-linux-x64/prebuilds/linux-x64/pty.node"
+                "resources/opencode-server/assets/@opencode/pty-linux-x64-gnu/bin/opencode-pty"
+                "resources/opencode-server/assets/@parcel/watcher-linux-x64-glibc/watcher.node"
+                "resources/opencode-server/assets/@yuuang/ffi-rs-linux-x64-gnu/ffi-rs.linux-x64-gnu.node"))
+         ;; Patching drops $ORIGIN; the speech addons load their siblings.
+         (append-map
+          (lambda (entry)
+            (let ((dir (string-append "resources/app.asar.unpacked/node_modules/"
+                                      (car entry) "/")))
+              (map (lambda (file)
+                     (list (string-append "opt/OpenChamber/" dir file)
+                           `(("out" ,(string-append "/share/openchamber/"
+                                                    dir)))))
+                   (cdr entry))))
+          '(("sherpa-onnx-linux-x64"
+             "sherpa-onnx.node" "libsherpa-onnx-c-api.so" "libonnxruntime.so")
+            ("piper-phonemize-linux-x64"
+             "piper-phonemize.node" "libpiper_phonemize_core.so"))))
+      #:install-plan
+      #~'(("opt/OpenChamber/" "/share/openchamber")
+          ("usr/share/applications/" "/share/applications")
+          ("usr/share/icons/" "/share/icons"))
+      #:modules
+      '((nonguix build chromium-binary-build-system)
+        (guix build utils)
+        (nonguix build utils)
+        (srfi srfi-1))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'install 'patch-desktop
+            (lambda _
+              (substitute* "usr/share/applications/openchamber.desktop"
+                (("Exec=/opt/OpenChamber/openchamber")
+                 (string-append "Exec=" #$output "/bin/openchamber")))))
+          ;; With these files the app downloads new releases and installs them
+          ;; with "pkexec apt".
+          (add-before 'install 'disable-updater
+            (lambda _
+              (delete-file "opt/OpenChamber/resources/package-type")
+              (delete-file "opt/OpenChamber/resources/app-update.yml")))
+          (add-before 'install-wrapper 'install-exe
+            (lambda _
+              (let ((bin (string-append #$output "/bin")))
+                (mkdir-p bin)
+                (symlink (string-append #$output
+                                        "/share/openchamber/openchamber")
+                         (string-append bin "/openchamber")))))
+          ;; patchelf drops $ORIGIN, which the main binary needs for
+          ;; libffmpeg.so.
+          (add-after 'install-exe 'set-bundled-rpath
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((app (string-append #$output "/share/openchamber")))
+                (invoke "patchelf" "--add-rpath"
+                        (string-append app ":" (assoc-ref inputs "nss")
+                                       "/lib/nss")
+                        (string-append app "/openchamber")))))
+          ;; Chromium picks its password backend from the desktop environment;
+          ;; on unrecognized ones (wlroots compositors such as niri) it falls
+          ;; back to the plaintext store and won't persist logins.  Force
+          ;; libsecret so it reaches whatever Secret Service is running.
+          (add-after 'install-wrapper 'force-libsecret
+            (lambda _
+              (substitute* (string-append #$output "/bin/openchamber")
+                (("share/openchamber/openchamber\" ")
+                 "share/openchamber/openchamber\" --password-store=gnome-libsecret ")))))))
+    (supported-systems '("x86_64-linux"))
+    (home-page "https://openchamber.dev")
+    (synopsis "Desktop workspace for OpenCode agents")
+    (description
+     "OpenChamber is a desktop workspace for AI coding agents, built on
+OpenCode.  It runs one agent or coordinates several, with chat, diff and Git
+views, terminals, a built-in browser and scheduled tasks, and connects to
+OpenChamber on other machines.  The OpenCode server is bundled.
+
+This package repackages the official Debian build, patching the bundled
+Chromium runtime for the Guix store and disabling the built-in updater.")
+    (license license:expat)))
+
 (define-public maple
   (package
     (name "maple")
