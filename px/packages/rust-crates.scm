@@ -47500,7 +47500,7 @@
                  rust-serde-1.0.228
                  rust-serde-core-1.0.228
                  rust-serde-derive-1.0.228
-                 rust-serde-json-1.0.149
+                 rust-serde-json-1.0.157
                  rust-serde-repr-0.1.20
                  rust-serde-urlencoded-0.7.1
                  rust-sha2-0.10.9
@@ -47555,7 +47555,6 @@
                  rust-tokio-macros-2.7.0
                  rust-tokio-rustls-0.26.4
                  rust-tokio-stream-0.1.18
-                 rust-tokio-test-0.4.5
                  rust-tokio-util-0.7.18
                  rust-toml-0.5.11
                  rust-toml-datetime-1.1.1+spec-1.1.0
