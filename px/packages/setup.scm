@@ -49,7 +49,7 @@
 (define-public guix-install
   (package
     (name "guix-install")
-    (version "0.1.23")
+    (version "0.1.24")
     (source
      (origin
        (method git-fetch)
@@ -58,7 +58,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "076r1b95n059nknnnyn1pymfnsms9sq7v3lqaimwyd7vzy9flc9a"))))
+        (base32 "08yzmgr26hxb3hk42ln9j02nqbbd23h6fpinrli5kvyl8ap4qfh0"))))
     (build-system cargo-build-system)
     (arguments
      (list

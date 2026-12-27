@@ -20123,6 +20123,10 @@
   (crate-source "libguix" "0.1.7"
                 "0qnkl17lf8iq3a3lwv86nnjkivymbkjd2ya59dzgjqk295dq4lqa"))
 
+(define rust-libguix-0.2.0
+  (crate-source "libguix" "0.2.0"
+                "1zx2n3rsdfjyp5ms3dp00hpw93k4fc61a16frs1c7aa4dl55ys91"))
+
 (define rust-libheif-rs-1.0.2
   (crate-source "libheif-rs" "1.0.2"
                 "01xrrv1is5i9capxvx3aj45q1vdw2a31rwbhf1q841wp1h52rhs0"))
@@ -47905,7 +47909,7 @@
                      rust-lexpr-0.2.7
                      rust-lexpr-macros-0.2.2
                      rust-libc-0.2.189
-                     rust-libguix-0.1.18
+                     rust-libguix-0.2.0
                      rust-libloading-0.8.9
                      rust-libm-0.2.16
                      rust-libredox-0.1.23
