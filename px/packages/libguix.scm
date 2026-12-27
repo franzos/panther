@@ -11,11 +11,10 @@
 ;; self-contained; the canonical source lives in
 ;; <https://github.com/franzos/guix-rs> under polkit/.
 ;;
-;; Two distinct actions are shipped: one for `guix system reconfigure'
-;; and one for `guix pull'.  Both are argv-constrained so they only
-;; match the exact subcommand they cover -- without that constraint a
-;; single action would gate every invocation of the trusted guix binary,
-;; which is too coarse.
+;; Three actions are shipped: `guix system', `guix pull' and
+;; `guix time-machine'.  pkexec picks one by program path and first
+;; argument and ignores the argv2 annotation, so each action covers every
+;; command that starts with its subcommand.
 
 (define %libguix-system-reconfigure-policy
   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
@@ -29,7 +28,7 @@
 
   <action id=\"org.libguix.system-reconfigure\">
     <description>Reconfigure the Guix system</description>
-    <message>Authentication is required to reconfigure the Guix system.</message>
+    <message>Authentication is required to reconfigure the Guix system: $(command_line)</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -56,7 +55,7 @@
 
   <action id=\"org.libguix.system-pull\">
     <description>Update the Guix catalog</description>
-    <message>Authentication is required to fetch the latest Guix catalog.</message>
+    <message>Authentication is required to fetch the latest Guix catalog: $(command_line)</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -82,7 +81,7 @@
 
   <action id=\"org.libguix.system-upgrade\">
     <description>Update the Guix system</description>
-    <message>Authentication is required to update the Guix system.</message>
+    <message>Authentication is required to update the Guix system: $(command_line)</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -99,7 +98,7 @@
 (define-public libguix-polkit
   (package
     (name "libguix-polkit")
-    (version "0.0.4")
+    (version "0.0.5")
     (source #f)
     (build-system trivial-build-system)
     (inputs
@@ -138,8 +137,8 @@
 @code{libguix} to invoke @command{guix system reconfigure},
 @command{guix pull} and @command{guix time-machine} via
 @command{pkexec}.  All actions are keyed on
-the system Guix at @file{/run/current-system/profile/bin/guix} and
-argv-constrained to their respective subcommand.  They use
+the system Guix at @file{/run/current-system/profile/bin/guix} and on
+its first argument, and the prompt names the full command.  They use
 @code{auth_admin_keep} so successive invocations within a few minutes
 do not re-prompt.
 
