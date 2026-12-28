@@ -52,7 +52,7 @@ this tool is developed for PantherX team internal usage.")
 (define-public guix-gui
   (package
     (name "guix-gui")
-    (version "0.2.0")
+    (version "0.2.1")
     (source
      (origin
        (method git-fetch)
@@ -61,7 +61,7 @@ this tool is developed for PantherX team internal usage.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0mz5r6g02zr6zpl52aa8gqj2x88piz9p55id4j1qf1sr6qgb0irx"))))
+        (base32 "12c6i2jppmvakpwbganin4iarnkq2jn88g3hzpgm0n1kc5clns9m"))))
     (build-system cargo-build-system)
     (arguments
      (list
