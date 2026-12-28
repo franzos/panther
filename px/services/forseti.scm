@@ -19,8 +19,13 @@
 ;; daemon when it's missing. Non-secret env (URLs, log level) comes from the
 ;; `environment-variables` field.
 ;;
-;; The Kratos identity schema is embedded in the generated kratos.yml as a
-;; base64 data: URL so no separate schema file has to be deployed.
+;; Kratos doesn't expand variables in hooks, so the generated kratos.yml holds
+;; a sentinel in place of the audit token. The start code fills the token in to
+;; a copy under /var/run that only the Kratos user can read.
+;;
+;; The identity schema and the audit template are embedded in kratos.yml as
+;; base64:// URLs. Both are byte-identical to forseti-config/assets in the
+;; Forseti repository; `forseti-config check' compares them.
 
 (define-module (px services forseti)
   #:use-module (gnu services)
@@ -30,11 +35,13 @@
   #:use-module (gnu packages admin)
   #:use-module (gnu packages databases)
   #:use-module (gnu system shadow)
+  #:use-module (guix base64)
   #:use-module (guix gexp)
   #:use-module (guix records)
   #:use-module ((px packages authentication) #:prefix pkg:)
   #:use-module (srfi srfi-1)
-  #:use-module (rnrs bytevectors)
+  #:use-module (ice-9 binary-ports)
+  #:use-module (web uri)
 
   #:export (ory-kratos-configuration
             ory-kratos-configuration?
@@ -42,6 +49,7 @@
             ory-kratos-configuration-config-file
             ory-kratos-configuration-environment-variables
             ory-kratos-configuration-environment-file
+            ory-kratos-configuration-forseti-environment-file
             ory-kratos-configuration-user
             ory-kratos-configuration-group
             ory-kratos-configuration-log-file
@@ -177,6 +185,11 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
   (environment-file
    ory-kratos-configuration-environment-file
    (default "/etc/forseti/kratos.env"))
+  ;; When set, config-file holds %audit-token-sentinel and the token comes from
+  ;; environment-file or this file.
+  (forseti-environment-file
+   ory-kratos-configuration-forseti-environment-file
+   (default #f))
   (user
    ory-kratos-configuration-user
    (default "ory"))
@@ -300,9 +313,53 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
 ;; `serve`.
 ;;
 
+(define %audit-token-sentinel "@FORSETI_AUDIT_TOKEN@")
+
+(define (kratos-file-with-token config-file user environment-file
+                                forseti-environment-file)
+  "Return a gexp that writes CONFIG-FILE with the audit token filled in to a
+file only USER can read, and evaluates to the name of that file."
+  #~(let* ((lookup
+            (lambda (key entries)
+              ((@ (srfi srfi-1) any)
+               (lambda (entry)
+                 (and (string-prefix? key entry)
+                      (substring entry (string-length key))))
+               entries)))
+           (token
+            (or (lookup "FORSETI_AUDIT_TOKEN="
+                        #$(environment-file-entries environment-file))
+                (lookup "FORSETI_AUDIT__WEBHOOK_TOKEN="
+                        #$(environment-file-entries forseti-environment-file))
+                (error (format #f "kratos: no audit token; set \
+FORSETI_AUDIT__WEBHOOK_TOKEN in ~a" #$forseti-environment-file))))
+           (config
+            (call-with-input-file #$config-file
+              (@ (ice-9 textual-ports) get-string-all)
+              #:encoding "ISO-8859-1"))
+           (file "/var/run/kratos.yml"))
+      ;; Only characters that are literal in a double-quoted YAML scalar.
+      (unless ((@ (ice-9 regex) string-match) "^[A-Za-z0-9._~+/=-]{32,}$" token)
+        (error "kratos: the audit token has to be at least 32 characters, \
+only letters, digits and ._~+/=-, without quotes or spaces"))
+      (let* ((owner (getpwnam #$user))
+             ;; Created with mode 0600.
+             (port (mkstemp (string-append file ".XXXXXX")))
+             (temporary (port-filename port)))
+        (set-port-encoding! port "ISO-8859-1")
+        (display ((@ (ice-9 string-fun) string-replace-substring)
+                  config #$%audit-token-sentinel token)
+                 port)
+        (chown port (passwd:uid owner) (passwd:gid owner))
+        (chmod port #o400)
+        (close-port port)
+        (rename-file temporary file)
+        file)))
+
 (define (ory-kratos-shepherd-service config)
   (match-record config <ory-kratos-configuration>
     (package config-file environment-variables environment-file
+     forseti-environment-file
      user group log-file state-directory requirement auto-migrate? dev?)
     (let* ((kratos (file-append package "/bin/kratos"))
            (migrate-prov '(kratos-migrate))
@@ -332,8 +389,12 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
                              '(user-processes)))
         ;; Mail stays in the queue without --watch-courier.
         (start (constructor
-                (append (list kratos "serve" "--watch-courier"
-                              "-c" config-file)
+                (append (list kratos "serve" "--watch-courier" "-c"
+                              (if forseti-environment-file
+                                  (kratos-file-with-token
+                                   config-file user environment-file
+                                   forseti-environment-file)
+                                  config-file))
                         (if dev? '("--dev") '()))))
         (stop #~(make-kill-destructor #:grace-period 10)))))))
 
@@ -540,12 +601,71 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
    forseti-stack-configuration-forseti-log-file
    (default "/var/log/forseti.log")))
 
-;; Minimal Kratos identity schema embedded as a data: URL so no schema file
-;; has to be deployed alongside the config.
+(define (base64-url file)
+  "Return the contents of FILE, a <local-file>, as a base64:// URL."
+  (string-append "base64://"
+                 (base64-encode
+                  (call-with-input-file (local-file-absolute-file-name file)
+                    get-bytevector-all
+                    #:binary #t))))
+
 (define %kratos-identity-schema
-  "{\"$id\":\"https://schemas.ory.sh/presets/kratos/identity.email.schema.json\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Person\",\"type\":\"object\",\"properties\":{\"traits\":{\"type\":\"object\",\"properties\":{\"email\":{\"type\":\"string\",\"format\":\"email\",\"title\":\"E-Mail\",\"ory.sh/kratos\":{\"credentials\":{\"password\":{\"identifier\":true},\"webauthn\":{\"identifier\":true},\"passkey\":{\"display_name\":true},\"code\":{\"identifier\":true,\"via\":\"email\"}},\"recovery\":{\"via\":\"email\"},\"verification\":{\"via\":\"email\"}}}},\"required\":[\"email\"],\"additionalProperties\":false}}}")
+  (local-file "aux-files/forseti/identity.schema.json"))
+
+(define %kratos-audit-template
+  (local-file "aux-files/forseti/audit_event.jsonnet"))
+
+(define (kratos-hooks indent names action)
+  "Return a YAML list with the Kratos hooks NAMES, then a web_hook that reports
+ACTION to Forseti unless ACTION is #f."
+  (string-concatenate
+   (map (lambda (line)
+          (string-append (make-string indent #\space) line "\n"))
+        (append
+         (map (lambda (name) (string-append "- hook: " name)) names)
+         (if action
+             (list "- hook: web_hook"
+                   "  config:"
+                   (string-append "    url: http://127.0.0.1:"
+                                  (number->string %forseti-internal)
+                                  "/internal/audit/kratos?action=" action)
+                   "    method: POST"
+                   (string-append "    body: "
+                                  (base64-url %kratos-audit-template))
+                   "    response:"
+                   "      ignore: true"
+                   "    auth:"
+                   "      type: api_key"
+                   "      config:"
+                   "        name: Authorization"
+                   (string-append "        value: \"Bearer "
+                                  %audit-token-sentinel "\"")
+                   "        in: header")
+             '())))))
 
 (define (kratos-config base-url audit?)
+  (define (after-method method names action)
+    (if (or audit? (pair? names))
+        (string-append "        " method ":\n"
+                       "          hooks:\n"
+                       (kratos-hooks 12 names (and audit? action)))
+        ""))
+
+  (define (after-flow action)
+    (if audit?
+        (string-append "      after:\n"
+                       "        hooks:\n"
+                       (kratos-hooks 10 '() action))
+        ""))
+
+  (define relying-party
+    (string-append
+     "        rp:\n"
+     "          id: " (uri-host (string->uri base-url)) "\n"
+     "          display_name: forseti\n"
+     "          origins:\n"
+     "            - " base-url "\n"))
+
   ;; Production-shaped Kratos config. DSN and `secrets.*` come from env
   ;; (DSN / SECRETS_COOKIE / SECRETS_CIPHER / COURIER_SMTP_CONNECTION_URI) so
   ;; they stay out of the store.
@@ -584,12 +704,25 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
     "      enabled: true\n"
     "      config:\n"
     "        lifespan: 15m\n"
+    "    link:\n"
+    "      enabled: true\n"
+    "      config:\n"
+    "        lifespan: 15m\n"
     "    totp:\n"
     "      enabled: true\n"
     "      config:\n"
     "        issuer: forseti\n"
     "    lookup_secret:\n"
     "      enabled: true\n"
+    "    webauthn:\n"
+    "      enabled: true\n"
+    "      config:\n"
+    "        passwordless: false\n"
+    relying-party
+    "    passkey:\n"
+    "      enabled: true\n"
+    "      config:\n"
+    relying-party
     "  flows:\n"
     "    error:\n"
     "      ui_url: " base-url "/error\n"
@@ -597,45 +730,40 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
     "      ui_url: " base-url "/settings\n"
     "      privileged_session_max_age: 15m\n"
     "      required_aal: highest_available\n"
+    "      after:\n"
+    (after-method "password" '("revoke_active_sessions") "password.changed")
+    (after-method "totp" '() "mfa.totp.enrolled")
+    (after-method "lookup_secret" '() "mfa.lookup.regenerated")
+    (after-method "webauthn" '() "mfa.webauthn.added")
+    (after-method "profile" '() "profile.updated")
     "    recovery:\n"
     "      enabled: true\n"
     "      ui_url: " base-url "/recovery\n"
+    (after-flow "password.recovered")
     "    verification:\n"
     "      enabled: true\n"
     "      ui_url: " base-url "/verification\n"
+    (after-flow "verification.completed")
     "    logout:\n"
     "      after:\n"
     "        default_browser_return_url: " base-url "/login\n"
     "    login:\n"
     "      ui_url: " base-url "/login\n"
     "      lifespan: 10m\n"
-    (if audit?
-        (string-append
-         "      after:\n"
-         "        password:\n"
-         "          hooks:\n"
-         "            - hook: web_hook\n"
-         "              config:\n"
-         "                url: http://127.0.0.1:" (number->string %forseti-internal)
-         "/internal/audit/kratos?action=auth.login\n"
-         "                method: POST\n"
-         "                body: base64://e30=\n"
-         "                response:\n"
-         "                  ignore: true\n"
-         "                auth:\n"
-         "                  type: api_key\n"
-         "                  config:\n"
-         "                    name: Authorization\n"
-         "                    value: \"Bearer ${FORSETI_AUDIT_TOKEN}\"\n"
-         "                    in: header\n")
-        "")
+    "      after:\n"
+    (string-concatenate
+     (map (lambda (method)
+            (after-method method '("require_verified_address") "auth.login"))
+          '("password" "passkey")))
     "    registration:\n"
     "      lifespan: 10m\n"
     "      ui_url: " base-url "/registration\n"
     "      after:\n"
-    "        password:\n"
-    "          hooks:\n"
-    "            - hook: session\n"
+    (string-concatenate
+     (map (lambda (method)
+            (after-method method '("session" "show_verification_ui")
+                          "identity.created"))
+          '("password" "passkey" "webauthn" "code")))
     "log:\n"
     "  level: info\n"
     "  format: json\n"
@@ -650,8 +778,7 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
     "  default_schema_id: default\n"
     "  schemas:\n"
     "    - id: default\n"
-    "      url: base64://"
-    (base64-encode %kratos-identity-schema) "\n")))
+    "      url: " (base64-url %kratos-identity-schema) "\n")))
 
 (define (hydra-config base-url dcr?)
   ;; Issuer + login/consent/logout/device URLs all point at the public origin.
@@ -801,6 +928,8 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
                   (config-file kratos-file)
                   (environment-variables `(("DSN" . ,kratos-dsn)))
                   (environment-file (envf "kratos.env"))
+                  (forseti-environment-file
+                   (and audit-webhook? (not kratos) (envf "forseti.env")))
                   (user "kratos")
                   (group "kratos")
                   (log-file kratos-log-file)
@@ -824,28 +953,3 @@ WAIT?, it returns once COMMAND is done, and fails when COMMAND does."
                   (group "forseti")
                   (log-file forseti-log-file)
                   (requirement `(hydra kratos ,@postgres)))))))))
-
-;; Tiny base64 encoder for embedding the identity schema as a data URL.
-(define (base64-encode str)
-  (let* ((alphabet "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
-         (bytes (string->utf8 str))
-         (len (bytevector-length bytes))
-         (out (open-output-string)))
-    (let loop ((i 0))
-      (when (< i len)
-        (let* ((b0 (bytevector-u8-ref bytes i))
-               (b1 (if (< (+ i 1) len) (bytevector-u8-ref bytes (+ i 1)) 0))
-               (b2 (if (< (+ i 2) len) (bytevector-u8-ref bytes (+ i 2)) 0))
-               (n (logior (ash b0 16) (ash b1 8) b2)))
-          (write-char (string-ref alphabet (logand (ash n -18) 63)) out)
-          (write-char (string-ref alphabet (logand (ash n -12) 63)) out)
-          (write-char (if (< (+ i 1) len)
-                          (string-ref alphabet (logand (ash n -6) 63))
-                          #\=)
-                      out)
-          (write-char (if (< (+ i 2) len)
-                          (string-ref alphabet (logand n 63))
-                          #\=)
-                      out))
-        (loop (+ i 3))))
-    (get-output-string out)))

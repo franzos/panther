@@ -484,7 +484,6 @@ Postgres uses unix-socket peer authentication: each daemon runs as a system user
 
 ```bash
 sudo install -d -m 700 /etc/forseti
-AUDIT_TOKEN=$(openssl rand -hex 24)   # shared, only needed when audit-webhook? is on
 
 # Hydra: system secret (>= 16 bytes)
 printf 'SECRETS_SYSTEM=%s\n' "$(openssl rand -hex 16)" \
@@ -494,21 +493,26 @@ printf 'SECRETS_SYSTEM=%s\n' "$(openssl rand -hex 16)" \
 sudo tee /etc/forseti/kratos.env >/dev/null <<EOF
 SECRETS_COOKIE=$(openssl rand -hex 16)
 SECRETS_CIPHER=$(openssl rand -hex 16)
-FORSETI_AUDIT_TOKEN=$AUDIT_TOKEN
 EOF
 
-# Forseti: audit token (must match the kratos one) + cookie secret (>= 32 bytes)
+# Forseti: audit token + cookie secret (>= 32 bytes each)
 sudo tee /etc/forseti/forseti.env >/dev/null <<EOF
-FORSETI_AUDIT__WEBHOOK_TOKEN=$AUDIT_TOKEN
+FORSETI_AUDIT__WEBHOOK_TOKEN=$(openssl rand -hex 32)
 FORSETI_SECURITY__COOKIE_SECRET=$(openssl rand -hex 32)
 EOF
 
 sudo chmod 600 /etc/forseti/*.env
 ```
 
-`openssl rand -hex 16` produces 32 hex characters (32 bytes), which satisfies the Kratos cipher length. When `audit-webhook?` is `#f`, the `FORSETI_AUDIT_TOKEN` line is unnecessary.
+`openssl rand -hex 16` produces 32 hex characters (32 bytes), which satisfies the Kratos cipher length.
 
 The files hold one `KEY=value` per line, plus blank lines and `#` comments. Values are taken literally: no quotes, no `export`, no `$` expansion. They have to be ASCII. Restart the daemon after a change.
+
+**Audit log:** with `audit-webhook?` on, Kratos reports registrations, sign-ins and account changes to Forseti's audit log. Both use the token in `forseti.env`. `kratos.yml` in the store only has a placeholder; each start of Kratos writes a copy with the token to `/var/run/kratos.yml`, readable only by the `kratos` user. Without a token of at least 32 characters (letters, digits and `._~+/=-`), Kratos doesn't start. After changing it, restart both `kratos` and `forseti`.
+
+If Forseti accepts several tokens (`FORSETI_AUDIT__WEBHOOK_TOKEN=["new","old"]`), set `FORSETI_AUDIT_TOKEN` in `kratos.env` to the one Kratos sends. It wins over `forseti.env`, so it has to be one of Forseti's.
+
+**Verified addresses:** signing in with a password or passkey needs a verified email address. Existing users without one get a verification mail at their next login and have to confirm it first, so set up mail before you upgrade.
 
 **Mail:** Kratos sends verification and recovery mail through the relay in `kratos.env`. Without it, the mails stay in the queue:
 
@@ -576,9 +580,9 @@ backend be_kratos     # Kratos public; admin :4434 stays on loopback, never prox
 | `postgres-requirement` | `'(postgres)` | Shepherd services the daemons wait for when `manage-postgres?` is `#f`. Use `'()` for a database on another host, and set `DSN` in `kratos.env` and `hydra.env` |
 | `secrets-directory` | `"/etc/forseti"` | Directory holding the per-service env-files |
 | `enable-dynamic-client-registration?` | `#f` | Enable Hydra DCR (`/oauth2/register`) for MCP-style clients |
-| `audit-webhook?` | `#t` | Emit the Kratos audit web_hook to Forseti's internal listener |
+| `audit-webhook?` | `#t` | Report Kratos registrations, sign-ins and account changes to Forseti's audit log |
 | `dev?` | `#f` | Run the Ory daemons with `--dev` (no proxy needed); never in production |
-| `kratos` / `hydra` / `forseti` | unset | Override the generated config file for a service with your own file-like |
+| `kratos` / `hydra` / `forseti` | unset | Override the generated config file for a service with your own file-like. It's used as is: a `kratos` of your own brings its own audit hooks and token |
 | `postgres-host` | `"localhost"` | Reserved; peer auth uses the local socket |
 | `kratos-log-file` / `hydra-log-file` / `forseti-log-file` | `/var/log/{kratos,hydra,forseti}.log` | Per-service log files |
 
@@ -589,6 +593,7 @@ backend be_kratos     # Kratos public; admin :4434 stays on loopback, never prox
 | `config-file` | (required) | The kratos.yml / hydra.yml |
 | `environment-variables` | `'()` | Non-secret env (e.g. `DSN`) as a `(string . string)` alist |
 | `environment-file` | `/etc/forseti/{kratos,hydra}.env` | Operator-supplied secrets file, read as root at start; `#f` for none |
+| `forseti-environment-file` | `#f` | `ory-kratos` only, set by the stack: where the audit token comes from when `config-file` has the placeholder `@FORSETI_AUDIT_TOKEN@` |
 | `auto-migrate?` | `#t` | Run `migrate sql` as a one-shot before serve |
 | `dev?` | `#f` | Append `--dev` to the serve command |
 | `user` / `group` | `"ory"` | System user/group (the stack overrides these to the per-role names) |

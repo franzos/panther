@@ -6,8 +6,9 @@
 ;; auth with per-daemon roles, and asserts the whole chain comes up and wires
 ;; together: the role one-shot + both Ory migrations complete, the three
 ;; daemons run, Hydra's discovery issuer matches base-url, the admin API
-;; answers, both health endpoints are ok, and a real OAuth2 authorize request
-;; redirects to Forseti's login URL.
+;; answers, both health endpoints are ok, a real OAuth2 authorize request
+;; redirects to Forseti's login URL, and a registration in Kratos arrives in
+;; Forseti's audit log.
 ;;
 ;; Run it (KVM if /dev/kvm exists, else TCG):
 ;;
@@ -24,6 +25,7 @@
   #:use-module (gnu services networking)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages networking)
+  #:use-module (gnu packages sqlite)
   #:use-module (guix gexp)
   #:export (%test-forseti-stack))
 
@@ -39,6 +41,8 @@
                "COURIER_SMTP_CONNECTION_URI="
                "smtp://user:pa$$@127.0.0.1:1025/?disable_starttls=true\n")))
 
+(define %audit-token "test-audit-token-0123456789abcdef")
+
 (define %hydra-env
   (plain-file "hydra.env"
               "SECRETS_SYSTEM=test-system-secret-0123456789\n"))
@@ -48,7 +52,7 @@
   ;; config. The token is required (figment nests with a double underscore).
   (plain-file "forseti.env"
               (string-append
-               "FORSETI_AUDIT__WEBHOOK_TOKEN=test-audit-token-0123456789abcdef\n"
+               "FORSETI_AUDIT__WEBHOOK_TOKEN=" %audit-token "\n"
                ;; Decoded to >= 32 bytes: 64 hex chars = 32 bytes.
                "FORSETI_SECURITY__COOKIE_SECRET="
                "7c1f3ab09de25846b1c7f0e93a5d2864f8e1b6073c9da25e4b7160fd8a93c52e\n")))
@@ -81,9 +85,7 @@
       (forseti-stack-services
        (forseti-stack-configuration
         (base-url %base-url)
-        (dev? #t)
-        ;; No webhook so kratos.yml does not reference an extra token.
-        (audit-webhook? #f)))
+        (dev? #t)))
       %base-services))))
 
 (define (run-forseti-stack-test)
@@ -461,7 +463,113 @@
                 (dump-log 'kratos-log-mail "/var/log/kratos.log")
                 hit?)))
 
-          ;; --- (8) no secrets, no daemon ---------------------------------------
+          ;; --- (8) kratos reports to forseti's audit log ----------------------
+          (define kratos-api "http://127.0.0.1:4433/self-service/")
+
+          (define (submit flow-type fields)
+            (let ((id (json-field
+                       (cdr (guest (string-append curl " -s " kratos-api
+                                                  flow-type "/api")))
+                       "id")))
+              (pk flow-type
+                  (cdr (guest (string-append
+                               curl " -s -X POST '" kratos-api flow-type
+                               "?flow=" (or id "none") "' "
+                               "-H 'Content-Type: application/json' "
+                               "-d '{\"method\":\"password\","
+                               "\"password\":\"correct-horse-7431\","
+                               fields "}'"))))))
+
+          (define (audited-registration? email)
+            (submit "registration"
+                    (string-append "\"traits\":{\"email\":\"" email "\"}"))
+            (let loop ((i 20))
+              (let ((rows (cdr (guest
+                                (string-append
+                                 #$(file-append sqlite "/bin/sqlite3")
+                                 " /var/lib/forseti/forseti.db \""
+                                 "SELECT count(*) FROM audit_events "
+                                 "WHERE action='identity.created' "
+                                 "AND actor_email='" email "'\" 2>&1")))))
+                (cond
+                 ((string=? "1" (string-trim-right rows)) #t)
+                 ((> i 0) (sleep 1) (loop (- i 1)))
+                 (else (pk 'audit-rows rows) #f)))))
+
+          (define (restart-kratos)
+            (marionette-eval
+             '(begin
+                (use-modules (gnu services herd))
+                (stop-service 'kratos)
+                (false-if-exception (start-service 'kratos))
+                (false-if-exception (start-service 'forseti)))
+             marionette)
+            (wait-for-http "http://localhost:4433/health/ready" 10)
+            (wait-for-http "http://localhost:3000/healthz" 10))
+
+          (test-equal "only kratos can read its config with the token"
+            "400 kratos:kratos"
+            (string-trim-right
+             (cdr (guest "stat -c '%a %U:%G' /var/run/kratos.yml"))))
+
+          (test-assert "a registration leaves an audit row"
+            (audited-registration? "b@example.com"))
+
+          (test-assert "an unverified address can't sign in"
+            (string-contains
+             (submit "login" "\"identifier\":\"b@example.com\"")
+             "session_verified_address_required"))
+
+          ;; The bracket keeps the pattern from matching grep's own arguments.
+          (test-equal "the token is in no log and no process arguments"
+            ""
+            (cdr (guest (string-append
+                         "grep -rlsa '"
+                         #$(string-append (string-drop-right %audit-token 1)
+                                          "[" (string-take-right %audit-token 1)
+                                          "]")
+                         "' /var/log /proc/[0-9]*/cmdline"))))
+
+          (test-assert "a restart picks up a new token"
+            (begin
+              (guest (string-append
+                      "sed -i s/" #$%audit-token "/" #$(string-reverse %audit-token)
+                      "/ /etc/forseti/forseti.env"))
+              (restart-kratos)
+              (audited-registration? "c@example.com")))
+
+          (test-assert "FORSETI_AUDIT_TOKEN picks one of several tokens"
+            (begin
+              (guest (string-append
+                      "sed -i 's/^\\(FORSETI_AUDIT__WEBHOOK_TOKEN\\)=.*/"
+                      "\\1=[\"" #$(string-reverse %audit-token) "\",\""
+                      #$%audit-token "\"]/' /etc/forseti/forseti.env; "
+                      "echo FORSETI_AUDIT_TOKEN=" #$%audit-token
+                      " >> /etc/forseti/kratos.env"))
+              (restart-kratos)
+              (audited-registration? "d@example.com")))
+
+          (test-assert "kratos doesn't start without a token"
+            (begin
+              (guest (string-append
+                      "sed -i /^FORSETI_AUDIT_TOKEN/d /etc/forseti/kratos.env; "
+                      "sed -i.bak /^FORSETI_AUDIT__/d /etc/forseti/forseti.env"))
+              (restart-kratos)
+              (and (not (herd-running? 'kratos))
+                   (eqv? 0 (car (guest "grep -s 'kratos: no audit token' \
+/var/log/messages"))))))
+
+          (test-assert "kratos starts again with one"
+            (begin
+              (guest (string-append
+                      "sed s/=.*/=" #$%audit-token "/ /etc/forseti/forseti.env.bak"
+                      " | grep ^FORSETI_AUDIT__ >> /etc/forseti/forseti.env"))
+              (restart-kratos)
+              (audited-registration? "e@example.com")))
+
+          (dump-log 'forseti-log-audit "/var/log/forseti.log")
+
+          ;; --- (9) no secrets, no daemon ---------------------------------------
           (test-assert "kratos doesn't start without its env-file"
             (begin
               (marionette-eval
@@ -511,6 +619,7 @@
 Hydra, Forseti) on Postgres unix-socket peer authentication with per-daemon
 roles, in dev mode, then assert the role + migration one-shots complete, the
 three daemons run, Hydra's discovery issuer matches base-url, the admin API
-answers, both health endpoints are ok, and an OAuth2 authorize request
-redirects to the Forseti login URL.")
+answers, both health endpoints are ok, an OAuth2 authorize request redirects
+to the Forseti login URL, and a registration in Kratos arrives in Forseti's
+audit log.")
    (value (run-forseti-stack-test))))
