@@ -165,17 +165,17 @@ DRM support, and VA-API hardware video acceleration patches.")
                      "https://github.com/chromium/chromium/blob/" version
                      "/third_party/widevine/LICENSE"))))))
 
-(define ladybird-commit "1f642808437bbb82640466cda88e9be609b08755")
+(define ladybird-commit "839165a3e293f736395ac4268ce3c5ea1f489e99")
 
 (define ladybird-source
   (origin
     (method git-fetch)
     (uri (git-reference
           (url "https://github.com/LadybirdBrowser/ladybird")
-          (commit "2026.51.0")))
-    (file-name (git-file-name "ladybird" "2026.51.0"))
+          (commit "2026.52.0")))
+    (file-name (git-file-name "ladybird" "2026.52.0"))
     (sha256
-     (base32 "03j65h380jd0h9aq4nmiqzh4d9x29l4ffcpgly7wdyhbqk9qvgm1"))))
+     (base32 "0yydpsz0p8zjk9fhl1lg5g96mmyacpavbxawa19c86idpn8a9ky6"))))
 
 (define-public zmij
   (package
@@ -219,7 +219,15 @@ decimal representation that round-trips.")
     (arguments
      (list
       #:build-type "Release"
-      #:configure-flags #~(list "-DMI_SECURE=ON")))))
+      #:configure-flags #~(list "-DMI_SECURE=ON")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'add-thread-reseed-heaps
+            (lambda _
+              (invoke "patch" "-p1" "-i"
+                      (string-append #$ladybird-source
+                                     "/Meta/CMake/vcpkg/overlay-ports/"
+                                     "mimalloc/reseed-heaps.diff")))))))))
 
 (define-public wuffs-0.3
   (package
@@ -639,7 +647,7 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
 @code{-ladybird} suffix.")
     (license license:lgpl2.1+)))
 
-;; The cargo phases take every plain-file input for a crate, so these two
+;; The cargo phases take every plain-file input for a crate, so these files
 ;; are referenced from the phases instead of being inputs.
 (define ladybird-hsts-preload-list
   (origin
@@ -651,6 +659,25 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
     (file-name "transport_security_state_static.json")
     (sha256
      (base32 "0c9zzcwyvpwv9i9c320i8jknarxldhr9kf7ivjy6fqwyr0s258ac"))))
+
+;; Meta/CMake/noto_emoji.cmake names the revision.
+(define noto-emoji-revision "8998f5dd683424a73e2314a8c1f1e359c19e8742")
+
+(define (noto-emoji-file name hash)
+  (origin
+    (method url-fetch)
+    (uri (string-append "https://raw.githubusercontent.com/googlefonts/"
+                        "noto-emoji/" noto-emoji-revision "/fonts/" name))
+    (file-name (string-append "noto-emoji-" name))
+    (sha256 (base32 hash))))
+
+(define ladybird-noto-emoji-font
+  (noto-emoji-file "Noto-COLRv1.ttf"
+                   "1li838g1pj00azgq9jwsk99r5lir6zcqiwrmp8iqaqs5hvjpzr8a"))
+
+(define ladybird-noto-emoji-license
+  (noto-emoji-file "LICENSE"
+                   "1wibzqzcb77cszr93w8bg1d4yxzgb056pkz7q1c43rrd3iagjwva"))
 
 (define ladybird-pdfjs
   (origin
@@ -664,7 +691,7 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
 (define-public ladybird
   (package
     (name "ladybird")
-    (version "2026.51.0")
+    (version "2026.52.0")
     (source ladybird-source)
     (build-system qt-build-system)
     (arguments
@@ -732,6 +759,15 @@ with only the decoders and parsers Ladybird uses.  Its libraries carry a
                          (string-append
                           "caches/HSTSPreload/"
                           "transport_security_state_static.json"))))
+          (add-after 'unpack 'add-noto-emoji
+            (lambda _
+              (let ((directory (string-append "caches/NotoEmoji/"
+                                              #$noto-emoji-revision)))
+                (mkdir-p directory)
+                (copy-file #$ladybird-noto-emoji-font
+                           (string-append directory "/Noto-COLRv1.ttf"))
+                (copy-file #$ladybird-noto-emoji-license
+                           (string-append directory "/LICENSE")))))
           (add-after 'unpack 'add-pdfjs
             (lambda _
               (invoke "unzip" "-q" "-d" "pdfjs"
