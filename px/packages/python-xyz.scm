@@ -185,13 +185,13 @@ use in your code.")
 (define-public python-ckcc-protocol
   (package
     (name "python-ckcc-protocol")
-    (version "1.4.0")
+    (version "1.6.0")
     (source
      (origin
        (method url-fetch)
-       (uri (pypi-uri "ckcc-protocol" version))
+       (uri (pypi-uri "ckcc_protocol" version))
        (sha256
-        (base32 "1rgcpckyz38nwx8szh8cdgcny9m82d35pgm619ca93ihwg9x94yd"))))
+        (base32 "1xwxyk25sv21hb5ylwkvk6kiwd5aw880qzl7q0i7cias2g3amagp"))))
     (build-system python-build-system)
 	(inputs (list python-hidapi
 	              python-ecdsa
