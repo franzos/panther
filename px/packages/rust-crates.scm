@@ -3363,6 +3363,10 @@
   (crate-source "cc" "1.15.0"
                 "05gr4p5ibr6rv42p3553hg53ia1pjs30ppa811wq2nkaxbb43k3b"))
 
+(define rust-cc-1.16.0
+  (crate-source "cc" "1.16.0"
+                "1r1v1f8344b1w93fhmdx8mlckyg0g8r46yxad8i8vfk4imrf8fbp"))
+
 (define rust-cc-1.2.10
   (crate-source "cc" "1.2.10"
                 "0aaj2ivamhfzhgb9maasnfkh03s2mzhzpzwrkghgzbkfnv5qy80k"))
@@ -18958,6 +18962,11 @@
   (crate-source "js-sys" "0.3.107"
                 "0fjdb084avbdxqb6n14lzszwn91wg88npasfym7bz2q9ahhrvh4d"))
 
+(define rust-js-sys-0.3.108
+  ;; TODO REVIEW: Check bundled sources.
+  (crate-source "js-sys" "0.3.108"
+                "0jd8nx49q1fsbnwy7qs4cmwssii4lni0b0j9m4l72b0k18gmz49k"))
+
 (define rust-js-sys-0.3.61
   ;; TODO: Check bundled sources.
   (crate-source "js-sys" "0.3.61"
@@ -24711,6 +24720,10 @@
 (define rust-pastey-0.2.3
   (crate-source "pastey" "0.2.3"
                 "1d1mk45ma9w54ppws8x096q96qhqirxmj9j3hchj7fmi1087zrif"))
+
+(define rust-pastey-0.2.4
+  (crate-source "pastey" "0.2.4"
+                "0fq8nakkzdchzg6hv1vfgbr53577jdaihh3c1bbw9sj0l01x0a3s"))
 
 (define rust-path-absolutize-3.1.1
   (crate-source "path-absolutize" "3.1.1"
@@ -32426,6 +32439,10 @@
   (crate-source "thiserror" "2.0.23"
                 "1qj9cymxvqbffnqxsqa82dnp16iblqxgs0gy8yavhmcz5di1pdlx"))
 
+(define rust-thiserror-2.0.24
+  (crate-source "thiserror" "2.0.24"
+                "1mnq2sqy2kn284drqy4ds25151cybsap6k1dih94aw435b5h04y2"))
+
 (define rust-thiserror-2.0.4
   (crate-source "thiserror" "2.0.4"
                 "146lr2x3hy3n1jhcn5s3rwvcl8nnykh7f3wmnzil69zq7j2s2j9g"))
@@ -32493,6 +32510,10 @@
 (define rust-thiserror-impl-2.0.23
   (crate-source "thiserror-impl" "2.0.23"
                 "0as2g15avbm5r289amaciw53p4p8k62fjh38qygrplkymiflcyv4"))
+
+(define rust-thiserror-impl-2.0.24
+  (crate-source "thiserror-impl" "2.0.24"
+                "18gjnfza1ghsbdhm820491fz159gacn970l65kd6hymlgbgfwkm3"))
 
 (define rust-thiserror-impl-2.0.4
   (crate-source "thiserror-impl" "2.0.4"
@@ -36377,6 +36398,10 @@
   (crate-source "wasm-bindgen" "0.2.130"
                 "071xi9mqha1vdrxsjgndjgcf0azkl8g5yahkn2qbiiynvla1q650"))
 
+(define rust-wasm-bindgen-0.2.131
+  (crate-source "wasm-bindgen" "0.2.131"
+                "0s2qhl995c6lx2xv1v3y8sjv8x2pa0zx2ilqs7fvhrbhj4agir8q"))
+
 (define rust-wasm-bindgen-0.2.84
   (crate-source "wasm-bindgen" "0.2.84"
                 "0fx5gh0b4n6znfa3blz92wn1k4bbiysyq9m95s7rn3gk46ydry1i"))
@@ -36525,6 +36550,10 @@
   (crate-source "wasm-bindgen-futures" "0.4.80"
                 "00f5mq5rx8wzbq98svcjbb4r79i7k15d08nb1kb8ldmmghrf052y"))
 
+(define rust-wasm-bindgen-futures-0.4.81
+  (crate-source "wasm-bindgen-futures" "0.4.81"
+                "1330bqfj77kxn20ph62jsys961ap4r56nlzji9ml7nap957mf6r5"))
+
 (define rust-wasm-bindgen-macro-0.2.100
   (crate-source "wasm-bindgen-macro" "0.2.100"
                 "01xls2dvzh38yj17jgrbiib1d3nyad7k2yw9s0mpklwys333zrkz"))
@@ -36604,6 +36633,10 @@
 (define rust-wasm-bindgen-macro-0.2.130
   (crate-source "wasm-bindgen-macro" "0.2.130"
                 "1ncfybmdiczbsjz8a257a13k8n7dnl15khvgjrkbzgcslc11m4vf"))
+
+(define rust-wasm-bindgen-macro-0.2.131
+  (crate-source "wasm-bindgen-macro" "0.2.131"
+                "1a5ij6dz6r21qfzgsr9nk6jxkmwf399iwwhr0c1mdlv20lpalwnq"))
 
 (define rust-wasm-bindgen-macro-0.2.84
   (crate-source "wasm-bindgen-macro" "0.2.84"
@@ -36709,6 +36742,10 @@
   (crate-source "wasm-bindgen-macro-support" "0.2.130"
                 "0fm58fh6gkhlmi15rhzvcgz35x5s6kkvi9ik3s1vsmg4h11bb91c"))
 
+(define rust-wasm-bindgen-macro-support-0.2.131
+  (crate-source "wasm-bindgen-macro-support" "0.2.131"
+                "1qazp44cfqy81zz6p4bkcb890355k5m22l27c7c3in4hwr1j5q3y"))
+
 (define rust-wasm-bindgen-macro-support-0.2.84
   (crate-source "wasm-bindgen-macro-support" "0.2.84"
                 "1xm56lpi0rihh8ny7x085dgs3jdm47spgqflb98wghyadwq83zra"))
@@ -36812,6 +36849,10 @@
 (define rust-wasm-bindgen-shared-0.2.130
   (crate-source "wasm-bindgen-shared" "0.2.130"
                 "17iq85zyk1z7hq533c0apj5ix0y0ks35fbszxv31cl3jk0vrq7rv"))
+
+(define rust-wasm-bindgen-shared-0.2.131
+  (crate-source "wasm-bindgen-shared" "0.2.131"
+                "1d47pikm2cgr8hnpimzy2g170mvl8jwfm5s7gbzf95lxvfpizpns"))
 
 (define rust-wasm-bindgen-shared-0.2.84
   (crate-source "wasm-bindgen-shared" "0.2.84"
@@ -37323,6 +37364,11 @@
   ;; TODO REVIEW: Check bundled sources.
   (crate-source "web-sys" "0.3.107"
                 "125b0y934gyfwjkd60wnqjf2irmx250dar6vwinhzv7mdxcpklfp"))
+
+(define rust-web-sys-0.3.108
+  ;; TODO REVIEW: Check bundled sources.
+  (crate-source "web-sys" "0.3.108"
+                "0dzrlajzdrc21ivq9hx86jn6b045v6m947q48qwcq8ydnbklp7cw"))
 
 (define rust-web-sys-0.3.61
   ;; TODO: Check bundled sources.
@@ -46884,7 +46930,7 @@
                       rust-block-buffer-0.12.3
                       rust-bumpalo-3.20.4
                       rust-bytes-1.12.2
-                      rust-cc-1.15.0
+                      rust-cc-1.16.0
                       rust-cfg-if-1.0.5
                       rust-cfg-aliases-0.2.2
                       rust-chacha20-0.10.2
@@ -46952,11 +46998,11 @@
                       rust-jni-sys-0.4.1
                       rust-jni-sys-macros-0.4.1
                       rust-jobserver-0.1.36
-                      rust-js-sys-0.3.107
+                      rust-js-sys-0.3.108
                       rust-lazy-static-1.5.1
                       rust-libc-0.2.192
                       rust-libnss-0.9.0.34ceb19
-                      rust-libsqlite3-sys-0.39.1
+                      rust-libsqlite3-sys-0.41.0
                       rust-linux-raw-sys-0.12.1
                       rust-litemap-0.8.3
                       rust-log-0.4.35
@@ -46969,7 +47015,7 @@
                       rust-once-cell-1.21.4
                       rust-openssl-probe-0.2.2
                       rust-password-hash-0.6.1
-                      rust-pastey-0.2.3
+                      rust-pastey-0.2.4
                       rust-percent-encoding-2.3.2
                       rust-phc-0.6.1
                       rust-pin-project-lite-0.2.19
@@ -46990,7 +47036,7 @@
                       rust-reqwest-0.13.5
                       rust-ring-0.17.14
                       rust-rsqlite-vfs-0.2.0
-                      rust-rusqlite-0.41.1
+                      rust-rusqlite-0.44.0
                       rust-rustc-hash-2.1.5
                       rust-rustc-version-0.4.1
                       rust-rustix-1.1.7
@@ -47019,7 +47065,7 @@
                       rust-slab-0.4.12
                       rust-smallvec-1.16.7
                       rust-socket2-0.6.7
-                      rust-sqlite-wasm-rs-0.6.3
+                      rust-sqlite-wasm-rs-0.7.1
                       rust-stable-deref-trait-1.2.1
                       rust-subtle-2.6.1
                       rust-syn-2.0.119
@@ -47027,8 +47073,8 @@
                       rust-sync-wrapper-1.0.3
                       rust-synstructure-0.14.0
                       rust-tempfile-3.27.0
-                      rust-thiserror-2.0.23
-                      rust-thiserror-impl-2.0.23
+                      rust-thiserror-2.0.24
+                      rust-thiserror-impl-2.0.24
                       rust-thread-local-1.1.10
                       rust-tinystr-0.8.5
                       rust-tinyvec-1.13.3
@@ -47060,12 +47106,12 @@
                       rust-vcpkg-0.2.15
                       rust-want-0.3.2
                       rust-wasi-0.11.1+wasi-snapshot-preview1
-                      rust-wasm-bindgen-0.2.130
-                      rust-wasm-bindgen-futures-0.4.80
-                      rust-wasm-bindgen-macro-0.2.130
-                      rust-wasm-bindgen-macro-support-0.2.130
-                      rust-wasm-bindgen-shared-0.2.130
-                      rust-web-sys-0.3.107
+                      rust-wasm-bindgen-0.2.131
+                      rust-wasm-bindgen-futures-0.4.81
+                      rust-wasm-bindgen-macro-0.2.131
+                      rust-wasm-bindgen-macro-support-0.2.131
+                      rust-wasm-bindgen-shared-0.2.131
+                      rust-web-sys-0.3.108
                       rust-web-time-1.1.0
                       rust-webpki-root-certs-1.0.12
                       rust-windows-link-0.2.1
