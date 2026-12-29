@@ -123,18 +123,16 @@
 (define-public python-mail-parser
   (package
     (name "python-mail-parser")
-    (version "3.14.0")
+    (version "4.15.0")
     (source
      (origin
        (method url-fetch)
-       (uri (pypi-uri "mail-parser" version))
+       (uri (pypi-uri "mail_parser" version))
        (sha256
-        (base32 "11q384z2pa3i4w0d07mnqd25r16sdgvgd8m75ysff6w0kr3vhxvm"))))
-    (build-system python-build-system)
+        (base32 "0yj8903h9pvcqdv38s0lzaxv3jyqbzsk7hqim249mhg297k0l8dm"))))
+    (build-system pyproject-build-system)
     (arguments (list #:tests? #f))
-    (native-inputs (list python-setuptools))
-    (inputs `(("python-simplejson" ,python-simplejson)
-              ("python-six" ,python-six)))
+    (native-inputs (list python-hatchling))
     (home-page "https://github.com/SpamScope/mail-parser")
     (synopsis
      "mail-parser is not only a wrapper for email Python Standard Library.")
