@@ -19,6 +19,7 @@
   #:use-module ((gnu packages audio) #:select (rubberband))
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
+  #:use-module ((gnu packages c) #:select (ispc))
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages compression)
   #:use-module ((gnu packages cpp) #:select (clipper2))
@@ -36,6 +37,7 @@
   #:use-module (gnu packages image)
   #:use-module (gnu packages image-processing)
   #:use-module (gnu packages linux)
+  #:use-module ((gnu packages oneapi) #:select (onetbb))
   #:use-module (gnu packages pdf)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
@@ -166,6 +168,61 @@
         #~(modify-phases #$phases
             (delete 'delete-static-lib)))))))
 
+;; Open Image Denoise 2.5 needs 1.30.
+(define ispc-1.30
+  (package
+    (inherit ispc)
+    (version "1.30.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/ispc/ispc")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name "ispc" version))
+       (sha256
+        (base32 "0v2sz4p6x8fhb8swiqkbfd6v46fgs9516ir58axj2z1wqzgqlg0b"))))))
+
+(define-public openimagedenoise
+  (package
+    (name "openimagedenoise")
+    (version "2.5.0")
+    (source
+     (origin
+       ;; The release archive includes the trained weights, the tag does not.
+       (method url-fetch)
+       (uri (string-append
+             "https://github.com/RenderKit/oidn/releases/download/v" version
+             "/oidn-" version ".src.tar.gz"))
+       (sha256
+        (base32 "1k62scz5x0gjcsg2gmff3ncc1spnpsjgn7vhyvah763m49hs9hwn"))
+       (modules '((guix build utils)))
+       ;; Only the GPU devices use these.
+       (snippet
+        #~(for-each delete-file-recursively
+                    '("external/composable_kernel" "external/cutlass"
+                      "external/level_zero")))))
+    (build-system cmake-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "./oidnTest")))))))
+    (native-inputs (list ispc-1.30 python-minimal))
+    (inputs (list onetbb))
+    (supported-systems '("x86_64-linux" "aarch64-linux"))
+    (home-page "https://www.openimagedenoise.org")
+    (synopsis "Denoising library for images rendered with ray tracing")
+    (description
+     "Open Image Denoise removes the noise from images rendered with ray tracing.
+Its filters are based on deep learning, and the trained weights are part of the
+library.  It works on beauty images and on baked lightmaps, with optional albedo
+and normal images to keep detail.  This package runs on the CPU only.")
+    (license license:asl2.0)))
+
 (define-public blender
   (let ((base (@ (gnu packages graphics) blender)))
     (package
@@ -241,6 +298,7 @@
                  libxkbcommon
                  manifold
                  meshoptimizer-shared
+                 openimagedenoise
                  openxr
                  pipewire
                  potrace
