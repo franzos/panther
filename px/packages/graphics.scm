@@ -10,19 +10,26 @@
   #:use-module (guix gexp)
   #:use-module (guix utils)
   #:use-module (guix build-system cargo)
+  #:use-module (guix build-system cmake)
   #:use-module (guix build-system meson)
+  #:use-module (guix build-system pyproject)
+  #:use-module (guix build-system python)
   #:use-module (nonguix build-system binary)
   #:use-module (gnu packages assembly)
+  #:use-module ((gnu packages audio) #:select (rubberband))
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages compression)
+  #:use-module ((gnu packages cpp) #:select (clipper2))
+  #:use-module (gnu packages engineering)
   #:use-module (gnu packages fontutils)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages gl)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
+  #:use-module ((gnu packages graphics) #:select (alembic meshoptimizer openimageio openxr))
   #:use-module (gnu packages gstreamer)
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages gettext)
@@ -32,8 +39,12 @@
   #:use-module (gnu packages pdf)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
+  #:use-module (gnu packages pretty-print)
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-build)
+  #:use-module (gnu packages python-compression)
+  #:use-module (gnu packages python-web)
+  #:use-module (gnu packages pulseaudio)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages rust)
   #:use-module (gnu packages sqlite)
@@ -45,7 +56,201 @@
   #:use-module (gnu packages xml)
   #:use-module (gnu packages xorg)
   #:use-module (px packages ai)
+  #:use-module (px packages maths)
   #:use-module (px self))
+
+(define python-3.13-wrapper
+  (package
+    (inherit python-wrapper)
+    (name "python-next-wrapper")
+    (version (package-version python-3.13))
+    (native-search-paths (package-native-search-paths python-3.13))
+    (propagated-inputs `(("python" ,python-3.13)))))
+
+(define python-package?
+  (let ((build-systems (list pyproject-build-system python-build-system)))
+    (lambda (p)
+      (memq (package-build-system p) build-systems))))
+
+(define with-python-3.13
+  (package-mapping
+   (lambda (p)
+     (cond
+      ((eq? p python) python-3.13)
+      ((eq? p python-wrapper) python-3.13-wrapper)
+      ((python-package? p)
+       (package/inherit p
+         (arguments
+          (ensure-keyword-arguments (package-arguments p)
+                                    `(#:python ,python-3.13-wrapper
+                                      #:tests? #f)))
+         (propagated-inputs
+          ;; urllib3 2 does not need these, and they pull in Rust.
+          (modify-inputs (package-propagated-inputs p)
+            (delete "python-cryptography" "python-pyopenssl")))))
+      (else p)))
+   (lambda (p)
+     (not (or (python-package? p)
+              (eq? p python-setuptools-bootstrap))))))
+
+(define meshoptimizer-shared
+  (package
+    (inherit meshoptimizer)
+    (arguments
+     (list #:tests? #f                  ;no tests
+           #:configure-flags
+           #~(list "-DMESHOPT_BUILD_SHARED_LIBS=ON")))))
+
+;; Installs the CMake config that OpenImageIO 3 looks for.
+(define libwebp-with-cmake
+  (package
+    (inherit libwebp)
+    (build-system cmake-build-system)
+    (arguments
+     (list #:tests? #f                  ;no tests
+           #:configure-flags
+           #~(list "-DBUILD_SHARED_LIBS=ON")))))
+
+;; Blender's color configuration needs 2.5.
+(define opencolorio-2.5
+  (package
+    (inherit opencolorio)
+    (version "2.5.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/AcademySoftwareFoundation/OpenColorIO")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name "opencolorio" version))
+       (sha256
+        (base32 "0lrknk66cgpq0vzqibkhlnjk1b20p0dvnm1y03hwxx27sm1mv2vg"))))
+    (arguments
+     (substitute-keyword-arguments (package-arguments opencolorio)
+       ;; The test variants share temporary directories.
+       ((#:parallel-tests? _ #f) #f)))))
+
+(define openimageio-3.1
+  (package
+    (inherit openimageio)
+    (version "3.1.16.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/AcademySoftwareFoundation/OpenImageIO")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name "openimageio" version))
+       (sha256
+        (base32 "0r5z4i3y9xvl6nq7drp2lrgbhar83fja6aff4s7hm80kscfqk1za"))))
+    (arguments
+     (list
+      #:tests? #f                       ;most need online image data
+      #:configure-flags
+      #~(list "-DOIIO_BUILD_TESTS=OFF"
+              "-DUSE_EXTERNAL_PUGIXML=ON"
+              "-DUSE_PYTHON=OFF")))
+    (inputs
+     (modify-inputs (package-inputs openimageio)
+       (delete "boost" "pybind11" "python-wrapper")
+       (replace "libwebp" libwebp-with-cmake)
+       (replace "opencolorio" opencolorio-2.5)))))
+
+(define draco-with-static-library
+  (package
+    (inherit draco)
+    (arguments
+     (substitute-keyword-arguments (package-arguments draco)
+       ((#:phases phases)
+        ;; The installed CMake config fails when this library is missing.
+        #~(modify-phases #$phases
+            (delete 'delete-static-lib)))))))
+
+(define-public blender
+  (let ((base (@ (gnu packages graphics) blender)))
+    (package
+      (inherit base)
+      (version "5.3.1")
+      (source
+       (origin
+         (method url-fetch)
+         (uri (string-append "https://download.blender.org/source/blender-"
+                             version ".tar.xz"))
+         (sha256
+          (base32 "0kab8l5i0q6a7j4j712zhcjkihsdzd9mql7mxkpsxwc7asjpjivq"))))
+      (arguments
+       (substitute-keyword-arguments (package-arguments base)
+         ((#:configure-flags _)
+          (let ((python-version (version-major+minor
+                                 (package-version python-3.13))))
+            #~(let ((numpy (string-append #$(this-package-input "python-numpy")
+                                          "/lib/python" #$python-version
+                                          "/site-packages")))
+                (list "-DWITH_DOC_MANPAGE=ON"
+                      "-DWITH_GHOST_DBUS_DYNLOAD=OFF"
+                      "-DWITH_GHOST_WAYLAND_DYNLOAD=OFF"
+                      "-DWITH_INSTALL_PORTABLE=OFF"
+                      "-DWITH_JACK=ON"
+                      "-DWITH_PYTHON_INSTALL=OFF"
+                      "-DWITH_SYSTEM_BULLET=ON"
+                      "-DWITH_SYSTEM_FREETYPE=ON"
+                      "-DWITH_SYSTEM_GLOG=ON"
+                      (string-append "-DPYTHON_VERSION=" #$python-version)
+                      (string-append "-DPYTHON_ROOT_DIR="
+                                     #$(this-package-input "python"))
+                      (string-append "-DPYTHON_NUMPY_PATH=" numpy)
+                      (string-append "-DPYTHON_NUMPY_INCLUDE_DIRS=" numpy
+                                     "/numpy/_core/include")))))
+         ((#:phases phases)
+          #~(modify-phases #$phases
+              (delete 'install-assets)
+              (add-after 'unpack 'fix-vulkan-path
+                (lambda* (#:key inputs #:allow-other-keys)
+                  (substitute* "extern/volk/volk.c"
+                    (("libvulkan\\.so\\.1")
+                     (search-input-file inputs "lib/libvulkan.so.1")))))
+              (replace 'link-python-binary
+                (lambda _
+                  (let ((dir (string-append #$output "/share/blender/"
+                                            #$(version-major+minor version))))
+                    (mkdir-p dir)
+                    (symlink #$(this-package-input "python")
+                             (string-append dir "/python")))))))))
+      (native-inputs
+       (modify-inputs (package-native-inputs base)
+         (append wayland wayland-protocols)))
+      (inputs
+       (modify-inputs (package-inputs base)
+         (delete "blender-assets" "boost" "glew" "jemalloc" "lzo")
+         (replace "eigen" eigen-next)
+         (replace "ffmpeg" ffmpeg)
+         (replace "opencolorio" opencolorio-2.5)
+         (replace "openimageio" openimageio-3.1)
+         (replace "python" python-3.13)
+         (replace "python-numpy" (with-python-3.13 python-numpy))
+         (append alembic
+                 ceres-next
+                 clipper2
+                 dbus
+                 draco-with-static-library
+                 fmt
+                 libharu
+                 libspnav
+                 libwebp-with-cmake
+                 libxfixes
+                 libxkbcommon
+                 manifold
+                 meshoptimizer-shared
+                 openxr
+                 pipewire
+                 potrace
+                 pulseaudio
+                 (with-python-3.13 python-cattrs-minimal)
+                 (with-python-3.13 python-requests)
+                 (with-python-3.13 python-zstandard)
+                 rubberband
+                 spirv-headers
+                 wayland))))))
 
 (define-public rapidraw
   (package

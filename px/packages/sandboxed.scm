@@ -12,7 +12,6 @@
   #:use-module ((gnu packages gnuzilla) #:select (icecat))
   #:use-module ((gnu packages gnome) #:select (eog fractal loupe rhythmbox))
   #:use-module (gnu packages gnome-circle)
-  #:use-module ((gnu packages graphics) #:select (blender))
   #:use-module (gnu packages inkscape)
   #:use-module (gnu packages kodi)
   #:use-module ((gnu packages kde-graphics) #:select (okular))
@@ -162,7 +161,7 @@
               (read-only-paths '(".cache/fontconfig"))
               (writable-paths '(".config/blender" ".cache/blender" "Documents"))
               (file-arguments? #t)
-              ;; Built for X11 only.
+              (wayland? #t)
               (x11? #t)
               (gpu? #t)
               (audio? #t))))
