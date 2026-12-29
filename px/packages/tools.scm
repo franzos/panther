@@ -856,7 +856,7 @@ Electron runtime for the Guix store.")
 (define-public inotify-tools
   (package
     (name "inotify-tools")
-    (version "4.26.298")
+    (version "4.26.302")
     (source
      (origin
        (method url-fetch)
@@ -864,7 +864,7 @@ Electron runtime for the Guix store.")
                            "/releases/download/" version "/inotify-tools-"
                            version ".tar.gz"))
        (sha256
-        (base32 "1p2gxcbvqzqlb5z3mj959fx7b3r65iyjblab0gn5rfgbfg5lx1pk"))))
+        (base32 "1wxfj4n3wq97s6m0iad1a9q5v4dd933d77pb8d22i1w7bcaly9ac"))))
     (build-system cargo-build-system)
     (arguments
      (list
