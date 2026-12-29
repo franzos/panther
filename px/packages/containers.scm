@@ -191,17 +191,17 @@ commands against containers without remembering long Docker invocations.")
 (define-public podman-tui
   (package
     (name "podman-tui")
-    (version "2.0.0")
+    (version "2.1.0")
     (source (origin
               (method go-fetch-vendored)
               (uri (go-git-reference
                     (url "https://github.com/containers/podman-tui")
                     (commit (string-append "v" version))
                     (sha (base32
-                          "1i2j8i4cg0j5mm4dsyx0b8wq6f6x7653y8y1ai5a6f6nds4bfmfk"))))
+                          "1zkmzd19q8f0bj01y5mgh871xs6pzwfcq8nn6ncd3z43vdacn0s0"))))
               (sha256
                (base32
-                "0rbdjch44wgdi389c4pg3hchp3kfhdmapbrhp0j7r306gz5k8s88"))))
+                "15kv78hykpkj7bdx0p4k96s5kqiycvw81ksnkai110bzrrackpsq"))))
     (build-system go-build-system)
     (arguments
      (list
