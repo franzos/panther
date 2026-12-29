@@ -336,7 +336,7 @@ the VPN connection."))))
 (define-public ivpn
   (package
     (name "ivpn")
-    (version "3.16.1")
+    (version "3.17.1")
     (source
      (origin
        (method git-fetch)
@@ -345,7 +345,7 @@ the VPN connection."))))
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1algk0n668rck0h9vhm5kc3n64v5xfrwa4x8nalhikhdv03vif5i"))))
+        (base32 "06k9dac1r83i0nmrv0ipi7jd902bli33c1gy537nvcqadf3v012z"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -484,8 +484,7 @@ the VPN connection."))))
            go-github-com-mdlayher-netlink
            go-github-com-mdlayher-genetlink
            go-github-com-mdlayher-socket
-           go-github-com-josharian-native
-           go-github-com-olekukonko-tablewriter))
+           go-github-com-josharian-native))
     (home-page "https://www.ivpn.net/")
     (synopsis "IVPN client daemon and CLI")
     (description
