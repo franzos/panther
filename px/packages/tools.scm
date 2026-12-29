@@ -94,7 +94,7 @@ automated coding assistance.")
 (define-public biome
   (package
     (name "biome")
-    (version "2.6.11")
+    (version "2.6.12")
     (source
      (origin
        (method git-fetch)
@@ -103,7 +103,7 @@ automated coding assistance.")
              (commit (string-append "@biomejs/biome@" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1q2zxx7kfbgc4zqr597rqlg7hr1qvwffa1wp74lay0avvam42fwk"))))
+        (base32 "1lvszi4xijzsnrv1hvbql4gkpm90agi85zjwyxld7xyw448cfkry"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f

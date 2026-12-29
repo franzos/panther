@@ -11726,6 +11726,10 @@
   (crate-source "git2" "0.21.0"
                 "0bmqga9vlyx5sdlr0i28z0362s89xv9i4qcv20vvx9j54y9vzpfx"))
 
+(define rust-git2-0.22.0
+  (crate-source "git2" "0.22.0"
+                "0l41bc7s78ncsxwan2cm6y2ah00r4i5gqbgblv791l7hs1fbx5y4"))
+
 (define rust-gix-0.71.0
   (crate-source "gix" "0.71.0"
                 "0dblc4j5bhs973y04zp2sah6xvjizqn6h4pq2agkrz0pd3n727m6"))
@@ -20118,6 +20122,11 @@
   ;; TODO REVIEW: Check bundled sources.
   (crate-source "libgit2-sys" "0.18.8+1.9.7"
                 "0l3vm5g59zl7r7aw7zpms922j78imdlyv219zg1rnj6p4n5mcz3z"))
+
+(define rust-libgit2-sys-0.19.0+2.0.0
+  ;; TODO REVIEW: Check bundled sources.
+  (crate-source "libgit2-sys" "0.19.0+2.0.0"
+                "0l07vvi0xvs1vszwcmj8z4d77s20iwy18hp3d0gw5hcjr87wc901"))
 
 (define rust-libgpg-error-sys-0.6.2
   ;; TODO: Check bundled sources.
@@ -43241,7 +43250,6 @@
              rust-base64-0.23.1
              rust-bitflags-1.3.2
              rust-bitflags-2.13.1
-             rust-bitvec-1.1.1
              rust-block-buffer-0.12.1
              rust-boa-ast-0.22.0
              rust-boa-engine-0.22.0
@@ -43357,7 +43365,6 @@
              rust-foldhash-0.2.0
              rust-form-urlencoded-1.2.3
              rust-fs-extra-1.3.0
-             rust-funty-2.0.0
              rust-futures-0.3.34
              rust-futures-channel-0.3.34
              rust-futures-concurrency-7.7.1
@@ -43373,7 +43380,7 @@
              rust-getrandom-0.3.4
              rust-getrandom-0.4.3
              rust-gimli-0.34.0
-             rust-git2-0.21.0
+             rust-git2-0.22.0
              rust-glob-0.3.2
              rust-globset-0.4.21
              rust-globwalk-0.9.1
@@ -43450,7 +43457,7 @@
              rust-kqueue-sys-1.0.4
              rust-lazy-static-1.5.0
              rust-libc-0.2.191
-             rust-libgit2-sys-0.18.5+1.9.4
+             rust-libgit2-sys-0.19.0+2.0.0
              rust-libm-0.2.16
              rust-libmimalloc-sys-0.1.44
              rust-libredox-0.1.3
@@ -43541,7 +43548,6 @@
              rust-quote-1.0.47
              rust-r-efi-5.2.0
              rust-r-efi-6.0.0
-             rust-radium-0.7.0
              rust-rand-0.8.5
              rust-rand-0.9.3
              rust-rand-0.10.2
@@ -43606,11 +43612,11 @@
              rust-self-replace-1.5.0
              rust-self-update-1.3.3
              rust-semver-1.0.27
-             rust-serde-1.0.229
+             rust-serde-1.0.230
              rust-serde-transcode-1.1.1
              rust-serde-wasm-bindgen-0.6.5
-             rust-serde-core-1.0.229
-             rust-serde-derive-1.0.229
+             rust-serde-core-1.0.230
+             rust-serde-derive-1.0.230
              rust-serde-derive-internals-0.30.0
              rust-serde-json-1.0.157
              rust-serde-spanned-1.1.3
@@ -43780,7 +43786,6 @@
              rust-write16-1.0.0
              rust-writeable-0.5.5
              rust-writeable-0.6.4
-             rust-wyz-0.5.1
              rust-xsum-0.1.6
              rust-yastl-0.1.2
              rust-yoke-0.7.4
