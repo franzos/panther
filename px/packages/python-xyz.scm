@@ -320,16 +320,29 @@ fan(s) speed according to a configurable speed/temperature curve.")
 the CSS counterpart to jsbeautifier.")
     (license license:expat)))
 
+(define-public python-json5-for-djlint
+  (package
+    (inherit python-json5)
+    (version "0.17.3")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (pypi-uri "json5" version))
+       (sha256
+        (base32 "195qc7s6gl6vavqmmkfil8j050qi90kik5bdywx9rapb6jnph0ld"))))
+    ;; By name, 'python-json5' should be Guix's.
+    (properties '((hidden? . #t)))))
+
 (define-public djlint
   (package
     (name "djlint")
-    (version "1.54.9")
+    (version "1.54.10")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "djlint" version))
        (sha256
-        (base32 "1lpfsgj0a2bvc98aaxb48jqvfh60kpdvmjfgnyhllk35g89lvbbb"))))
+        (base32 "1585r4a3bq8b2jma6pcfq1nf8j39dsfl53783y0npwza0ph0bbj1"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -345,7 +358,7 @@ the CSS counterpart to jsbeautifier.")
     (propagated-inputs (list python-click
                              python-cssbeautifier
                              python-jsbeautifier
-                             python-json5
+                             python-json5-for-djlint
                              python-pathspec
                              python-pyyaml
                              python-regex
