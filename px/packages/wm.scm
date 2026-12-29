@@ -17,6 +17,7 @@
   #:use-module (gnu packages linux)
   #:use-module (gnu packages polkit)
   #:use-module (gnu packages python)
+  #:use-module (gnu packages qt)
   #:use-module (gnu packages vulkan)
   #:use-module (gnu packages wget)
   #:use-module (gnu packages window-management)
@@ -153,7 +154,7 @@ the v4 line, built on Quickshell; Guix ships the from-scratch C++ rewrite as
     (license license:expat)))
 
 (define dux-qml-common
-  (let ((commit "0877466a25b8e191a865bf75d0e500de6351ae04"))
+  (let ((commit "cddb8adeba11c4a37baba41ac57869d9c04ac1b5"))
     (origin
       (method git-fetch)
       (uri (git-reference
@@ -161,23 +162,52 @@ the v4 line, built on Quickshell; Guix ships the from-scratch C++ rewrite as
             (commit commit)))
       (file-name (git-file-name "dux-qml-common" (string-take commit 7)))
       (sha256
-       (base32 "1nhxclsv86mvqbpayizw6ixgws58hcm41j6gvxxlb2h5k56zv2yk")))))
+       (base32 "1i0img8b2j74y8ah33vzf18564sgy1dmi9aa97vvq01ykc9pwd8m")))))
+
+(define-public dux-qt-runtime
+  ;; The commit of the submodule in dux-shell.
+  (let ((commit "3c2ea91334bbedbcc900376b1188d7a99b331ed3"))
+    (package
+      (inherit quickshell)
+      (name "dux-qt-runtime")
+      (version "0.4.85")
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/duxlabs-dev/dux-qt-runtime")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0zglxjanwxnxhnldmr4n1gx37rw6mal0gm1mff6ydz12gi67wpv6"))))
+      (arguments
+       (substitute-keyword-arguments (package-arguments quickshell)
+         ((#:configure-flags _)
+          #~(list "-DDISTRIBUTOR=GNU Guix"
+                  "-DCMAKE_INSTALL_LIBDIR=lib"
+                  (string-append "-DGIT_REVISION=" #$commit)))))
+      (home-page "https://github.com/duxlabs-dev/dux-qt-runtime")
+      (synopsis "Quickshell as a shared library")
+      (description
+       "dux-qt-runtime is a fork of Quickshell, the QtQuick-based desktop
+shell toolkit, built as a shared library.  Applications such as Dux Modular
+Shell load it to run their QML interface in their own process."))))
 
 (define-public dux-shell
   (package
     (name "dux-shell")
-    (version "2.1.2")
+    (version "2.2.0")
     (source
      (origin
        (method go-fetch-vendored)
        (uri (go-git-reference
              (url "https://github.com/duxlabs-dev/dux-shell")
              (commit (string-append "v" version))
-             (sha (base32 "0fh4hv1880pcwxbx6fh4cmpxwh76wwwq7shh5128xpv9vkmyrhqg"))
+             (sha (base32 "0v1y4plqawbmgmanxqfgswi36vbdv7gjfqxqf3q1qsz1vf1ajxdw"))
              (go go-1.27)
              (subdir "core")))
        (sha256
-        (base32 "19vv8by17da9hhndzriqwf5cz4jhhnm3d4gr0ckhxrzq2d5v5ilg"))))
+        (base32 "0fa8rvg1p58iprv3pqfz2zrjq6qg6p2scrp7vhvhr9b8068iwffg"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -185,8 +215,22 @@ the v4 line, built on Quickshell; Guix ships the from-scratch C++ rewrite as
       #:import-path "github.com/duxlabs-dev/dux-shell/core"
       #:unpack-path "github.com/duxlabs-dev/dux-shell"
       #:install-source? #f
+      #:imported-modules `(,@%go-build-system-modules
+                           (guix build qt-utils))
+      #:modules '((guix build go-build-system)
+                  (guix build qt-utils)
+                  (guix build utils))
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'use-packaged-runtime
+            (lambda* (#:key import-path #:allow-other-keys)
+              (substitute* (string-append
+                            "src/" import-path "/vendor/github.com/duxlabs-dev"
+                            "/dux-go/qtruntime/qtruntime.go")
+                (("\\{path: Soname,")
+                 (string-append "{path: \""
+                                #$(this-package-input "dux-qt-runtime")
+                                "/lib/libdux-qt-runtime.so.0\",")))))
           (add-after 'unpack 'unpack-dux-qml-common
             (lambda* (#:key unpack-path #:allow-other-keys)
               (copy-recursively
@@ -209,6 +253,8 @@ the v4 line, built on Quickshell; Guix ships the from-scratch C++ rewrite as
                 (with-directory-excursion (string-append "src/" import-path)
                   (substitute* (find-files "internal" "_test\\.go$")
                     (("/bin/sh") (which "sh")))
+                  ;; Socket paths in the build directory are too long.
+                  (setenv "TMPDIR" "/tmp")
                   ;; These need qtpaths, a Wayland data device or an
                   ;; sd_notify socket.
                   (invoke "go" "test" "-mod=vendor" "./..."
@@ -243,12 +289,16 @@ the v4 line, built on Quickshell; Guix ships the from-scratch C++ rewrite as
                    "/zsh/site-functions/_dms"
                    "/fish/vendor_completions.d/dms.fish")))))
           (add-after 'install 'wrap-program
-            (lambda _
-              (wrap-program (string-append #$output "/bin/dms")
-                `("PATH" prefix
-                  (,(string-append #$(this-package-input "quickshell")
-                                   "/bin")))))))))
-    (inputs (list bash-minimal quickshell))
+            (lambda* (#:key inputs #:allow-other-keys)
+              (wrap-qt-program "dms"
+                               #:output #$output
+                               #:inputs inputs
+                               #:qt-major-version "6"))))))
+    (inputs (list bash-minimal
+                  dux-qt-runtime
+                  qtdeclarative
+                  qtsvg
+                  qtwayland))
     (home-page "https://duxlabs.dev")
     (synopsis "Desktop shell for Wayland built on Quickshell")
     (description
