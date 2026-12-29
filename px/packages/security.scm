@@ -299,18 +299,18 @@ there; without it only PKCS#12 files and smart cards are available.")
 (define-public osv-scanner
   (package
     (name "osv-scanner")
-    (version "2.7.1")
+    (version "2.8.1")
     (source (origin
               (method go-fetch-vendored)
               (uri (go-git-reference
                     (url "https://github.com/google/osv-scanner")
                     (commit (string-append "v" version))
                     (sha (base32
-                          "1s4zmng2zwg5w625qa3cii5jv40rzbaxzkgcnb1xsqrvv05yp1vq"))
+                          "0lac3zq9rjqbhx1vpj5aw5majs9ck10c7vkhdmjfzviiwizfwva6"))
                     (go go-1.27)))
               (sha256
                (base32
-                "1qvak1kl0bl3lvl0xq81sfmg52qp0hg94h9sf7f89qmc4lpq1cwl"))))
+                "0jad2ryf7gjh4rcixds9wda35rrhkdfrw1p61qzpkxh2cwjrmv7b"))))
     (build-system go-build-system)
     (arguments
      (list
