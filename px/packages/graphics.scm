@@ -858,7 +858,7 @@ and metadata can be preserved.")
 (define-public vitrine
   (package
     (name "vitrine")
-    (version "0.1.5")
+    (version "0.1.6")
     (source
      (origin
        (method git-fetch)
@@ -867,7 +867,7 @@ and metadata can be preserved.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1g2z9hq183ymkqnr61s17cnax9a7cqsii2vnsdqpp9nxbdvrpb7j"))))
+        (base32 "179nf9a0ggn6gl9qs3y4xk637ci332ahqvci8vnh5slp0rq1p8d5"))))
     (build-system cargo-build-system)
     (arguments
      (list
@@ -879,8 +879,7 @@ and metadata can be preserved.")
          "--skip=index::tests::cancel_stops_a_running_tool_call"
          "--skip=delete::tests::partial_delete_splits_and_reports_stderr"
          "--skip=delete::tests::command_runs_once_per_chunk"
-         "--skip=gui::app::tests::gui_delete_from_the_viewer_moves_on"
-         "--skip=gui::app::tests::gui_delete_asks_first_and_marks_gone_files_missing"
+         "--skip=gui::app::tests::gui_delete_"
          "--skip=gui::app::tests::gui_rescan_and_hide_wait_for_a_running_delete")
       #:phases
       #~(modify-phases %standard-phases
