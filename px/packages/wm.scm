@@ -9,36 +9,86 @@
   #:use-module (guix utils)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system go)
+  #:use-module (gnu packages admin)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages freedesktop)
+  #:use-module (gnu packages gl)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages golang)
+  #:use-module (gnu packages gtk)
   #:use-module (gnu packages hardware)
   #:use-module (gnu packages imagemagick)
   #:use-module (gnu packages linux)
+  #:use-module (gnu packages llvm)
   #:use-module (gnu packages polkit)
   #:use-module (gnu packages python)
   #:use-module (gnu packages qt)
   #:use-module (gnu packages vulkan)
   #:use-module (gnu packages wget)
-  #:use-module (gnu packages window-management)
+  #:use-module ((gnu packages window-management) #:hide (niri))
   #:use-module (gnu packages xdisorg)
-  #:use-module (px packages go))
+  #:use-module (px packages go)
+  #:use-module (px self))
 
-;; Niri with SHM screencast support (PR #1791)
-;; Fixes black screen in Chrome/WebRTC screen sharing
-(define-public niri-shm
-  (package
-    (inherit niri)
-    (name "niri-shm")
-    (source
-     (origin
-       (inherit (package-source niri))
-       (patches (list (local-file "patches/niri-shm-support.patch")))))
-    (synopsis "Niri with SHM screencast support")
-    (description
-     "Niri scrollable-tiling Wayland compositor with shared memory (SHM)
-fallback for PipeWire screencasting.  This fixes screen sharing in browsers
-like Chrome that cannot handle DMA-BUF formats.")))
+;; Guix's niri with a newer version; drop it once Guix has 26.12.
+(define-public niri
+  (let ((base (@ (gnu packages window-management) niri)))
+    (package
+      (inherit base)
+      (version "26.12")
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/niri-wm/niri")
+               (commit (string-append "v" version))))
+         (file-name (git-file-name "niri" version))
+         (sha256
+          (base32 "03fq69qgwhm5jfk18sib5lrvmxjh74mqzw0md1gksa29ldp5nin0"))))
+      (arguments
+       (substitute-keyword-arguments (package-arguments base)
+         ((#:phases phases)
+          #~(modify-phases #$phases
+              ;; Panic backtraces are empty without symbols.
+              (delete 'strip)
+              (add-after 'set-environment 'set-version-string
+                (lambda _
+                  (setenv "NIRI_BUILD_VERSION_STRING" #$version)))
+              ;; Both smithay crates vendor the whole repository.
+              (add-after 'unpack-rust-crates 'use-smithay-drm-extras-crate
+                (lambda _
+                  (let ((dir (car (find-files "guix-vendor"
+                                              "^rust-smithay-drm-extras-"
+                                              #:directories? #t))))
+                    (rename-file (string-append dir "/smithay-drm-extras")
+                                 "smithay-drm-extras")
+                    (delete-file-recursively dir)
+                    (rename-file "smithay-drm-extras" dir))))
+              (add-after 'install 'install-app-id-files
+                (lambda _
+                  (let ((share (string-append #$output "/share")))
+                    (install-file "resources/rs.bxt.niri.desktop"
+                                  (string-append share "/applications"))
+                    (install-file "resources/niri.png"
+                                  (string-append
+                                   share "/icons/hicolor/256x256/apps"))
+                    (install-file "resources/niri.svg"
+                                  (string-append
+                                   share "/icons/hicolor/scalable/apps")))))))))
+      (inputs
+       (cons* clang-13
+              dbus
+              libdisplay-info
+              libinput-minimal
+              libseat
+              libxkbcommon
+              mesa
+              pango
+              pipewire
+              wayland
+              (px-cargo-inputs 'niri))))))
+
+(define-deprecated-package niri-shm niri)
 
 ;; Noctalia's fork of Quickshell, adding the ext-background-effect-v1 Wayland
 ;; protocol and Noctalia-specific build defaults.  Required by noctalia-4.
