@@ -3,3 +3,4 @@
 test_*
 .DS_Store
 *~
+/etc/waiting.txt

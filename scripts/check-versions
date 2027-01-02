@@ -1,0 +1,596 @@
+#!/usr/bin/env -S guix repl --
+!#
+;;; Package Repository for GNU Guix
+;;; Copyright © 2026 Franz Geffke <mail@gofranz.com>
+
+;; Check for newer versions of packages in px/packages/.
+;; etc/upstream.txt says where to look, and etc/cooldown.txt how long new versions
+;; wait.  The ones waiting now are kept in etc/waiting.txt, which isn't tracked.
+;; Requires curl.  Set GITHUB_TOKEN, or log in with gh, for higher rate limits.
+;; Exits non-zero only when every lookup failed.
+;; This file has no .scm extension because 'guix pull' loads every .scm file.
+
+(use-modules (guix discovery)
+             (guix git-download)
+             (guix packages)
+             ((guix ui) #:select (warn-about-load-error))
+             ((guix utils) #:select (version-compare version>?))
+             (ice-9 format)
+             (ice-9 match)
+             (ice-9 popen)
+             (ice-9 regex)
+             (ice-9 string-fun)
+             (ice-9 textual-ports)
+             (ice-9 threads)
+             (json)
+             (srfi srfi-1)
+             (srfi srfi-19)
+             (srfi srfi-26))
+
+(define %root
+  (dirname (dirname (canonicalize-path (car (command-line))))))
+
+
+;;;
+;;; Fetching.
+;;;
+
+(define (run-command . command)
+  "Return the output of COMMAND, or #f if it fails."
+  (let ((port (apply open-pipe* OPEN_READ command)))
+    ;; Pipes are unbuffered by default, which takes seconds per megabyte.
+    (setvbuf port 'block 65536)
+    (set-port-encoding! port "UTF-8")
+    (set-port-conversion-strategy! port 'substitute)
+    (let ((output (get-string-all port)))
+      (and (zero? (close-pipe port)) output))))
+
+(define (fetch . args)
+  (or (apply run-command "curl" "-sfL" "--compressed"
+             "--max-time" "30" "--retry" "2" args)
+      (error "download failed" args)))
+
+(define (fetch-json . args)
+  (json-string->scm (apply fetch args)))
+
+(define (json-ref json . keys)
+  (fold (lambda (key json) (assoc-ref json key)) json keys))
+
+(define (github-api path)
+  ;; curl reads the token from the environment, which keeps it out of ps.
+  (apply fetch-json
+         (string-append "https://api.github.com/repos/" path)
+         (if (getenv "GITHUB_TOKEN")
+             '("--variable" "%GITHUB_TOKEN"
+               "--expand-header" "Authorization: token {{GITHUB_TOKEN}}")
+             '())))
+
+
+;;;
+;;; Releases: pairs of a version and its date, #f when upstream gives none.
+;;;
+
+(define %tag-rx
+  ;; Matches "v1.2", "rust-v1.2", "@biomejs/biome@1.2", "release/1.2", "qxkb-1.2".
+  (make-regexp
+   "^(.*@)?(release/)?(bun-v|rust-v)?V?v?M?\\.?([a-zA-Z_]+-)?([0-9]+(\\..*)?)$"))
+
+(define %unstable-rx
+  ;; tpm2-tss publishes signed duplicates of its tags as "<version>s".
+  (make-regexp "alpha|beta|[^a-z](rc|pre)|[0-9]s$" regexp/icase))
+
+(define (tag->version tag)
+  "Return the version in TAG, or #f if it isn't a stable release."
+  (and=> (regexp-exec %tag-rx tag)
+         (lambda (m)
+           (let ((version (match:substring m 5)))
+             (and (not (regexp-exec %unstable-rx version))
+                  version)))))
+
+(define (tag-prefix tag)
+  "Return what TAG has in front of its version."
+  (and=> (regexp-exec %tag-rx tag)
+         (lambda (m)
+           (string-take tag (match:start m 5)))))
+
+(define* (release tag #:optional timestamp)
+  (and=> (tag->version tag)
+         (cut cons <> (and timestamp (string-take timestamp 10)))))
+
+(define (latest-timestamp timestamps)
+  (reduce (lambda (a b) (if (string>? a b) a b)) #f timestamps))
+
+(define (newest releases)
+  (reduce (lambda (a b) (if (version>? (car a) (car b)) a b)) #f releases))
+
+(define (up-to version releases)
+  (remove (lambda (release) (version>? (car release) version)) releases))
+
+(define (in-series series releases)
+  (filter (lambda (release)
+            (or (not series)
+                (string-prefix? (string-append series ".") (car release))))
+          releases))
+
+(define (matches pattern text)
+  "Return the first group of each match of PATTERN in TEXT."
+  (map (cut match:substring <> 1)
+       (list-matches (make-regexp pattern regexp/extended regexp/newline) text)))
+
+
+;;;
+;;; Sources: lists of procedures that take the packaged version and return
+;;; releases, cheapest lookup first.
+;;;
+
+(define (github-release json)
+  ;; Assets can be replaced after a release is published.
+  (release (json-ref json "tag_name")
+           (latest-timestamp
+            (cons (json-ref json "published_at")
+                  (map (cut json-ref <> "updated_at")
+                       (vector->list (json-ref json "assets")))))))
+
+(define* (github-releases repo count #:optional prefix)
+  (filter-map (lambda (json)
+                (and (not (json-ref json "draft"))
+                     (not (json-ref json "prerelease"))
+                     (or (not prefix)
+                         (equal? prefix (tag-prefix (json-ref json "tag_name"))))
+                     (github-release json)))
+              (vector->list
+               (github-api (format #f "~a/releases?per_page=~a" repo count)))))
+
+(define (github-tags repo)
+  (filter-map (compose release (cut json-ref <> "name"))
+              (vector->list
+               (github-api (string-append repo "/tags?per_page=100")))))
+
+(define (github repo)
+  (let ((latest (delay (github-api (string-append repo "/releases/latest")))))
+    (list (lambda _
+            (list (github-release (force latest))))
+          (lambda _
+            ;; Other tags can belong to another product in the same repo.
+            (github-releases repo 50
+                             (tag-prefix (json-ref (force latest)
+                                                   "tag_name")))))))
+
+(define* (github/all repo #:optional series)
+  "For repos without releases, or whose latest release isn't the newest version."
+  (list (lambda _
+          (match (in-series series (github-releases repo 100))
+            (() (in-series series (github-tags repo)))
+            (releases releases)))))
+
+(define (ghostty)
+  ;; The package version writes upstream's 1.4.0+2 as 1.4.0-2.
+  (map (lambda (get)
+         (lambda (current)
+           (map (match-lambda
+                  ((version . date)
+                   (cons (string-replace-substring version "+" "-") date)))
+                (get current))))
+       (github "dariogriffo/ghostty-debian")))
+
+(define %crates-lock (make-mutex))
+
+(define (crate name)
+  (list (lambda _
+          ;; crates.io allows crawlers one request per second.
+          (with-mutex %crates-lock (sleep 1))
+          (let ((json (fetch-json "-A" "panther channel package updates \
+(codeberg.org/gofranz/panther)"
+                                  (string-append
+                                   "https://crates.io/api/v1/crates/" name))))
+            (up-to (json-ref json "crate" "max_stable_version")
+                   (filter-map (lambda (json)
+                                 (and (not (json-ref json "yanked"))
+                                      (release (json-ref json "num")
+                                               (json-ref json "created_at"))))
+                               (vector->list (json-ref json "versions"))))))))
+
+(define (npm name)
+  (list (lambda _
+          (let ((json (fetch-json
+                       (string-append "https://registry.npmjs.org/" name))))
+            (up-to (json-ref json "dist-tags" "latest")
+                   (filter-map (match-lambda
+                                 ((version . metadata)
+                                  (and (not (json-ref metadata "deprecated"))
+                                       (release version
+                                                (json-ref json "time" version)))))
+                               (json-ref json "versions")))))))
+
+(define (pypi name)
+  (list (lambda _
+          (let ((json (fetch-json
+                       (string-append "https://pypi.org/pypi/" name "/json"))))
+            (up-to (json-ref json "info" "version")
+                   (filter-map
+                    (match-lambda
+                      ((version . files)
+                       (match (remove (cut json-ref <> "yanked")
+                                      (vector->list files))
+                         (() #f)
+                         (files
+                          (release version
+                                   (latest-timestamp
+                                    (map (cut json-ref <> "upload_time_iso_8601")
+                                         files)))))))
+                    (json-ref json "releases")))))))
+
+(define (apt url package)
+  "Look up PACKAGE in the Packages index of a Debian-style repo."
+  (list (lambda _
+          (let loop ((lines (string-split (fetch url) #\newline))
+                     (name #f)
+                     (releases '()))
+            (match lines
+              (() releases)
+              ((line . rest)
+               (match (string-split line #\space)
+                 (("Package:" name) (loop rest name releases))
+                 (("Version:" version)
+                  (loop rest name
+                        (if (equal? name package)
+                            ;; Drop the Debian revision.
+                            (cons (release (car (string-split version #\-)))
+                                  releases)
+                            releases)))
+                 (_ (loop rest name releases)))))))))
+
+(define* (gitlab project #:optional (host "gitlab.com"))
+  ;; /releases is sorted by date, which puts backports and GNOME's alphas first.
+  (list (lambda _
+          (filter-map (compose release (cut json-ref <> "name"))
+                      (vector->list
+                       (fetch-json
+                        (string-append "https://" host "/api/v4/projects/" project
+                                       "/repository/tags?per_page=100")))))))
+
+(define (page pattern . urls)
+  "Collect the first group of each match of PATTERN on the pages at URLS."
+  (list (lambda _
+          (filter-map release (matches pattern (apply fetch urls))))))
+
+(define (mozilla product key)
+  (list (lambda _
+          (list (release (json-ref (fetch-json
+                                    (string-append
+                                     "https://product-details.mozilla.org/1.0/"
+                                     product "_versions.json"))
+                                   key))))))
+
+(define (gradle series)
+  (list (lambda _
+          (in-series series
+                     (filter-map
+                      (lambda (json)
+                        (and (json-ref json "final")
+                             (not (json-ref json "broken"))
+                             (release (json-ref json "version"))))
+                      (vector->list
+                       (fetch-json
+                        "https://services.gradle.org/versions/all")))))))
+
+(define (hackage name)
+  (list (lambda _
+          (filter-map release
+                      (vector->list
+                       (json-ref (fetch-json "-H" "Accept: application/json"
+                                             (string-append
+                                              "https://hackage.haskell.org/package/"
+                                              name "/preferred"))
+                                 "normal-version"))))))
+
+(define (cursor)
+  (list (lambda (current)
+          (match (fetch (string-append "https://api2.cursor.sh/updates/api/update\
+/linux-x64/cursor/" current "/stable"))
+            ;; An empty reply (HTTP 204) means the version is current.
+            ("" (list (release current)))
+            (body (list (release (json-ref (json-string->scm body)
+                                           "version"))))))))
+
+(define (autofirma)
+  ;; The builds sit behind unversioned URLs, and Windows, Linux and macOS each
+  ;; have their own version, so take the number from the "Para Linux" section.
+  (list (lambda _
+          (let ((text (regexp-substitute/global
+                       #f "<[^>]*>"
+                       (fetch "https://firmaelectronica.gob.es/Home/Descargas.html")
+                       'pre " " 'post)))
+            (list (release (first (matches "Para Linux Versi[^ ]+ ([0-9.]+[0-9])"
+                                           (string-join
+                                            (string-tokenize text))))))))))
+
+(define (walk url)
+  "For hosts without an index: try the versions that could follow the packaged one.
+URL contains VERSION as a placeholder."
+  (define (exists? version)
+    (run-command "curl" "-sfLI" "--max-time" "30" "-o" "/dev/null"
+                 (string-replace-substring url "VERSION" version)))
+
+  (list (lambda (current)
+          (unless (exists? current)
+            (error "packaged version is gone" url))
+          (let loop ((version current)
+                     (releases (list (release current))))
+            (match (map string->number (string-split version #\.))
+              ((major minor patch)
+               (match (find exists?
+                            (list (format #f "~a.~a.~a" major minor (1+ patch))
+                                  (format #f "~a.~a.0" major (1+ minor))
+                                  (format #f "~a.0.0" (1+ major))))
+                 (#f releases)
+                 (next (loop next (cons (release next) releases))))))))))
+
+;; Pins compare the packaged commit with the head of a branch.
+
+(define* (github-head repo #:optional (query ""))
+  (lambda ()
+    (json-ref (vector-ref (github-api
+                           (string-append repo "/commits?per_page=1&" query))
+                          0)
+              "sha")))
+
+(define (forge-head url)
+  "For the commits API of a GitLab or Forgejo instance."
+  (lambda ()
+    (let ((json (vector-ref (fetch-json url) 0)))
+      (or (json-ref json "id") (json-ref json "sha")))))
+
+(define (manual note)
+  "For packages without an API to look up versions."
+  note)
+
+
+;;;
+;;; Cooldown.
+;;;
+
+(define %cooldown
+  (cdr (call-with-input-file (string-append %root "/etc/cooldown.txt") read)))
+
+(define %waiting-file (string-append %root "/etc/waiting.txt"))
+
+(define %waiting
+  (if (file-exists? %waiting-file)
+      (cdr (call-with-input-file %waiting-file read))
+      '()))
+
+(define (add-days date days)
+  (date->string
+   (time-utc->date (add-duration (date->time-utc
+                                  (string->date (string-append date "+0000")
+                                                "~Y-~m-~d~z"))
+                                 (make-time time-duration 0 (* days 24 60 60)))
+                   0)
+   "~1"))
+
+(define %today (date->string (current-date 0) "~1"))
+
+(define (cooldown-days name)
+  (let ((policy (assq-ref %cooldown 'policy)))
+    (or (any (match-lambda
+               ((_ days . names) (and (member name names) days)))
+             policy)
+        (first (assq-ref policy 'default)))))
+
+(define (exception name version)
+  "Return why VERSION of NAME skips the wait, or #f."
+  (any (match-lambda
+         ((n v reason) (and (equal? n name) (equal? v version) reason)))
+       (assq-ref %cooldown 'exceptions)))
+
+(define (waiting name)
+  (filter (match-lambda ((n . _) (equal? n name))) %waiting))
+
+(define (first-seen name version)
+  (any (match-lambda
+         ((_ v (and seen ('seen _)) _) (and (equal? v version) seen))
+         (_ #f))
+       (waiting name)))
+
+(define (candidate name release)
+  "Return RELEASE as an entry for the waiting list."
+  (match release
+    ((version . date)
+     (let ((start (if date
+                      (list 'released date)
+                      (or (first-seen name version) (list 'seen %today)))))
+       (list name version start
+             (list 'eligible (add-days (second start) (cooldown-days name))))))))
+
+(define eligible?
+  (match-lambda
+    ((name version _ ('eligible date))
+     (or (string<=? date %today) (exception name version)))))
+
+(define (still-waiting candidates latest)
+  "Return the entries of CANDIDATES to keep in the waiting list."
+  (filter (match-lambda
+            ((and entry (name version (kind _) _))
+             ;; Undated versions stay until they're packaged, to keep the date
+             ;; they were first seen.
+             (if (eq? kind 'seen)
+                 (or (equal? version latest) (first-seen name version))
+                 (and (equal? version latest) (not (eligible? entry))))))
+          candidates))
+
+(define (save-waiting! entries)
+  (call-with-output-file %waiting-file
+    (lambda (port)
+      (format port ";; Versions still in their cooldown.  Written by \
+scripts/check-versions.~%(waiting~{~% ~s~})~%" entries))))
+
+
+;;;
+;;; Checking.
+;;;
+
+(define-syntax-rule (name-procedures name ...)
+  (list (cons 'name name) ...))
+
+(define %lookups
+  (name-procedures apt autofirma crate cursor forge-head ghostty github github/all
+                   github-head gitlab gradle hackage manual mozilla npm page pypi
+                   walk))
+
+(define %upstream
+  ;; Sections of package names and what their lookup returns.
+  (map (match-lambda
+         ((title (names (lookups . arguments)) ...)
+          (cons title
+                (map (lambda (name lookup arguments)
+                       (list name
+                             (apply (or (assq-ref %lookups lookup)
+                                        (error "unknown lookup" name lookup))
+                                    arguments)))
+                     names lookups arguments))))
+       (cdr (call-with-input-file (string-append %root "/etc/upstream.txt")
+              read))))
+
+(define %packages
+  ;; The newest package for each package name and variable name.
+  (let ((table (make-hash-table)))
+    (define (register! name package)
+      (let ((known (hash-ref table name)))
+        (when (or (not known)
+                  (version>? (package-version package) (package-version known)))
+          (hash-set! table name package))))
+
+    (set! %load-path (cons %root %load-path))
+    (parameterize ((current-warning-port (%make-void-port "w")))
+      (for-each (lambda (module)
+                  (module-for-each
+                   (lambda (symbol variable)
+                     (match (variable-ref variable)
+                       ((? package? package)
+                        (register! (symbol->string symbol) package)
+                        (register! (package-name package) package))
+                       (_ #f)))
+                   module))
+                (all-modules (list (cons %root "px/packages"))
+                             #:warn warn-about-load-error)))
+    table))
+
+(define (package-commit package)
+  (git-reference-commit (origin-uri (package-source package))))
+
+;; The procedures below return a status, a text for the report, and the entries
+;; for the waiting list.
+
+(define (outdated name current latest candidates)
+  (define held-until
+    (match (find (match-lambda ((_ version . _) (equal? version latest)))
+                 candidates)
+      ((_ _ _ ('eligible date)) date)))
+
+  (define best
+    (match (newest (map (cut cons <> #f)
+                        (map second (filter eligible? candidates))))
+      (#f #f)
+      ((version . _) version)))
+
+  (list (if best 'outdated 'held)
+        (string-append
+         current " -> " (or best latest)
+         (cond ((not best)
+                (string-append " (held until " held-until ")"))
+               ((not (equal? best latest))
+                (string-append " (" latest " held until " held-until ")"))
+               ((string>? held-until %today)
+                (string-append " (exception: " (exception name best) ")"))
+               (else "")))
+        (still-waiting candidates latest)))
+
+(define (check-source name current source)
+  (let loop ((source source)
+             (latest #f))
+    (match source
+      ((lookup . rest)
+       (let* ((releases (delete #f (lookup current)))
+              (releases (if latest
+                            (cons latest (up-to (car latest) releases))
+                            releases))
+              (latest (or latest (newest releases))))
+         (match (and latest (version-compare (car latest) current))
+           (#f (loop rest #f))
+           ('= (list 'ok current '()))
+           ('< (list 'ok (string-append current " (ahead of " (car latest) ")") '()))
+           ('>
+            (let ((candidates
+                   (map (cut candidate name <>)
+                        (filter (lambda (release)
+                                  (version>? (car release) current))
+                                (delete-duplicates
+                                 releases
+                                 (lambda (a b) (equal? (car a) (car b))))))))
+              (if (or (null? rest) (eligible? (candidate name latest)))
+                  (outdated name current (car latest) candidates)
+                  (loop rest latest))))))))))
+
+(define (check-pin current head)
+  (let ((latest (head)))
+    (if (equal? current latest)
+        (list 'ok current '())
+        (list 'outdated (string-append current " -> " latest) '()))))
+
+(define check
+  (match-lambda
+    ((name lookup)
+     (let ((package (hash-ref %packages name)))
+       (cons name
+             (cond ((not package)
+                    (list 'error "WARNING: no such package in px/packages" '()))
+                   ((string? lookup)
+                    (list 'manual
+                          (format #f "~14a ~a" (package-version package) lookup)
+                          '()))
+                   (else
+                    (let ((current (if (procedure? lookup)
+                                       (package-commit package)
+                                       (string-trim (package-version package) #\v))))
+                      (or (false-if-exception
+                           (if (procedure? lookup)
+                               (check-pin current lookup)
+                               (check-source name current lookup)))
+                          (list 'error (string-append current " -> ???")
+                                (waiting name)))))))))))
+
+(define (color status)
+  (match status
+    ('ok "\x1b[0;32m")
+    ('held "\x1b[0;36m")
+    ('outdated "\x1b[0;31m")
+    (_ "\x1b[0;33m")))
+
+(define (main)
+  (unless (getenv "GITHUB_TOKEN")
+    (and=> (false-if-exception (run-command "gh" "auth" "token"))
+           (compose (cut setenv "GITHUB_TOKEN" <>) string-trim-both)))
+
+  (format #t "Checking package versions...~%")
+  (let* ((results (n-par-map 24 check (append-map cdr %upstream)))
+         (total (lambda (status)
+                  (count (match-lambda ((_ s . _) (eq? s status))) results))))
+    (for-each (match-lambda
+                ((title . entries)
+                 (format #t "~%~a:~%" title)
+                 (for-each (match-lambda
+                             ((name _)
+                              (match (assoc-ref results name)
+                                ((status text _)
+                                 (format #t "  ~a~30a ~a\x1b[0m~%"
+                                         (color status) name text)))))
+                           entries)))
+              %upstream)
+    (format #t "~%---~%Checked: ~a | Outdated: ~a | Held: ~a | Errors: ~a~%"
+            (length results) (total 'outdated) (total 'held) (total 'error))
+    (save-waiting! (stable-sort (append-map fourth results)
+                                (lambda (a b) (string<? (car a) (car b)))))
+    (exit (positive? (+ (total 'ok) (total 'outdated) (total 'held))))))
+
+(main)

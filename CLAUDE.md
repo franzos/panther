@@ -586,11 +586,17 @@ guix graph package-name | dot -Tpng > graph.png
 
 ### Checking for Updates
 
-Use `scripts/check-versions.sh` to check for newer versions of packaged software. It supports GitHub releases, GitHub tags, and crates.io lookups. Set `GITHUB_TOKEN` for higher API rate limits.
+Use `scripts/check-versions` to check for newer versions of packaged software. Set `GITHUB_TOKEN`, or log in with `gh`, for higher API rate limits.
 
 ```bash
-./scripts/check-versions.sh
+./scripts/check-versions
 ```
+
+- `etc/upstream.txt` lists each package and where its versions come from. Add new packages there.
+- `etc/cooldown.txt` says how many days new versions wait, and which ones skip the wait and why.
+- `etc/waiting.txt` lists the versions waiting now. The script rewrites it on each run, and git ignores it. It's the only place with the first-seen dates of versions that have no release date.
+
+These files stay without a `.scm` extension, because `guix pull` loads every `.scm` file in the channel.
 
 ---
 

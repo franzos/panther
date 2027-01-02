@@ -1,0 +1,23 @@
+;; How long new upstream versions wait before they get into this channel.  Most
+;; hijacked releases are found within a week.  scripts/check-versions shows which
+;; versions are waiting now.
+
+(cooldown
+ ;; Days to wait, by class.
+ (policy
+  (default 7)
+  ;; Browsers, mail, VPN, authentication: releases often carry security fixes.
+  (security-sensitive 3
+   "bichon" "dnclient" "himalaya" "ivpn" "keycloak" "ladybird"
+   "mullvad-vpn-desktop" "nebula" "ory-hydra" "ory-kratos" "strongswan"
+   "tailscale" "thorium-browser" "thunderbird" "v2ray" "xray-core")
+  ;; Released by the maintainer of this channel.
+  (own 0
+   "arbtt-capture-wl" "cpp-webrtc" "envstash" "forseti" "forseti-unix"
+   "guix-gui" "guix-install" "guix-tools" "jota" "mouse-debounce"
+   "podman-healthcheckd" "shelf" "tku" "vatic" "vitrine" "vpnmux"))
+
+ ;; Versions that skip the wait, each with the reason:
+ ;; ("keycloak" "26.4.15" "CVE-2026-18963")
+ (exceptions
+  ("niri" "26.12" "has the shared-memory screencasts we carried as a patch")))
